@@ -1,5 +1,4 @@
 # Biblioteca SaBré — Entrega
-
 ## Requisitos
 - Python 3.10 o superior
 - Django 5.2.17
