@@ -1,0 +1,1900 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Biblioteca SaBré{% endblock %}</title>
+
+    <!-- Fuentes compartidas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet"
+    >
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#38393b",
+                        "tertiary-container": "#ffdad6",
+                        "on-tertiary-fixed": "#410003",
+                        "surface-container-high": "#292a2c",
+                        "background": "#121315",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-secondary": "#2f3131",
+                        "on-primary-fixed-variant": "#434b00",
+                        "on-tertiary-container": "#c22225",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container-highest": "#343537",
+                        "inverse-surface": "#e3e2e5",
+                        "outline": "#919378",
+                        "on-primary-container": "#606a00",
+                        "primary": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-background": "#e3e2e5",
+                        "tertiary": "#ffffff",
+                        "secondary-container": "#454747",
+                        "surface-container-low": "#1b1c1e",
+                        "surface-container-lowest": "#0d0e10",
+                        "primary-container": "#d9ef00",
+                        "surface-container": "#1f2022",
+                        "on-error": "#690005",
+                        "on-tertiary": "#680008",
+                        "on-surface": "#e3e2e5",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#bed100",
+                        "error": "#ffb4ab",
+                        "on-primary": "#2e3300",
+                        "surface": "#121315",
+                        "primary-fixed-dim": "#bed100",
+                        "inverse-on-surface": "#303033",
+                        "surface-dim": "#121315",
+                        "outline-variant": "#464832",
+                        "surface-variant": "#343537",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "secondary": "#c6c6c7",
+                        "on-primary-fixed": "#1a1e00",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-container": "#b4b5b5",
+                        "inverse-primary": "#5a6400",
+                        "on-surface-variant": "#c7c9ab",
+                        "primary-fixed": "#d9ef00"
+                    },
+
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+
+                    spacing: {
+                        "gutter-mobile": "1rem",
+                        "margin-mobile": "1rem",
+                        "space-xl": "3rem",
+                        "space-lg": "2rem",
+                        "space-xs": "0.375rem",
+                        "space-md": "1.25rem",
+                        "space-sm": "0.75rem",
+                        "gutter": "1.5rem",
+                        "margin": "2.5rem"
+                    },
+
+                    fontFamily: {
+                        "headline-md": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"],
+                        "label-uppercase": ["Public Sans"],
+                        "body-base": ["Public Sans"],
+                        "title-card": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "button-text": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "display-hero": ["Public Sans"],
+                        "body-sm": ["Public Sans"]
+                    },
+
+                    fontSize: {
+                        "headline-md": ["20px", {
+                            "lineHeight": "28px",
+                            "letterSpacing": "0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "headline-lg-mobile": ["22px", {
+                            "lineHeight": "28px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "800"
+                        }],
+                        "label-uppercase": ["13px", {
+                            "lineHeight": "16px",
+                            "letterSpacing": "0.08em",
+                            "fontWeight": "800"
+                        }],
+                        "body-base": ["15px", {
+                            "lineHeight": "22px",
+                            "letterSpacing": "0",
+                            "fontWeight": "400"
+                        }],
+                        "title-card": ["18px", {
+                            "lineHeight": "24px",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "700"
+                        }],
+                        "body-lg": ["17px", {
+                            "lineHeight": "26px",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "button-text": ["15px", {
+                            "lineHeight": "20px",
+                            "letterSpacing": "0.03em",
+                            "fontWeight": "800"
+                        }],
+                        "headline-lg": ["28px", {
+                            "lineHeight": "36px",
+                            "letterSpacing": "0.06em",
+                            "fontWeight": "800"
+                        }],
+                        "display-hero": ["44px", {
+                            "lineHeight": "52px",
+                            "letterSpacing": "0.04em",
+                            "fontWeight": "900"
+                        }],
+                        "body-sm": ["13px", {
+                            "lineHeight": "18px",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "500"
+                        }]
+                    }
+                }
+            }
+        };
+    </script>
+
+    {% block tailwind_config %}
+    {% endblock %}
+
+
+
+    <!-- CSS compartido -->
+    <link rel="stylesheet" href="{% static 'Usuario/style.css' %}">
+
+    <style>
+        :root {
+            --altura-barra-accesibilidad: 44px;
+        }
+
+        #barra-accesibilidad-usuario {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 44px;
+            box-sizing: border-box;
+            z-index: 1001;
+            background: #111111;
+            border-bottom: 2px solid #d9ef00;
+            padding: 6px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            color: #ffffff;
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .accesibilidad-grupo {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .accesibilidad-etiqueta {
+            color: #d9ef00;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            margin-right: 2px;
+        }
+
+        #barra-accesibilidad-usuario button {
+            min-width: 30px;
+            min-height: 28px;
+            padding: 4px 9px;
+            border: 1px solid #d9ef00;
+            border-radius: 0;
+            background: #171717;
+            color: #ffffff;
+            font-family: 'Public Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        #barra-accesibilidad-usuario button:hover,
+        #barra-accesibilidad-usuario button:focus-visible {
+            background: #d9ef00;
+            color: #111111;
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        #barra-accesibilidad-usuario button .material-symbols-outlined {
+            font-size: 17px;
+        }
+
+        #barra-accesibilidad-usuario ~ header {
+            top: var(--altura-barra-accesibilidad) !important;
+        }
+
+        @media (max-width: 600px) {
+            #barra-accesibilidad-usuario {
+                justify-content: flex-start;
+                padding: 7px 10px;
+                gap: 7px;
+            }
+
+            .accesibilidad-grupo {
+                width: 100%;
+            }
+
+            .accesibilidad-etiqueta {
+                font-size: 11px;
+            }
+        }
+
+        /* MENÚ LATERAL COMPARTIDO */
+
+        .menu-lateral {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            box-sizing: border-box;
+            padding: 20px;
+            background: #161616;
+            border: 1px solid #383838;
+            border-radius: 14px;
+        }
+
+        .menu-lateral-cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #383838;
+            color: #d9ef00;
+            font-family: 'Public Sans', sans-serif;
+            font-weight: 800;
+        }
+
+        .menu-lateral-enlaces {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex: 1 1 auto;
+            padding-top: 22px;
+        }
+
+        .menu-lateral-enlaces a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Public Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .menu-lateral-enlaces a:hover,
+        .menu-lateral-enlaces a:focus-visible {
+            color: #d9ef00;
+            outline-offset: 4px;
+        }
+
+        .menu-lateral-pie {
+            flex: 0 0 auto;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #383838;
+        }
+
+        .menu-lateral-pie button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 4px;
+            border: 0;
+            background: transparent;
+            color: #ff4545;
+            font-family: 'Public Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .menu-lateral-pie button:hover,
+        .menu-lateral-pie button:focus-visible {
+            color: #ff7777;
+            outline: 2px solid #ff4545;
+            outline-offset: 3px;
+        }
+
+        .menu-lateral-pie .material-symbols-outlined {
+            font-size: 19px;
+        }
+
+        /* VENTANA DE CONFIRMACIÓN */
+
+        #confirmacion-cierre {
+            margin: auto;
+        }
+    
+
+/* ==========================================
+   NAVEGACIÓN INFERIOR — BIBLIOTECA SaBré
+   DISEÑO UNIFICADO PARA TODAS LAS PÁGINAS
+   ========================================== */
+
+nav[aria-label="Navegación principal"] {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 68px !important;
+    margin: 0 !important;
+    padding: 5px 0 calc(5px + env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    z-index: 1000 !important;
+    background: #0d0e10 !important;
+    border-top: 1px solid #464832 !important;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-contenedor {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-enlace {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    gap: 2px !important;
+    box-sizing: border-box !important;
+    color: #b8b8a5 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-icono {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+nav[aria-label="Navegación principal"] .material-symbols-outlined {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 27px !important;
+    line-height: 30px !important;
+    font-weight: 500 !important;
+    font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-etiqueta {
+    display: block !important;
+    width: 100% !important;
+    min-height: 14px !important;
+    overflow: visible !important;
+    font-family: "Public Sans", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 14px !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo,
+nav[aria-label="Navegación principal"] .nav-inferior-enlace[aria-current="page"] {
+    color: #d9ef00 !important;
+    font-weight: 800 !important;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-enlace:focus-visible {
+    outline: 2px solid #d9ef00 !important;
+    outline-offset: -2px !important;
+    border-radius: 6px !important;
+}
+
+body {
+    padding-bottom: 76px !important;
+}
+
+
+.usuario-menu-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.usuario-menu-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 220px;
+    background: #171819;
+    color: #e3e2e5;
+    border: 2px solid #d9ef00;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 2005;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+}
+
+.usuario-menu-dropdown[hidden] {
+    display: none !important;
+}
+
+.usuario-menu-datos {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #38393b;
+}
+
+.usuario-menu-nombre {
+    display: block;
+    color: #d9ef00;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.usuario-menu-alias {
+    display: block;
+    color: #c7c9ab;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.usuario-menu-cerrar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #ff6b6b;
+    font-family: 'Public Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+}
+
+.usuario-menu-cerrar:hover,
+.usuario-menu-cerrar:focus-visible {
+    background: rgba(255, 69, 69, 0.14);
+    color: #ff8a8a;
+    outline: 2px solid #ff6b6b;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   AJUSTE RESPONSIVE DEL MENÚ INFERIOR
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    nav[aria-label="Navegación principal"] {
+        min-height: 74px !important;
+        padding: 4px 0 calc(4px + env(safe-area-inset-bottom)) !important;
+    }
+
+    nav[aria-label="Navegación principal"] .nav-inferior-contenedor {
+        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        height: 64px !important;
+        gap: 0 !important;
+    }
+
+    nav[aria-label="Navegación principal"] .nav-inferior-enlace {
+        min-width: 0 !important;
+        height: 62px !important;
+        padding: 3px 1px !important;
+        gap: 2px !important;
+        overflow: hidden !important;
+    }
+
+    nav[aria-label="Navegación principal"] .nav-inferior-icono {
+        width: 27px !important;
+        height: 27px !important;
+        flex: 0 0 27px !important;
+    }
+
+    nav[aria-label="Navegación principal"] .material-symbols-outlined {
+        width: 27px !important;
+        height: 27px !important;
+        font-size: 24px !important;
+        line-height: 27px !important;
+    }
+
+    nav[aria-label="Navegación principal"] .nav-inferior-etiqueta {
+        width: 100% !important;
+        min-height: 20px !important;
+        font-size: clamp(8px, 2.3vw, 9px) !important;
+        line-height: 10px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+        text-align: center !important;
+    }
+
+    body {
+        padding-bottom: 84px !important;
+    }
+}
+
+    </style>
+
+    {% block extra_css %}
+    {% endblock %}
+
+
+<!-- Favicon Biblioteca SaBré -->
+    <link rel="icon" type="image/x-icon" href="{% static 'Administrador/img/favicon.ico' %}">
+</head>
+
+
+<body class="bg-surface font-body-base text-on-surface antialiased">
+
+    <!-- BARRA GLOBAL DE ACCESIBILIDAD -->
+
+    <div id="barra-accesibilidad-usuario">
+
+        <div class="accesibilidad-grupo">
+
+            <strong class="accesibilidad-etiqueta">
+                Tamaño de Texto:
+            </strong>
+
+            <button type="button"
+                    id="btn-reducir-letra"
+                    aria-label="Reducir tamaño de texto">
+                A−
+            </button>
+
+            <button type="button"
+                    id="btn-restablecer-letra"
+                    aria-label="Restablecer tamaño de texto">
+                A
+            </button>
+
+            <button type="button"
+                    id="btn-aumentar-letra"
+                    aria-label="Aumentar tamaño de texto">
+                A+
+            </button>
+
+        </div>
+
+        <div class="accesibilidad-grupo">
+
+            <strong class="accesibilidad-etiqueta">
+                Lector de Pantalla:
+            </strong>
+
+            <button type="button" id="btn-leer-pagina">
+                <span class="material-symbols-outlined">volume_up</span>
+                Escuchar Página
+            </button>
+
+            <button type="button"
+                    id="btn-detener-audio"
+                    style="display: none;">
+                <span class="material-symbols-outlined">stop</span>
+                Detener Audio
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- AJUSTE AUTOMÁTICO DE LA ALTURA DE LA BARRA -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const barra = document.getElementById('barra-accesibilidad-usuario');
+
+            if (!barra) return;
+
+            function actualizarAlturaBarra() {
+
+                const altura = barra.getBoundingClientRect().height;
+
+                document.documentElement.style.setProperty(
+                    '--altura-barra-accesibilidad',
+                    altura + 'px'
+                );
+            }
+
+            actualizarAlturaBarra();
+
+            if ('ResizeObserver' in window) {
+                const observador = new ResizeObserver(actualizarAlturaBarra);
+                observador.observe(barra);
+            }
+
+            window.addEventListener('resize', actualizarAlturaBarra);
+
+        });
+    </script>
+
+    {% block encabezado %}
+    {% endblock %}
+
+    <!-- FONDO OSCURO DEL MENÚ -->
+
+    <div id="fondo-menu" class="fondo-menu" hidden></div>
+
+    <!-- MENÚ LATERAL GLOBAL -->
+
+    <aside id="menu-lateral"
+           class="menu-lateral"
+           aria-label="Menú principal"
+           aria-hidden="true"
+           inert>
+
+        <div class="menu-lateral-cabecera">
+
+            <strong>BIBLIOTECA SaBré</strong>
+
+            <button type="button"
+                    id="cerrar-menu"
+                    aria-label="Cerrar menú">
+                ✕
+            </button>
+
+        </div>
+
+        <nav class="menu-lateral-enlaces"
+             aria-label="Secciones de la biblioteca">
+
+            <a href="{% url 'index_usuario' %}" {% if request.resolver_match.url_name == 'index_usuario' %}class="activo" aria-current="page"{% endif %}>Inicio</a>
+            <a href="{% url 'usuario_catalogo' %}" {% if request.resolver_match.url_name == 'usuario_catalogo' %}class="activo" aria-current="page"{% endif %}>Catálogo</a>
+            <a href="{% url 'usuario_prestamos' %}" {% if request.resolver_match.url_name == 'usuario_prestamos' %}class="activo" aria-current="page"{% endif %}>Préstamos</a>
+            <a href="{% url 'usuario_historial' %}" {% if request.resolver_match.url_name == 'usuario_historial' %}class="activo" aria-current="page"{% endif %}>Historial</a>
+            <a href="{% url 'usuario_comunidad' %}" {% if request.resolver_match.url_name == 'usuario_comunidad' %}class="activo" aria-current="page"{% endif %}>Comunidad</a>
+            <a href="{% url 'audiolibros_usuario' %}" {% if request.resolver_match.url_name == 'audiolibros_usuario' %}class="activo" aria-current="page"{% endif %}>Audiolibros</a>
+            <a href="{% url 'braille_usuario' %}" {% if request.resolver_match.url_name == 'braille_usuario' %}class="activo" aria-current="page"{% endif %}>Braille</a>
+            <a href="{% url 'talleres_usuario' %}" {% if request.resolver_match.url_name == 'talleres_usuario' %}class="activo" aria-current="page"{% endif %}>Talleres</a>
+            <a href="{% url 'informatica_usuario' %}" {% if request.resolver_match.url_name == 'informatica_usuario' %}class="activo" aria-current="page"{% endif %}>Informática</a>
+            <a href="{% url 'usuario_perfil' %}" {% if request.resolver_match.url_name == 'usuario_perfil' %}class="activo" aria-current="page"{% endif %}>Perfil</a>
+        </nav>
+
+        <!-- CIERRE DE SESIÓN -->
+
+        <div class="menu-lateral-pie">
+
+            <button type="button"
+                    id="boton-cerrar-sesion"
+                    aria-label="Cerrar sesión">
+
+                <span class="material-symbols-outlined"
+                      aria-hidden="true">logout</span>
+
+                <span>Cerrar sesión</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    {% block contenido %}
+    {% endblock %}
+
+    {% block navegacion_inferior %}
+    {% endblock %}
+
+    <!-- VENTANA DE CONFIRMACIÓN DE CIERRE DE SESIÓN -->
+
+    <dialog id="confirmacion-cierre"
+            aria-labelledby="titulo-confirmacion"
+            class="rounded-xl bg-[#1f2022] text-white p-6
+                   border border-red-500 max-w-sm w-[90%]
+                   backdrop:bg-black/80">
+
+        <h2 id="titulo-confirmacion"
+            class="text-lg font-bold text-red-500 mb-3">
+            ¿Estás segura de cerrar sesión?
+        </h2>
+
+        <p class="text-sm text-gray-300 mb-6">
+            Tu sesión actual finalizará y tendrás que iniciar
+            sesión nuevamente para acceder a tu perfil.
+        </p>
+
+        <div class="flex gap-3">
+
+            <button type="button"
+                    id="cancelar-cierre"
+                    class="flex-1 bg-gray-700 hover:bg-gray-600
+                           text-white py-3 rounded-lg font-bold">
+                Cancelar
+            </button>
+
+            <form method="post"
+                  action="{% url 'logout' %}"
+                  class="flex-1">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="w-full bg-red-600 hover:bg-red-700
+                               text-white py-3 rounded-lg font-bold">
+                    Sí, cerrar sesión
+                </button>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- FOOTER INSTITUCIONAL -->
+
+    <footer class="w-full"
+            style="
+                background-color: #0d0e10;
+                color: #e3e2e5;
+                border-top: 2px solid #d9ef00;
+                margin-top: 64px;
+                padding: 40px 5% calc(100px + env(safe-area-inset-bottom));
+            ">
+
+        <div style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        ">
+
+            <div>
+
+                <h3 style="color: #d9ef00; margin-bottom: 15px;">
+                    BIBLIOTECA SaBré
+                </h3>
+
+                <p>
+                    Acceso universal a la cultura.
+                    Una biblioteca diseñada sin barreras,
+                    abierta a toda la comunidad.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3 style="color: #d9ef00; margin-bottom: 15px;">
+                    Enlaces rápidos
+                </h3>
+
+                <nav aria-label="Enlaces rápidos"
+                     style="display:flex; flex-direction:column; gap:12px;">
+
+                    <a href="{% url 'index_usuario' %}" class="footer-link">Inicio</a>
+                    <a href="{% url 'usuario_catalogo' %}" class="footer-link">Catálogo de libros</a>
+                    <a href="{% url 'usuario_prestamos' %}" class="footer-link">Préstamos</a>
+
+                </nav>
+
+            </div>
+
+            <div>
+
+                <h3 style="color: #d9ef00; margin-bottom: 15px;">
+                    Información legal
+                </h3>
+
+                <nav aria-label="Información legal"
+                     style="display:flex; flex-direction:column; gap:12px;">
+
+                    <a href="{% url 'politica_privacidad' %}" class="footer-link">Política de Privacidad</a>
+                    <a href="{% url 'terminos_condiciones' %}" class="footer-link">Términos y Condiciones</a>
+
+                </nav>
+
+            </div>
+
+            <div>
+                        <h3 style="color: #d9ef00; margin-bottom: 15px;">
+                            Contacto
+                        </h3>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+
+                <a href="{% url 'contacto' %}"
+                    class="footer-link">
+                    Contacto por correo
+                </a>
+                
+                    <a href="https://wa.me/5491172386469"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="footer-link">
+                        Contacto SaBré
+                    </a>
+
+                    <a href="{% url 'index' %}#ubicacion"
+                       class="footer-link">
+                        Nuestra ubicación
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div style="
+            border-top: 1px solid #38393b;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        ">
+
+            <p>© 2026 BIBLIOTECA SaBré. Todos los derechos reservados.</p>
+
+            <p>
+                Acceso universal a la cultura | Compromiso con la inclusión,
+                la accesibilidad y la protección de los datos personales.
+            </p>
+
+            <p>
+                Protección de datos personales conforme a la Ley N.º 25.326.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT COMPARTIDO -->
+
+    <script src="{% static 'Usuario/main.js' %}"></script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+
+    <!-- CONFIRMACIÓN GLOBAL DE CIERRE DE SESIÓN -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btnUsuario = document.getElementById("btn-menu-usuario");
+        const dropdown = document.getElementById("dropdown-menu-usuario");
+        const btnCerrarHeader = document.getElementById("boton-cerrar-sesion-header");
+        const btnCerrarLateral = document.getElementById("boton-cerrar-sesion");
+        const ventana = document.getElementById("confirmacion-cierre");
+        const cancelar = document.getElementById("cancelar-cierre");
+
+        function abrirConfirmacionCierre() {
+            if (dropdown) {
+                dropdown.hidden = true;
+            }
+            if (btnUsuario) {
+                btnUsuario.setAttribute("aria-expanded", "false");
+            }
+            if (ventana && typeof ventana.showModal === "function") {
+                ventana.showModal();
+            }
+        }
+
+        if (btnUsuario && dropdown) {
+            btnUsuario.addEventListener("click", function (event) {
+                event.stopPropagation();
+                const estaAbierto = !dropdown.hidden;
+                dropdown.hidden = estaAbierto;
+                btnUsuario.setAttribute("aria-expanded", String(!estaAbierto));
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!dropdown.hidden && !dropdown.contains(event.target) && !btnUsuario.contains(event.target)) {
+                    dropdown.hidden = true;
+                    btnUsuario.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && !dropdown.hidden) {
+                    dropdown.hidden = true;
+                    btnUsuario.setAttribute("aria-expanded", "false");
+                    btnUsuario.focus();
+                }
+            });
+        }
+
+        if (btnCerrarHeader) {
+            btnCerrarHeader.addEventListener("click", abrirConfirmacionCierre);
+        }
+
+        if (btnCerrarLateral) {
+            btnCerrarLateral.addEventListener("click", abrirConfirmacionCierre);
+        }
+
+        if (cancelar && ventana) {
+            cancelar.addEventListener("click", function () {
+                ventana.close();
+            });
+
+            ventana.addEventListener("click", function (event) {
+                if (event.target === ventana) {
+                    ventana.close();
+                }
+            });
+        }
+    });
+</script>
+
+    <!-- AYUDANTE DE BIBLIOTECA - BIBLIOTECA SaBré -->
+<style>
+    #ventana-ayudante {
+        position: fixed;
+        right: 16px;
+        bottom: 84px;
+        width: min(420px, calc(100vw - 32px));
+        max-height: calc(100vh - 145px);
+        overflow-y: auto;
+        z-index: 2000;
+        background: #171819;
+        color: #e3e2e5;
+        border: 2px solid #d9ef00;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+        font-size: var(--ayudante-font-size, 15px);
+    }
+
+    #ventana-ayudante[hidden] {
+        display: none !important;
+    }
+
+    .ayudante-cabecera {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #38393b;
+    }
+
+    .ayudante-cabecera h2 {
+        margin: 0;
+        font-size: 1.1em;
+        font-weight: 800;
+        color: #d9ef00;
+    }
+
+    .ayudante-boton-icono,
+    .ayudante-boton {
+        background: #242629;
+        color: #ffffff;
+        border: 1px solid #d9ef00;
+        border-radius: 6px;
+        padding: 7px 10px;
+        font-weight: 700;
+        font-size: 0.9em;
+        cursor: pointer;
+        text-align: left;
+    }
+
+    .ayudante-boton-icono {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .ayudante-boton-principal {
+        background: #d9ef00;
+        color: #111111;
+        text-align: center;
+    }
+
+    .ayudante-boton:hover,
+    .ayudante-boton-icono:hover {
+        background: #d9ef00;
+        color: #111111;
+    }
+
+    .ayudante-herramientas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .ayudante-mensajes {
+        max-height: 150px;
+        overflow-y: auto;
+        background: #0d0e10;
+        border: 1px solid #38393b;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 12px;
+        margin-bottom: 0;
+    }
+
+    .ayudante-mensaje {
+        margin: 0 0 8px;
+        line-height: 1.4;
+    }
+
+    .ayudante-mensaje:last-child {
+        margin-bottom: 0;
+    }
+
+    .ayudante-opciones,
+    .ayudante-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .ayudante-nota {
+        font-size: 0.85em;
+        color: #c7c9ab;
+        margin: 6px 0 0;
+    }
+
+    .ayudante-formulario {
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .ayudante-fila {
+        display: flex;
+        gap: 8px;
+    }
+
+    .ayudante-fila input {
+        flex: 1;
+        min-width: 0;
+        background: #0d0e10;
+        color: #ffffff;
+        border: 1px solid #d9ef00;
+        border-radius: 6px;
+        padding: 8px 10px;
+    }
+
+    .ayudante-enlace-accion {
+        display: inline-block;
+        margin-top: 4px;
+        color: #d9ef00;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    .ayudante-consulta[hidden],
+    .ayudante-menu[hidden],
+    .ayudante-formulario[hidden],
+    .ayudante-microfono[hidden] {
+        display: none !important;
+    }
+</style>
+
+<script>
+(function () {
+    const urlsSabre = {
+        catalogo: "{% url 'usuario_catalogo' %}",
+        prestamos: "{% url 'usuario_prestamos' %}",
+        audiolibros: "{% url 'audiolibros_usuario' %}",
+        braille: "{% url 'braille_usuario' %}",
+        inicio: "{% url 'index_usuario' %}",
+        historial: "{% url 'usuario_historial' %}",
+        comunidad: "{% url 'usuario_comunidad' %}",
+        perfil: "{% url 'usuario_perfil' %}",
+        contacto: "{% url 'contacto' %}",
+        whatsapp: "https://wa.me/5491172386469",
+        solicitarTurno: "{% url 'usuario_solicitar_turno' %}",
+    };
+
+    let ventana = null;
+    let modalidad = null;
+    let intentosFallidos = 0;
+    let tamanoLetra = 15;
+    let reconocimiento = null;
+    let ultimoDisparador = null;
+    let ultimoEnlace = null;
+
+    const admiteVoz = (
+        'speechSynthesis' in window &&
+        ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+    );
+
+    function crearVentanaSiNoExiste() {
+        const existente = document.getElementById('ventana-ayudante');
+        if (existente) {
+            ventana = existente;
+            return ventana;
+        }
+
+        ventana = document.createElement('section');
+        ventana.id = 'ventana-ayudante';
+        ventana.setAttribute('role', 'dialog');
+        ventana.setAttribute('aria-modal', 'false');
+        ventana.setAttribute('aria-labelledby', 'titulo-ayudante');
+        ventana.hidden = true;
+
+        ventana.innerHTML = `
+            <header class="ayudante-cabecera">
+                <h2 id="titulo-ayudante">Ayudante de Biblioteca</h2>
+                <button type="button" id="cerrar-ayudante" class="ayudante-boton-icono" aria-label="Cerrar ayudante">
+                    Cerrar ✕
+                </button>
+            </header>
+
+            <div class="ayudante-herramientas" aria-label="Opciones de accesibilidad">
+                <button type="button" id="letra-menor" class="ayudante-boton">A− Reducir letra</button>
+                <button type="button" id="letra-mayor" class="ayudante-boton">A+ Aumentar letra</button>
+                <button type="button" id="cambiar-modalidad" class="ayudante-boton">Cambiar modalidad</button>
+            </div>
+
+            <div id="opciones-modalidad" class="ayudante-opciones">
+                <p>¡Hola! Bienvenido/a a la Biblioteca SaBré.</p>
+                <p>Elegí cómo querés interactuar con el ayudante.</p>
+                <button type="button" class="ayudante-boton ayudante-boton-principal" data-modalidad="voz">
+                    A. Interactuar por voz
+                </button>
+                <button type="button" class="ayudante-boton ayudante-boton-principal" data-modalidad="texto">
+                    B. Interactuar por texto
+                </button>
+                <p class="ayudante-nota">Podés cambiar de modalidad cuando quieras.</p>
+            </div>
+
+            <div id="zona-consulta" class="ayudante-consulta" hidden>
+                <div id="menu-ayudante" class="ayudante-menu" hidden>
+                    <p>¿En qué te puedo ayudar? Elegí una opción:</p>
+                    <button type="button" class="ayudante-boton" data-opcion="A">A. Buscar libros en el catálogo</button>
+                    <button type="button" class="ayudante-boton" data-opcion="B">B. Consultar préstamos y devoluciones</button>
+                    <button type="button" class="ayudante-boton" data-opcion="C">C. Consultar audiolibros</button>
+                    <button type="button" class="ayudante-boton" data-opcion="D">D. Consultar recursos en braille</button>
+                    <button type="button" class="ayudante-boton" data-opcion="E">E. Navegar por Inicio, Historial, Comunidad o Perfil</button>
+                    <button type="button" class="ayudante-boton" data-opcion="F">F. Consultar estado de turno</button>
+                    <button type="button" class="ayudante-boton" data-opcion="G">G. Ir a contacto por correo</button>
+                    <button type="button" class="ayudante-boton" data-opcion="H">H. Contactar por WhatsApp</button>
+                </div>
+
+                <div class="ayudante-microfono" style="margin-top:10px;">
+                    <button type="button" id="activar-microfono" class="ayudante-boton ayudante-boton-principal">
+                        Hablar ahora
+                    </button>
+                    <p id="estado-microfono" class="ayudante-nota">
+                        Presioná «Hablar ahora» y autorizá el micrófono si el navegador lo solicita.
+                    </p>
+                </div>
+
+                <form id="formulario-ayudante" class="ayudante-formulario">
+                    <label for="entrada-ayudante">Escribí tu consulta</label>
+                    <div class="ayudante-fila">
+                        <input id="entrada-ayudante" name="consulta" type="text" autocomplete="off" required placeholder="Ej.: catálogo, préstamos, historial">
+                        <button type="submit" class="ayudante-boton ayudante-boton-principal">Enviar</button>
+                    </div>
+                </form>
+
+                <div id="mensajes-ayudante" class="ayudante-mensajes" aria-live="polite" aria-relevant="additions text"></div>
+            </div>
+        `;
+
+        document.body.appendChild(ventana);
+        enlazarEventosInternos();
+        return ventana;
+    }
+
+    function enlazarEventosInternos() {
+        const mensajes = ventana.querySelector('#mensajes-ayudante');
+        const opcionesModalidad = ventana.querySelector('#opciones-modalidad');
+        const zonaConsulta = ventana.querySelector('#zona-consulta');
+        const menu = ventana.querySelector('#menu-ayudante');
+        const formulario = ventana.querySelector('#formulario-ayudante');
+        const entrada = ventana.querySelector('#entrada-ayudante');
+        const botonMicrofono = ventana.querySelector('#activar-microfono');
+        const estadoMicrofono = ventana.querySelector('#estado-microfono');
+
+        function agregarMensaje(autor, texto, enlaceUrl = null, enlaceTexto = null, externa = false) {
+            const parrafo = document.createElement('p');
+            parrafo.className = 'ayudante-mensaje';
+            parrafo.textContent = `${autor}: ${texto}`;
+
+            if (enlaceUrl && enlaceTexto) {
+                const br = document.createElement('br');
+                const link = document.createElement('a');
+                link.href = enlaceUrl;
+                link.textContent = enlaceTexto;
+                link.className = 'ayudante-enlace-accion';
+                if (externa) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+                parrafo.appendChild(br);
+                parrafo.appendChild(link);
+            }
+
+            mensajes.appendChild(parrafo);
+            mensajes.scrollTop = mensajes.scrollHeight;
+        }
+
+        function hablar(texto, alTerminar = null) {
+            if (modalidad !== 'voz' || !('speechSynthesis' in window)) {
+                if (typeof alTerminar === 'function') alTerminar();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const locucion = new SpeechSynthesisUtterance(texto);
+            locucion.lang = 'es-AR';
+            locucion.rate = 0.95;
+            if (typeof alTerminar === 'function') {
+                locucion.onend = () => {
+                    if (modalidad === 'voz') alTerminar();
+                };
+                locucion.onerror = () => {
+                    if (modalidad === 'voz') alTerminar();
+                };
+            }
+            window.speechSynthesis.speak(locucion);
+        }
+
+        function responder(texto, enlaceUrl = null, enlaceTexto = null, externa = false, continuarEscuchando = true) {
+            if (enlaceUrl) {
+                ultimoEnlace = { url: enlaceUrl, label: enlaceTexto || 'el enlace', externa: Boolean(externa) };
+            }
+            const textoConEnlace = enlaceUrl
+                ? `${texto} Si querés ir ahora, decí «ir» o «abrir».`
+                : texto;
+
+            agregarMensaje('Ayudante', textoConEnlace, enlaceUrl, enlaceTexto, externa);
+            hablar(textoConEnlace, () => {
+                if (continuarEscuchando && modalidad === 'voz' && admiteVoz) {
+                    escuchar();
+                }
+            });
+        }
+
+        function detenerReconocimiento() {
+            if (reconocimiento) {
+                reconocimiento.onresult = null;
+                reconocimiento.onerror = null;
+                reconocimiento.onend = null;
+                try { reconocimiento.stop(); } catch (e) {}
+                reconocimiento = null;
+            }
+            botonMicrofono.disabled = false;
+        }
+
+        function elegirModalidad(nuevaModalidad) {
+            detenerReconocimiento();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            modalidad = nuevaModalidad;
+            opcionesModalidad.hidden = true;
+            zonaConsulta.hidden = false;
+            menu.hidden = false;
+            formulario.hidden = nuevaModalidad === 'voz';
+            botonMicrofono.hidden = nuevaModalidad !== 'voz';
+
+            if (nuevaModalidad === 'voz') {
+                estadoMicrofono.textContent = admiteVoz
+                    ? 'Escuchá las opciones; el micrófono se activa solo al terminar la lectura (o usá «Hablar ahora»).'
+                    : 'Este navegador no admite reconocimiento de voz. Usá las opciones o el texto.';
+
+                const locucionOpciones =
+                    'Elegiste la modalidad por voz. Estas son las opciones disponibles: ' +
+                    'A: buscar libros en el catálogo. ' +
+                    'B: consultar préstamos y devoluciones. ' +
+                    'C: consultar audiolibros. ' +
+                    'D: consultar recursos en braille. ' +
+                    'E: navegar por Inicio, Historial, Comunidad o Perfil. ' +
+                    'F: consultar estado de turno. ' +
+                    'G: ir a contacto por correo. ' +
+                    'H: contactar por WhatsApp. ' +
+                    'Cuando termine de leer, se abre el micrófono solo para que digas la letra o el tema que necesitás.';
+
+                agregarMensaje('Ayudante', 'Elegiste la modalidad por voz. Te leo las opciones de la A a la H y luego se activa el micrófono.');
+                hablar(locucionOpciones, () => {
+                    if (admiteVoz) escuchar();
+                });
+                botonMicrofono.focus();
+            } 
+            else {
+                estadoMicrofono.textContent = 'Modalidad de texto activa.';
+                agregarMensaje('Ayudante', 'Elegiste la modalidad de texto. Podés usar los botones o escribir tu consulta.');
+                entrada.focus();
+            }
+        }
+
+        function procesarOpcion(opcion) {
+            if (opcion === 'F') {
+                const btnOp = menu.querySelector('[data-opcion="F"]');
+                if (btnOp) agregarMensaje('Vos', btnOp.textContent.trim());
+
+                agregarMensaje('Ayudante', 'Consultando el estado de tu turno...');
+
+                fetch("{% url 'api_estado_turno' %}", {
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                })
+                    .then((respuesta) => {
+                        if (!respuesta.ok) throw new Error("Error al consultar");
+                        return respuesta.json();
+                    })
+                    .then((data) => {
+                        if (!data.tiene_turno) {
+                            responder(
+                                data.mensaje,
+                                urlsSabre.solicitarTurno,
+                                'Solicitar turno →'
+                            );
+                        } else {
+                            responder(data.mensaje);
+                        }
+                    })
+                    .catch(() => {
+                        responder(
+                            'No pude consultar el estado de tu turno en este momento.',
+                            urlsSabre.solicitarTurno,
+                            'Solicitar turno →'
+                        );
+                    });
+
+                return;
+            }
+
+            const acciones = {
+                A: { texto: 'Te llevo al catálogo para buscar libros por título o autor.', url: urlsSabre.catalogo, label: 'Ir al Catálogo →' },
+                B: { texto: 'Podés revisar tus préstamos y devoluciones en la sección Préstamos.', url: urlsSabre.prestamos, label: 'Ir a Préstamos →' },
+                C: { texto: 'Explorá los audiolibros disponibles en la sección Audio Libro.', url: urlsSabre.audiolibros, label: 'Ir a Audio Libro →' },
+                D: { texto: 'Consultá los materiales disponibles en la sección Braille.', url: urlsSabre.braille, label: 'Ir a Braille →' },
+                E: { texto: 'Podés ir a Inicio, Historial, Comunidad o Perfil desde tu espacio de usuario.', url: urlsSabre.inicio, label: 'Ir a Inicio de Usuario →' },
+                F: { texto: 'Consultá o solicitá tu turno en Biblioteca SaBré.', url: urlsSabre.solicitarTurno, label: 'Solicitar turno →' },
+                G: { texto: 'Podés comunicarte con el equipo de Biblioteca SaBré desde la página de contacto.', url: urlsSabre.contacto, label: 'Ir a Contacto →' },
+                H: { texto: 'Abrí el chat oficial de WhatsApp de Biblioteca SaBré.', url: urlsSabre.whatsapp, label: 'Abrir WhatsApp →', externa: true }
+            };
+
+            const item = acciones[opcion];
+            if (!item) return;
+
+            const btnOp = menu.querySelector(`[data-opcion="${opcion}"]`);
+            if (btnOp) agregarMensaje('Vos', btnOp.textContent.trim());
+
+            responder(item.texto, item.url || null, item.label || null, Boolean(item.externa));
+        }
+
+        function interpretarConsulta(texto) {
+            const consulta = texto.toLocaleLowerCase('es-AR').trim();
+            if (!consulta) return;
+
+            agregarMensaje('Vos', texto);
+
+            const limpia = consulta
+                .replace(/[.,!?;:]+$/g, '')
+                .replace(/^(?:la\s+|letra\s+|opci[oó]n\s+)/i, '')
+                .trim();
+
+            const mapaFonetico = {
+                'a': 'A',
+                'be': 'B',
+                'b': 'B',
+                'ce': 'C',
+                'se': 'C',
+                'c': 'C',
+                'de': 'D',
+                'd': 'D',
+                'e': 'E',
+                'efe': 'F',
+                'f': 'F',
+                'ge': 'G',
+                'jota': 'G',
+                'g': 'G',
+                'hache': 'H',
+                'h': 'H'
+            };
+
+            if (mapaFonetico[limpia]) {
+                procesarOpcion(mapaFonetico[limpia]);
+                return;
+            }
+
+            if (consulta.includes('historial')) {
+                responder('Abrí tu historial de lectura.', urlsSabre.historial, 'Ir a Historial →');
+            } else if (consulta.includes('comunidad') || consulta.includes('solidar')) {
+                responder('Visitá el espacio de Comunidad.', urlsSabre.comunidad, 'Ir a Comunidad →');
+            } else if (consulta.includes('perfil') || consulta.includes('cuenta')) {
+                responder('Revisá los datos de tu cuenta en Perfil.', urlsSabre.perfil, 'Ir a Perfil →');
+            } else if (consulta.includes('préstamo') || consulta.includes('prestamo') || consulta.includes('devol')) {
+                procesarOpcion('B');
+            } else if (consulta.includes('catálogo') || consulta.includes('catalogo') || consulta.includes('libro') || consulta.includes('autor')) {
+                procesarOpcion('A');
+            } else if (consulta.includes('audiolibro') || consulta.includes('audio')) {
+                procesarOpcion('C');
+            } else if (consulta.includes('braille')) {
+                procesarOpcion('D');
+            } else if (consulta.includes('turno')) {
+                procesarOpcion('F');
+            } else if (consulta.includes('humano') || consulta.includes('correo') || consulta.includes('contacto')) {
+                procesarOpcion('G');
+            } else if (consulta.includes('whatsapp')) {
+                procesarOpcion('H');
+            } else if (consulta.includes('hola') || consulta.includes('buenas')) {
+                intentosFallidos = 0;
+                responder('¡Hola! Puedo ayudarte con el catálogo, préstamos, historial, comunidad, audiolibros o braille.');
+            } else if (
+                ['ir', 'abrir', 'dale', 'sí', 'si', 'entrar', 'vamos'].includes(limpia) ||
+                limpia.startsWith('ir ') ||
+                limpia.startsWith('abrir ')
+            ) {
+                if (ultimoEnlace && ultimoEnlace.url) {
+                    const destino = ultimoEnlace;
+                    ultimoEnlace = null;
+                    console.log('[SaBré Voz] Navegando a:', { consulta, limpia, destino });
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                    sessionStorage.setItem(
+                        'sabre_nav_voz',
+                        JSON.stringify({ label: destino.label || 'la sección', ts: Date.now() })
+                    );
+                    if (destino.externa) {
+                        window.open(destino.url, '_blank', 'noopener,noreferrer');
+                    } else {
+                        window.location.assign(destino.url);
+                    }
+                } else {
+                    responder('No hay un enlace pendiente para abrir. Decí una opción de la A a la H o pedime catálogo, préstamos o turno.');
+                }
+            } else if (
+                consulta.includes('repetir') ||
+                consulta.includes('opciones') ||
+                consulta.includes('menú') ||
+                consulta.includes('menu')
+            ) {
+                const repetirOpciones =
+                    'Las opciones son: ' +
+                    'A: buscar libros en el catálogo. ' +
+                    'B: consultar préstamos y devoluciones. ' +
+                    'C: consultar audiolibros. ' +
+                    'D: consultar recursos en braille. ' +
+                    'E: navegar por Inicio, Historial, Comunidad o Perfil. ' +
+                    'F: consultar estado de turno. ' +
+                    'G: ir a contacto por correo. ' +
+                    'H: contactar por WhatsApp. ' +
+                    'Cuando termine, se abre el micrófono para que digas la letra o el tema.';
+                agregarMensaje('Ayudante', 'Te repito las opciones de la A a la H.');
+                hablar(repetirOpciones, () => {
+                    if (modalidad === 'voz' && admiteVoz) escuchar();
+                });
+            } else if (limpia === 'cerrar' || limpia === 'salir') {
+                hablar('Cerrando el ayudante.', null);
+                window.cerrarAyudanteSabre?.();
+            } else {
+                intentosFallidos += 1;
+                responder(
+                    intentosFallidos >= 2
+                        ? 'No pude identificar tu consulta. Elegí una opción de la A a la H o usá la sección de contacto.'
+                        : 'No entendí la consulta. Probá con catálogo, préstamos, historial, comunidad, audiolibros o braille.',
+                    intentosFallidos >= 2 ? urlsSabre.contacto : null,
+                    intentosFallidos >= 2 ? 'Ir a Contacto →' : null
+                );
+                if (intentosFallidos >= 2) intentosFallidos = 0;
+            }
+        }
+
+        function escuchar() {
+            const ConstructorVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!ConstructorVoz) {
+                estadoMicrofono.textContent = 'Este navegador no admite reconocimiento de voz. Usá el texto.';
+                return;
+            }
+
+            detenerReconocimiento();
+            reconocimiento = new ConstructorVoz();
+            reconocimiento.lang = 'es-AR';
+            reconocimiento.continuous = false;
+            reconocimiento.interimResults = false;
+
+            reconocimiento.onstart = () => {
+                botonMicrofono.disabled = true;
+                estadoMicrofono.textContent = 'Te estoy escuchando. Hablá ahora.';
+            };
+            reconocimiento.onresult = (evento) => {
+                const dicho = evento.results[0][0].transcript;
+                estadoMicrofono.textContent = `Escuché: ${dicho}`;
+                interpretarConsulta(dicho);
+            };
+            reconocimiento.onerror = (evento) => {
+                const codigo = evento && evento.error ? evento.error : 'desconocido';
+                let detalle = 'No se pudo completar el reconocimiento de voz. Probá de nuevo o usá el texto.';
+
+                if (codigo === 'not-allowed' || codigo === 'service-not-allowed') {
+                detalle = 'El micrófono está bloqueado o sin permiso en el navegador. Habilitalo y reintentá.';
+                } else if (codigo === 'audio-capture') {
+                detalle = 'No se detectó un micrófono disponible en el equipo.';
+                } else if (codigo === 'no-speech') {
+                detalle = 'No detecté voz. Tocá «Hablar ahora» y hablá cerca del micrófono.';
+                } else if (codigo === 'network') {
+                detalle = 'Error de red al conectar con el servicio de voz del navegador.';
+                }
+
+                estadoMicrofono.textContent = `${detalle} (${codigo})`;
+            };
+            reconocimiento.onend = () => {
+                botonMicrofono.disabled = false;
+                reconocimiento = null;
+            };
+
+            try {
+                reconocimiento.start();
+            } catch (e) {
+                botonMicrofono.disabled = false;
+                estadoMicrofono.textContent = 'No se pudo iniciar el micrófono.';
+            }
+        }
+
+        opcionesModalidad.querySelectorAll('[data-modalidad]').forEach((btn) => {
+            btn.addEventListener('click', () => elegirModalidad(btn.dataset.modalidad));
+        });
+
+        menu.querySelectorAll('[data-opcion]').forEach((btn) => {
+            btn.addEventListener('click', () => procesarOpcion(btn.dataset.opcion));
+        });
+
+        formulario.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = entrada.value.trim();
+            if (!val) return;
+            entrada.value = '';
+            interpretarConsulta(val);
+        });
+
+        botonMicrofono.addEventListener('click', escuchar);
+
+        ventana.querySelector('#cambiar-modalidad').addEventListener('click', () => {
+            detenerReconocimiento();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            modalidad = null;
+            zonaConsulta.hidden = true;
+            opcionesModalidad.hidden = false;
+            agregarMensaje('Ayudante', 'Podés elegir otra modalidad.');
+            opcionesModalidad.querySelector('button').focus();
+        });
+
+        ventana.querySelector('#letra-mayor').addEventListener('click', () => {
+            tamanoLetra = Math.min(tamanoLetra + 2, 24);
+            ventana.style.setProperty('--ayudante-font-size', `${tamanoLetra}px`);
+        });
+
+        ventana.querySelector('#letra-menor').addEventListener('click', () => {
+            tamanoLetra = Math.max(tamanoLetra - 2, 13);
+            ventana.style.setProperty('--ayudante-font-size', `${tamanoLetra}px`);
+        });
+
+        window.cerrarAyudanteSabre = function () {
+            detenerReconocimiento();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            ventana.hidden = true;
+            ultimoDisparador?.focus();
+        };
+
+        ventana.querySelector('#cerrar-ayudante').addEventListener('click', window.cerrarAyudanteSabre);
+        ventana.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.cerrarAyudanteSabre();
+        });
+    }
+
+    window.abrirAyudanteSabre = function (origen) {
+        if (origen) ultimoDisparador = origen;
+        const panel = crearVentanaSiNoExiste();
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) {
+            panel.querySelector('#opciones-modalidad button')?.focus();
+        } else {
+            window.cerrarAyudanteSabre?.();
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        crearVentanaSiNoExiste();
+        document.addEventListener('click', (e) => {
+            const disparador = e.target.closest('.btn-ayudante, #btn-helper, [data-abrir-ayudante]');
+            if (!disparador) return;
+            e.preventDefault();
+            window.abrirAyudanteSabre(disparador);
+        });
+        function obtenerGuiaPaginaActual() {
+            const h1 = document.querySelector('main h1, h1');
+            const tituloSeccion = (h1 && h1.textContent.trim()) || document.title.replace(/\s*-\s*BIBLIOTECA SaBré.*/i, '').trim() || 'sección';
+            const ruta = window.location.pathname.toLowerCase();
+
+            let guia = 'Podés usar el botón del ayudante para elegir una opción o decir un comando.';
+            if (ruta.includes('catalogo')) {
+                guia = 'Estás en el catálogo. Podés buscar libros por título, autor o categoría, escuchar fichas o solicitar y reservar ejemplares.';
+            } else if (ruta.includes('prestamos')) {
+                guia = 'Estás en préstamos. Acá podés revisar tus préstamos activos, reservas y fechas de devolución.';
+            } else if (ruta.includes('historial')) {
+                guia = 'Estás en tu historial de lectura. Acá podés consultar los libros y actividades registradas.';
+            } else if (ruta.includes('comunidad')) {
+                guia = 'Estás en comunidad. Acá podés explorar las novedades y espacios compartidos de la biblioteca.';
+            } else if (ruta.includes('perfil')) {
+                guia = 'Estás en tu perfil. Acá podés revisar y actualizar los datos de tu cuenta.';
+            } else if (ruta.includes('turno')) {
+                guia = 'Estás en la sección de turnos. Acá podés consultar o solicitar un turno en la biblioteca.';
+            } else if (ruta.includes('audiolibro')) {
+                guia = 'Estás en audiolibros. Acá podés explorar y reproducir los recursos en audio disponibles.';
+            } else if (ruta.includes('braille')) {
+                guia = 'Estás en recursos en braille. Acá podés consultar los materiales adaptados disponibles.';
+            } else if (ruta.includes('contacto')) {
+                guia = 'Estás en contacto. Acá podés enviar un mensaje o consulta al equipo de Biblioteca SaBré.';
+            }
+
+            return `Llegaste a ${tituloSeccion}. ${guia}`;
+        }
+
+        (function anunciarLlegadaPorVoz() {
+            const raw = sessionStorage.getItem('sabre_nav_voz');
+            if (!raw) return;
+            sessionStorage.removeItem('sabre_nav_voz');
+
+            try {
+                const info = JSON.parse(raw);
+                if (!info || !info.ts || (Date.now() - info.ts) > 15000) return;
+                if (!('speechSynthesis' in window)) return;
+
+                const locucion = new SpeechSynthesisUtterance(obtenerGuiaPaginaActual());
+                locucion.lang = 'es-AR';
+                locucion.rate = 0.95;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(locucion);
+            } catch (e) {}
+        })();
+    });
+
+    console.log('[Biblioteca SaBré] Ayudante cargado.');
+})();
+</script>
+
+<style>
+html.light body.tema-claro,
+body.tema-claro {
+    background-color: #f4f5f7 !important;
+    color: #111315 !important;
+}
+
+body.tema-claro main,
+body.tema-claro .bg-surface {
+    background-color: #f4f5f7 !important;
+    color: #111315 !important;
+}
+
+body.tema-claro header,
+body.tema-claro nav .nav-inferior-contenedor,
+body.tema-claro .menu-lateral {
+    background-color: #ffffff !important;
+    color: #111315 !important;
+}
+
+body.tema-claro .bg-surface-container,
+body.tema-claro .bg-surface-container-low,
+body.tema-claro .bg-surface-container-high,
+body.tema-claro .bg-surface-container-lowest,
+body.tema-claro .bg-surface-container-highest {
+    background-color: #ffffff !important;
+    color: #111315 !important;
+    border-color: #d4d7dd !important;
+}
+
+body.tema-claro input,
+body.tema-claro select,
+body.tema-claro textarea {
+    background-color: #ffffff !important;
+    color: #111315 !important;
+    border-color: #b8bec8 !important;
+}
+
+body.tema-claro .text-primary,
+body.tema-claro .text-on-surface,
+body.tema-claro .text-on-surface-variant,
+body.tema-claro .text-secondary,
+body.tema-claro .nav-inferior-enlace {
+    color: #181a1f !important;
+}
+
+body.tema-claro .text-primary-container {
+    color: #5c5600 !important;
+}
+
+body.tema-claro .bg-primary-container,
+body.tema-claro .bg-primary {
+    background-color: #d9ef00 !important;
+    color: #0d0e10 !important;
+}
+
+body.tema-claro .bg-primary-container *,
+body.tema-claro .bg-primary * {
+    color: #0d0e10 !important;
+}
+
+body.tema-claro .usuario-menu-dropdown {
+    background-color: #ffffff !important;
+    color: #111315 !important;
+    border: 1px solid #d4d7dd !important;
+}
+
+/* Barra inferior fija oscura (incluso en tema claro) para máximo contraste */
+body.tema-claro nav[aria-label="Navegación principal"],
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-contenedor {
+    background-color: #0d0e10 !important;
+    border-top: 1px solid #464832 !important;
+}
+
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-enlace:not(.activo),
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-enlace:not(.activo) .nav-inferior-etiqueta,
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-enlace:not(.activo) .material-symbols-outlined {
+    color: #e3e2e5 !important;
+    opacity: 1 !important;
+}
+
+/* Estilo unificado del botón activo en la barra inferior */
+nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo,
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo {
+    background-color: #d9ef00 !important;
+    color: #0d0e10 !important;
+    border-radius: 0.5rem !important;
+}
+
+nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo .nav-inferior-icono,
+nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo .nav-inferior-icono .material-symbols-outlined,
+nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo .nav-inferior-etiqueta,
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo .nav-inferior-etiqueta,
+body.tema-claro nav[aria-label="Navegación principal"] .nav-inferior-enlace.activo .material-symbols-outlined {
+    color: #0d0e10 !important;
+    font-weight: 900 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+</style>
+
+<script>
+(function () {
+    const STORAGE_KEY = "sabre_tema_usuario";
+
+    function obtenerBotonTema() {
+        return document.getElementById("theme-toggle-btn");
+    }
+
+    function actualizarIconoBoton(esClaro) {
+        const btn = obtenerBotonTema();
+        if (!btn) return;
+        const icon = btn.querySelector(".material-symbols-outlined");
+        if (icon) {
+            icon.textContent = esClaro ? "light_mode" : "dark_mode";
+        }
+        btn.setAttribute("aria-pressed", String(esClaro));
+        btn.setAttribute(
+            "title",
+            esClaro ? "Cambiar a modo oscuro" : "Cambiar a modo claro"
+        );
+    }
+
+    function aplicarTema(tema, forzarRepintado = false) {
+        const esClaro = tema === "light";
+        const html = document.documentElement;
+        const body = document.body;
+
+        html.classList.toggle("dark", !esClaro);
+        html.classList.toggle("light", esClaro);
+        html.setAttribute("data-theme", tema);
+
+        if (body) {
+            body.classList.toggle("tema-claro", esClaro);
+            body.classList.toggle("dark", !esClaro);
+            body.classList.toggle("light", esClaro);
+            body.setAttribute("data-theme", tema);
+
+            if (forzarRepintado) {
+                void body.offsetHeight;
+            }
+        }
+
+        actualizarIconoBoton(esClaro);
+    }
+
+    const temaInicial = localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+    aplicarTema(temaInicial, false);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const guardado = localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+        aplicarTema(guardado, false);
+    });
+
+    document.addEventListener("click", function (event) {
+        const btn = event.target.closest("#theme-toggle-btn");
+        if (!btn) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const actual = localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+        const siguiente = actual === "light" ? "dark" : "light";
+
+        localStorage.setItem(STORAGE_KEY, siguiente);
+        aplicarTema(siguiente, true);
+    }, true);
+})();
+</script>
+
+</body>
+
+</html>

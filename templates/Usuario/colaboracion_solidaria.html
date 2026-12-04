@@ -1,0 +1,260 @@
+
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Colaboración Solidaria - Biblioteca SaBré{% endblock %}
+
+{% block contenido %}
+
+<main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen px-gutter-mobile">
+
+    <div class="flex flex-col w-full max-w-5xl mx-auto gap-space-md">
+
+        <!-- ENCABEZADO -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-md border border-primary-container">
+
+            <div class="flex items-center gap-space-sm mb-3">
+
+                <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container shrink-0">
+                    <span class="material-symbols-outlined text-[30px]">
+                        volunteer_activism
+                    </span>
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-label-uppercase text-label-uppercase text-primary-container tracking-wider">
+                        COMUNIDAD SaBré
+                    </span>
+
+                    <h1 class="font-headline-md text-headline-md text-primary uppercase tracking-tight">
+                        COLABORACIÓN SOLIDARIA
+                    </h1>
+                </div>
+
+            </div>
+
+            <p class="font-title-card text-title-card text-primary-container leading-relaxed">
+                Un pequeño gesto también puede transformar una realidad.
+            </p>
+
+        </section>
+
+
+        <!-- PRESENTACIÓN -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">diversity_3</span>
+                Una iniciativa que nos conecta
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Biblioteca SaBré es un espacio comunitario público y autogestionado que promueve el acceso libre a la cultura, la lectura y el conocimiento.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                Creemos que la empatía, la solidaridad y el compromiso con quienes atraviesan situaciones difíciles también forman parte de construir una comunidad más inclusiva.
+            </p>
+
+        </section>
+
+
+        <!-- FORMAS DE COLABORAR -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">volunteer_activism</span>
+                ¿Cómo podés colaborar?
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-4">
+                Hay muchas maneras de acompañar iniciativas solidarias. Algunas acciones sencillas pueden ser de gran ayuda para otras personas.
+            </p>
+
+            <div class="flex flex-col gap-space-sm">
+
+                <article class="bg-surface-container-lowest rounded-lg p-space-sm flex items-start gap-space-sm border border-primary-container">
+
+                    <span class="material-symbols-outlined text-primary-container text-[28px]">
+                        grocery
+                    </span>
+
+                    <div>
+                        <h3 class="font-button-text text-button-text text-primary">
+                            Alimentos no perecederos
+                        </h3>
+
+                        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                            Acercar alimentos a comedores comunitarios, merenderos o instituciones barriales que los necesiten.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="bg-surface-container-lowest rounded-lg p-space-sm flex items-start gap-space-sm border border-primary-container">
+
+                    <span class="material-symbols-outlined text-primary-container text-[28px]">
+                        checkroom
+                    </span>
+
+                    <div>
+                        <h3 class="font-button-text text-button-text text-primary">
+                            Ropa en buen estado
+                        </h3>
+
+                        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                            Compartir prendas que ya no utilizás con roperos comunitarios, espacios de donación o instituciones cercanas.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="bg-surface-container-lowest rounded-lg p-space-sm flex items-start gap-space-sm border border-primary-container">
+
+                    <span class="material-symbols-outlined text-primary-container text-[28px]">
+                        volunteer_activism
+                    </span>
+
+                    <div>
+                        <h3 class="font-button-text text-button-text text-primary">
+                            Otras iniciativas comunitarias
+                        </h3>
+
+                        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                            Acompañar actividades, propuestas y acciones solidarias impulsadas por organizaciones y vecinos de tu comunidad.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIBERTAD PARA COLABORAR -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">favorite</span>
+                Tu colaboración, tu decisión
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Podés elegir libremente cualquier institución, comedor, merendero o espacio comunitario cercano. No es necesario realizar donaciones a través de Biblioteca SaBré ni coordinar previamente con nosotros.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                Si lo deseás, podés mencionar que conociste la iniciativa a través de Biblioteca SaBré. Es completamente opcional.
+            </p>
+
+        </section>
+
+
+        <!-- GRATUIDAD E INCONDICIONALIDAD -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">volunteer_activism</span>
+                La solidaridad nunca es una obligación
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Todos los servicios de Biblioteca SaBré son gratuitos e incondicionales. El acceso a los libros, materiales adaptados, recursos informáticos y demás propuestas no depende de realizar ningún aporte.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                No existe obligación de donar, colaborar periódicamente, asumir compromisos ni demostrar que se realizó alguna acción solidaria.
+            </p>
+
+            <p class="font-body-base text-body-base text-primary font-semibold leading-relaxed">
+                Cada persona decide libremente si desea colaborar, cuándo y de qué manera. Incluso un gesto ocasional puede significar mucho.
+            </p>
+
+        </section>
+
+
+        <!-- PRIVACIDAD Y RECONOCIMIENTO -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">visibility_off</span>
+                Solidaridad sin necesidad de reconocimiento
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Cada persona puede colaborar de manera anónima. No es necesario proporcionar nombres, datos personales ni compartir públicamente las acciones realizadas.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                Quienes deseen compartir voluntariamente sus experiencias podrán hacerlo en un espacio comunitario de reconocimiento. La publicación de fotografías o menciones será siempre opcional y deberá respetar el consentimiento y la privacidad de las personas involucradas.
+            </p>
+
+        </section>
+
+
+        <!-- SENTIDO COMUNITARIO -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">diversity_1</span>
+                ¿Por qué promovemos estas acciones?
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Porque creemos que una comunidad se fortalece cuando puede reconocer las necesidades de quienes la integran y actuar con empatía frente a las dificultades de otras personas.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Biblioteca SaBré trabaja para acercar la lectura, la cultura y el conocimiento a todas las personas, especialmente a quienes enfrentan barreras de acceso, como las personas con discapacidad visual.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                Promover la solidaridad es también construir vínculos, generar conciencia colectiva y acompañar iniciativas que contribuyan a una sociedad más sensible, participativa y comprometida.
+            </p>
+
+        </section>
+
+
+        <!-- FRASE FINAL -->
+        <section class="bg-surface-container-high rounded-xl p-space-md shadow-md border border-primary-container text-center">
+
+            <p class="font-title-card text-title-card text-primary leading-relaxed italic max-w-2xl mx-auto">
+                <span class="text-primary-container text-[28px] font-bold not-italic leading-none"
+                      style="margin-right: -6px;">“</span>A veces, aquello que ya no necesitamos puede ser justamente lo que otra persona está necesitando.<span class="text-primary-container text-[28px] font-bold not-italic leading-none"
+                      style="margin-left: -6px;">”</span>
+            </p>
+
+            <div class="w-16 h-1 bg-primary-container mx-auto my-4 rounded-full"></div>
+
+            <h2 class="font-headline-md text-headline-md text-primary uppercase">
+                Biblioteca SaBré
+            </h2>
+
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                La cultura nos conecta y la solidaridad nos acerca.
+            </p>
+
+        </section>
+
+
+        <!-- VOLVER AL INICIO -->
+        <div class="flex justify-center py-3">
+
+            <a href="{% url 'index_usuario' %}"
+               class="w-full sm:w-auto min-h-[48px] px-space-md py-3 rounded bg-primary-container hover:bg-primary text-on-primary font-button-text text-button-text uppercase tracking-wider flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container">
+
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver al inicio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

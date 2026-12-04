@@ -1,0 +1,25 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Correo Enviado - BIBLIOTECA SaBré{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Administrador/style.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<main class="main-content main-login-container" style="padding-top: 7rem !important;">
+    <div class="tarjeta-login" style="max-width: 500px; width: 100%; margin: 0 auto; text-align: center;">
+        <div class="service-icon-box" style="margin: 0 auto 1rem;">
+            <span class="material-symbols-outlined">mark_email_read</span>
+        </div>
+        <h1 class="tarjeta-titulo">Revisá tu correo</h1>
+        <p class="tarjeta-descripcion" style="min-height: 0;">
+            Si existe una cuenta vinculada a ese email, te enviamos tu <strong>nombre de usuario</strong> y el enlace para cambiar tu contraseña. Revisá también la carpeta de spam.
+        </p>
+        <div class="tarjeta-footer">
+            <a href="{% url 'login' %}" class="link-registro-gold">Volver al inicio de sesión</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,1426 @@
+{% extends "Usuario/base_usuario.html" %}
+
+{% block title %}BIBLIOTECA SaBré - Comunidad{% endblock %}
+
+{% block encabezado %}
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+        <div class="flex items-center gap-space-sm">
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+            </button>
+
+            <div class="flex flex-col">
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">BIBLIOTECA SaBré</span>
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">Comunidad</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-space-xs">
+            <a href="{% url 'accesibilidad' %}"
+               aria-label="Opciones de accesibilidad"
+               class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">accessibility_new</span>
+            </a>
+
+            <button type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Cambiar tema"
+                    class="w-9 h-9 rounded-full bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+
+            <div class="usuario-menu-wrapper">
+                <button type="button"
+                        id="btn-menu-usuario"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu-usuario"
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]">
+                        person
+                    </span>
+                </button>
+
+                <div id="dropdown-menu-usuario"
+                     class="usuario-menu-dropdown"
+                     role="menu"
+                     hidden>
+                    <div class="usuario-menu-datos">
+                        <span class="usuario-menu-nombre">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Visitante
+                            {% endif %}
+                        </span>
+                        {% if user.is_authenticated %}
+                            <span class="usuario-menu-alias">@{{ perfil.alias|default:user.username }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <button type="button"
+                                id="boton-cerrar-sesion-header"
+                                class="usuario-menu-cerrar"
+                                role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="usuario-menu-cerrar" style="color: #d9ef00;" role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                            <span>Iniciar sesión</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block fondo_menu %}
+<!-- Fondo oscuro del menú -->
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+{% endblock %}
+
+{% block menu_lateral %}
+<!-- Menú lateral -->
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+
+    <div class="menu-lateral-cabecera">
+        <strong>BIBLIOTECA SaBré</strong>
+
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+    </div>
+
+    <nav class="menu-lateral-enlaces">
+        <a href="{% url 'index_usuario' %}">Inicio</a>
+        <a href="{% url 'usuario_catalogo' %}">Catálogo</a>
+        <a href="{% url 'usuario_prestamos' %}">Préstamos</a>
+        <a href="{% url 'usuario_historial' %}">Historial</a>
+        <a href="{% url 'usuario_comunidad' %}">Comunidad</a>
+        <a href="{% url 'usuario_perfil' %}">Perfil</a>
+    </nav>
+</aside>
+{% endblock %}
+
+{% block contenido %}
+<!-- Contenido Principal -->
+<main class="flex flex-col relative w-full pt-32 pb-32 bg-surface min-h-screen px-gutter-mobile">
+    <div class="flex flex-col w-full pb-6 space-y-space-sm">
+
+        <!-- Banner de Bienvenida -->
+        <section class="w-full bg-surface-container-low p-space-sm rounded-xl relative overflow-hidden shadow-md">
+            <div class="flex items-start gap-space-sm">
+                <div class="w-11 h-11 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-on-primary text-[26px]" style="font-variation-settings: 'FILL' 1;">groups</span>
+                </div>
+
+                <div class="flex flex-col min-w-0">
+                    <span class="font-label-uppercase text-label-uppercase text-primary-container tracking-wider uppercase">Ágora Cívica Accesible</span>
+                    <h2 class="font-headline-md text-headline-md text-primary mt-0.5 tracking-tight">COMUNIDAD SABRÉ</h2>
+                    <p class="font-body-base text-body-base text-secondary mt-1">Espacio de Encuentro e Intercambio Libre. Comparte tu voz, califica nuestras obras e impulsa el desarrollo de la biblioteca.</p>
+                </div>
+            </div>
+
+            <div class="mt-space-xs bg-surface-container-lowest p-space-xs px-space-sm rounded-lg flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-primary-container text-[20px] shrink-0">verified_user</span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    <strong class="text-primary font-bold">Privacidad Blindada:</strong> Solo se muestra tu alias público de lector, nunca tu nombre real ni datos de contacto.
+                </p>
+            </div>
+        </section>
+
+        <!-- Navegación por Pestañas -->
+        <section aria-label="Secciones de la Comunidad" class="w-full">
+            <div class="grid grid-cols-3 gap-1 bg-surface-container-lowest p-1 rounded-xl shadow-sm" role="tablist">
+                <button type="button" id="tab-community-exp" data-tab="experiencias" class="tab-community-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg {% if tab_activa == 'experiencias' or not tab_activa %}bg-primary-container text-on-primary{% else %}bg-transparent text-secondary hover:text-primary{% endif %} font-button-text text-button-text uppercase tracking-wider transition-all" role="tab" aria-selected="{% if tab_activa == 'experiencias' or not tab_activa %}true{% else %}false{% endif %}">
+                    <span class="material-symbols-outlined text-[20px] mb-0.5">forum</span>
+                    <span class="truncate w-full text-center">Experiencias</span>
+                </button>
+
+                <button type="button" id="tab-community-val" data-tab="valoraciones" class="tab-community-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg {% if tab_activa == 'valoraciones' %}bg-primary-container text-on-primary{% else %}bg-transparent text-secondary hover:text-primary{% endif %} font-button-text text-button-text uppercase tracking-wider transition-all" role="tab" aria-selected="{% if tab_activa == 'valoraciones' %}true{% else %}false{% endif %}">
+                    <span class="material-symbols-outlined text-[20px] mb-0.5">star</span>
+                    <span class="truncate w-full text-center">Valoraciones</span>
+                </button>
+
+                <button type="button" id="tab-community-sug" data-tab="sugerencias" class="tab-community-btn flex flex-col items-center justify-center py-2 px-1 rounded-lg {% if tab_activa == 'sugerencias' %}bg-primary-container text-on-primary{% else %}bg-transparent text-secondary hover:text-primary{% endif %} font-button-text text-button-text uppercase tracking-wider transition-all" role="tab" aria-selected="{% if tab_activa == 'sugerencias' %}true{% else %}false{% endif %}">
+                    <span class="material-symbols-outlined text-[20px] mb-0.5">lightbulb</span>
+                    <span class="truncate w-full text-center">Sugerencias</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PANEL 1: EXPERIENCIAS -->
+        <div id="panel-experiencias" class="{% if tab_activa == 'experiencias' or not tab_activa %}flex{% else %}hidden{% endif %} flex-col space-y-space-sm w-full" role="tabpanel">
+            <div class="w-full flex items-center justify-between bg-surface-container p-space-sm rounded-xl">
+                <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary-container text-[22px]">record_voice_over</span>
+                    <span class="font-title-card text-title-card text-primary">Voces Ciudadanas</span>
+                </div>
+
+                <button type="button" id="btn-open-share-modal" class="h-10 px-space-sm bg-primary-container text-on-primary hover:bg-primary font-button-text text-button-text uppercase rounded-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined text-[20px]">add_comment</span>
+                    <span>+ Compartir</span>
+                </button>
+            </div>
+
+            <!-- Formulario Desplegable para Publicar -->
+            <form id="share-modal-box" method="POST" action="{% url 'usuario_comunidad' %}" enctype="multipart/form-data" class="hidden flex-col bg-surface-container-high p-space-md rounded-xl space-y-space-sm shadow-md">
+                {% csrf_token %}
+                <input type="hidden" name="accion" value="experiencia">
+
+                <div class="flex justify-between items-center">
+                    <span class="font-headline-md text-headline-md text-primary">Tu Vivencia en SaBré</span>
+                    <button type="button" id="btn-close-share-modal" class="w-10 h-10 flex items-center justify-center text-secondary hover:text-primary">
+                        <span class="material-symbols-outlined text-[24px]">close</span>
+                    </button>
+                </div>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Publica con tu seudónimo verificado (<strong class="text-primary-container">@{{ perfil.alias|default:"LectorLibre" }}</strong>). Podés escribir tu opinión o grabar/subir un audio.</p>
+
+                <div class="flex flex-col space-y-1">
+                    <label class="font-label-uppercase text-label-uppercase text-primary uppercase" for="experience-category">Eje Temático</label>
+                    <div class="relative">
+                        <select id="experience-category" name="categoria" class="w-full h-12 bg-surface-container-lowest text-primary px-3 rounded-lg appearance-none font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container">
+                            <option value="General">General / Opinión Libre</option>
+                            <option value="Audiolibros">Audiolibros y Narración Sonora</option>
+                            <option value="Macrotexto">Macrotexto y Formato Braille</option>
+                            <option value="Talleres">Talleres y Grupos de Lectura</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-secondary">expand_more</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-1">
+                    <label class="font-label-uppercase text-label-uppercase text-primary uppercase" for="experience-text">Testimonio o Recomendación (opcional si enviás audio)</label>
+                    <textarea id="experience-text" name="contenido" rows="3" placeholder="Escribe tu comentario sobre un libro o servicio..." class="w-full bg-surface-container-lowest text-primary p-3 rounded-lg font-body-base text-body-base placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
+                </div>
+
+                <!-- Audio en Experiencias -->
+                <div id="exp-bloque-audio" class="rounded-xl border border-outline-variant bg-surface-container-lowest p-3 flex flex-col gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex flex-col gap-1 min-w-0">
+                            <span class="font-label-uppercase text-label-uppercase text-primary-container flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                                <span>Audio de voz (opcional)</span>
+                            </span>
+                            <span id="exp-audio-estado" role="status" aria-live="polite" class="font-body-sm text-body-sm text-on-surface-variant">
+                                Sin audio adjunto
+                            </span>
+                        </div>
+                        <button type="button"
+                                id="exp-btn-cerrar-x"
+                                data-prefix="exp"
+                                aria-label="Descartar audio sin confirmar y volver a intentar"
+                                title="Descartar audio sin confirmar"
+                                class="btn-descartar-audio-x w-9 h-9 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/50 flex items-center justify-center shrink-0 transition-colors">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="exp-btn-grabar" data-prefix="exp" class="btn-grabar-audio min-h-[44px] px-3 py-2 rounded-lg bg-primary-container text-on-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                            <span>Grabar audio</span>
+                        </button>
+                        <button type="button" id="exp-btn-detener" data-prefix="exp" disabled class="btn-detener-audio min-h-[44px] px-3 py-2 rounded-lg bg-surface-container-highest text-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5 disabled:opacity-40">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span>
+                            <span>Detener</span>
+                        </button>
+                        <label for="exp-input-audio" class="min-h-[44px] px-3 py-2 rounded-lg border border-outline-variant bg-surface-container text-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5 cursor-pointer hover:border-primary-container">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                            <span>Subir audio</span>
+                        </label>
+                        <input id="exp-input-audio" name="audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.webm" class="sr-only" data-prefix="exp">
+                        <input type="hidden" id="exp-audio-rechazado" name="audio_rechazado" value="0">
+                        <button type="button" id="exp-btn-borrar-audio" data-prefix="exp" class="btn-borrar-audio min-h-[44px] px-3 py-2 rounded-lg border border-red-500/40 bg-surface-container text-red-400 hover:bg-red-600/20 font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                            <span>Borrar</span>
+                        </button>
+                        <button type="button" id="exp-btn-voz" data-prefix="exp" aria-pressed="false" class="btn-voz-audio min-h-[44px] px-3 py-2 rounded-lg border border-primary-container/60 bg-surface-container text-primary-container hover:bg-surface-container-highest font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+                            <span>Comando por voz</span>
+                        </button>
+                    </div>
+                    <audio id="exp-preview-audio" controls class="hidden w-full"></audio>
+                </div>
+
+                                <!-- Fotografías de la Experiencia -->
+                <div class="flex flex-col gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest p-3">
+
+                    <label for="exp-input-fotos"
+                           class="font-label-uppercase text-label-uppercase text-primary-container flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+                        Fotografías (opcional)
+                    </label>
+
+                    <input
+                        id="exp-input-fotos"
+                        name="fotos"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        multiple
+                        class="w-full text-primary font-body-sm"
+                    >
+
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Podés adjuntar hasta 5 fotografías en JPG, PNG o WEBP. Máximo 5 MB por fotografía.
+                    </p>
+
+                </div>
+
+                <button type="submit" id="btn-publish-experience" class="w-full h-12 bg-primary-container text-on-primary font-button-text text-button-text uppercase rounded-lg flex items-center justify-center gap-2 active:scale-98 transition-transform">
+                    <span class="material-symbols-outlined text-[20px]">send</span>
+                    <span>Publicar en el Muro Comunitario</span>
+                </button>
+            </form>
+
+            <!-- Muro de Experiencias -->
+            <div id="experience-feed" class="flex flex-col space-y-space-sm">
+                {% for exp in experiencias %}
+                <article class="bg-surface-container-low p-space-sm rounded-xl flex flex-col space-y-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 overflow-hidden">
+                                {% if exp.autor.avatar %}
+                                    <img src="{{ exp.autor.avatar }}" alt="Avatar de @{{ exp.autor.alias }}" class="w-full h-full object-cover">
+                                {% else %}
+                                    <span class="material-symbols-outlined text-primary-container" style="font-size: 22px; line-height: 1; color: #d9ef00;">person</span>
+                                {% endif %}
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-button-text text-button-text text-primary-container">@{{ exp.autor.alias }}</span>
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Socio Comunitario • {{ exp.creado_en|date:"d/m/Y" }}</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-uppercase text-label-uppercase">{{ exp.categoria }}</span>
+                    </div>
+
+                    {% if exp.contenido %}
+                    <p class="font-body-base text-body-base text-on-surface pt-0.5">
+                        "{{ exp.contenido }}"
+                    </p>
+                    {% endif %}
+
+                    {% if exp.audio %}
+                    <div class="pt-1">
+                        <audio controls preload="metadata" playsinline src="{{ exp.audio.url }}" aria-label="Escuchar audio de experiencia de @{{ exp.autor.alias }}" class="w-full">
+                            Tu navegador no soporta la reproducción de audio.
+                        </audio>
+                    </div>
+                    {% endif %}
+                 <!-- Fotografías aprobadas de la experiencia -->
+                    {% for foto in exp.fotos.all %}
+                        {% if foto.estado == 'aprobada' %}
+                            <div class="pt-2">
+                                <img
+                                    src="{{ foto.imagen.url }}"
+                                    alt="Fotografía compartida por @{{ exp.autor.alias }}"
+                                    loading="lazy"
+                                    class="w-full max-h-96 object-contain rounded-xl border border-outline-variant"
+                                >
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    <div class="flex items-center justify-between pt-space-xs text-on-surface-variant">
+                        <button type="button" data-url="{% url 'coincidir_experiencia' exp.id %}" class="btn-like-post flex items-center gap-1 text-primary-container hover:opacity-80">
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+                            <span class="font-body-sm text-body-sm font-bold"><span class="like-count">{{ exp.coincidencias }}</span> coincidieron</span>
+                        </button>
+                        <div class="flex items-center gap-3">
+                            {% if perfil and exp.autor_id == perfil.id %}
+                            <form method="POST" action="{% url 'eliminar_experiencia_usuario' exp.id %}" class="inline">
+                                {% csrf_token %}
+                                <button type="submit" aria-label="Borrar mi experiencia" class="inline-flex items-center gap-1 text-red-400 hover:text-red-300 font-body-sm text-body-sm">
+                                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                                    <span>Borrar</span>
+                                </button>
+                            </form>
+                            {% endif %}
+                            <span class="font-body-sm text-body-sm text-secondary">Verificado</span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+
+                <!-- Tarjeta 1 -->
+                <article class="bg-surface-container-low p-space-sm rounded-xl flex flex-col space-y-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary-container text-[22px]">person</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-button-text text-button-text text-primary-container">@LectorComunitario</span>
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Socio Activo • Hace 2 días</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-uppercase text-label-uppercase">Audiolibros</span>
+                    </div>
+
+                    <p class="font-body-base text-body-base text-on-surface pt-0.5">
+                        "Escuché la versión sonora de <strong>Don Quijote de la Mancha</strong>. La calidad de voz dramatizada es genial y me ayudó muchísimo a completar mi lectura semanal."
+                    </p>
+
+                    <div class="flex items-center justify-between pt-space-xs text-on-surface-variant">
+                        <button type="button" class="btn-like-post flex items-center gap-1 text-primary-container hover:opacity-80">
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+                            <span class="font-body-sm text-body-sm font-bold"><span class="like-count">28</span> coincidieron</span>
+                        </button>
+                        <span class="font-body-sm text-body-sm text-secondary">Verificado</span>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="bg-surface-container-low p-space-sm rounded-xl flex flex-col space-y-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary-container text-[22px]">person</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-button-text text-button-text text-primary-container">@RosaLectora</span>
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Club de Lectura • Hace 5 días</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-uppercase text-label-uppercase">Macrotexto</span>
+                    </div>
+
+                    <p class="font-body-base text-body-base text-on-surface pt-0.5">
+                        "Pedí el ejemplar impreso en tipografía ampliada de <strong>Cien Años de Soledad</strong>. El interlineado generoso permite leer sin fatiga visual. ¡Muy recomendado!"
+                    </p>
+
+                    <div class="flex items-center justify-between pt-space-xs text-on-surface-variant">
+                        <button type="button" class="btn-like-post flex items-center gap-1 text-primary-container hover:opacity-80">
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+                            <span class="font-body-sm text-body-sm font-bold"><span class="like-count">19</span> coincidieron</span>
+                        </button>
+                        <span class="font-body-sm text-body-sm text-secondary">Sede Central</span>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="bg-surface-container-low p-space-sm rounded-xl flex flex-col space-y-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary-container text-[22px]">person</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-button-text text-button-text text-primary-container">@MateoEstudiante</span>
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Economía • Hace 1 semana</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-uppercase text-label-uppercase">Estudio</span>
+                    </div>
+
+                    <p class="font-body-base text-body-base text-on-surface pt-0.5">
+                        "Excelente catálogo para materias de Ciencias Sociales. Consulté los volúmenes de <strong>Economía Política</strong> y pude estudiar sin inconvenientes."
+                    </p>
+
+                    <div class="flex items-center justify-between pt-space-xs text-on-surface-variant">
+                        <button type="button" class="btn-like-post flex items-center gap-1 text-primary-container hover:opacity-80">
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+                            <span class="font-body-sm text-body-sm font-bold"><span class="like-count">34</span> coincidieron</span>
+                        </button>
+                        <span class="font-body-sm text-body-sm text-secondary">Sala Adaptada</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PANEL 2: VALORACIONES DE LIBROS Y SERVICIOS -->
+        <div id="panel-valoraciones" class="{% if tab_activa == 'valoraciones' %}flex{% else %}hidden{% endif %} flex-col space-y-space-md w-full" role="tabpanel">
+
+            <!-- Puntuación Global -->
+            <section class="bg-surface-container p-space-md rounded-xl flex flex-col items-center justify-center text-center shadow-md">
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-widest">Índice de Satisfacción General</span>
+
+                <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-display-hero text-display-hero text-primary-container font-black">{{ promedio_valoraciones|default:"4.9" }}</span>
+                    <span class="font-headline-md text-headline-md text-secondary">/ 5.0</span>
+                </div>
+
+                <div class="flex items-center gap-1 text-primary-container my-1">
+                    <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+
+                <p class="font-body-sm text-body-sm text-secondary">Valoraciones de 842 usuarios en el catálogo de libros y servicios.</p>
+            </section>
+
+            <!-- Valoración Individual de Obras Populares -->
+            <section class="flex flex-col space-y-space-sm">
+                <h3 class="font-headline-md text-headline-md text-primary">Obras y Servicios Más Valorados</h3>
+
+               
+{% for obra in libros_valorados %}
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col space-y-2 shadow-sm">
+    <div class="flex justify-between items-center gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-primary-container text-[20px]">book</span>
+            <span class="font-title-card text-title-card text-primary">{{ obra.item }}</span>
+        </div>
+        <div class="flex items-center gap-1 text-primary-container font-headline-md text-headline-md shrink-0">
+            <span>{{ obra.promedio|floatformat:1 }}</span>
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+        </div>
+    </div>
+
+    <div class="flex justify-end">
+        {% if obra.cantidad %}
+        <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary-container font-label-uppercase text-label-uppercase shrink-0">
+            {{ obra.cantidad }} voto{{ obra.cantidad|pluralize }}
+        </span>
+        {% endif %}
+    </div>
+
+    <div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+        <div class="h-full bg-primary-container rounded-full" style="width: {{ obra.porcentaje }}%;"></div>
+    </div>
+</div>
+{% endfor %}
+            </section>
+
+            <!-- Formulario para Calificar un Libro / Servicio -->
+            <form method="POST" action="{% url 'usuario_comunidad' %}" enctype="multipart/form-data" class="bg-surface-container p-space-md rounded-xl flex flex-col space-y-space-sm shadow-sm">
+                {% csrf_token %}
+                <input type="hidden" name="accion" value="valoracion">
+
+                <h3 class="font-headline-md text-headline-md text-primary">Registrar una Valoración</h3>
+                <p class="font-body-base text-body-base text-secondary">
+                    Seleccioná una obra o servicio y contanos tu experiencia mediante un comentario en audio. La puntuación será asignada por la administración después de escuchar tu valoración.
+                </p>
+
+                <div class="flex flex-col space-y-1">
+                    <label class="font-label-uppercase text-label-uppercase text-primary uppercase" for="select-item-rating">Elegir Item</label>
+                    <select id="select-item-rating" name="item" class="w-full h-12 bg-surface-container-lowest text-primary px-3 rounded-lg appearance-none font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container">
+                        <option value="Don Quijote de la Mancha">Don Quijote de la Mancha</option>
+                        <option value="Economía Política">Economía Política</option>
+                        <option value="Cien Años de Soledad">Cien Años de Soledad</option>
+                        <option value="Poesía Completa">Poesía Completa</option>
+                        <option value="Atención General de Biblioteca">Atención General de Biblioteca</option>
+                    </select>
+                </div>
+
+                <!-- Puntuación de la valoración -->
+                <div class="flex flex-col space-y-2">
+                    <span class="font-label-uppercase text-label-uppercase text-primary uppercase">
+                            Tu puntuación
+                    </span>
+
+                    <input
+                        type="hidden"
+                        id="rating-score-input"
+                        name="puntuacion"
+                        value="0"
+                    >
+
+                    <div
+                        id="interactive-star-rating"
+                        class="flex items-center justify-around py-3 bg-surface-container-lowest rounded-lg"
+                        role="group"
+                        aria-label="Seleccionar puntuación de 1 a 5 estrellas"
+                    >
+                        <button type="button" class="star-btn p-2 text-secondary hover:text-primary-container transition-colors focus:outline-none" data-score="1" aria-label="1 estrella">
+                            <span class="material-symbols-outlined text-[30px]" style="color: #a1a1aa; font-variation-settings: 'FILL' 0;">star</span>
+                        </button>
+
+                        <button type="button" class="star-btn p-2 text-secondary hover:text-primary-container transition-colors focus:outline-none" data-score="2" aria-label="2 estrellas">
+                            <span class="material-symbols-outlined text-[30px]" style="color: #a1a1aa; font-variation-settings: 'FILL' 0;">star</span>
+                        </button>
+
+                        <button type="button" class="star-btn p-2 text-secondary hover:text-primary-container transition-colors focus:outline-none" data-score="3" aria-label="3 estrellas">
+                            <span class="material-symbols-outlined text-[30px]" style="color: #a1a1aa; font-variation-settings: 'FILL' 0;">star</span>
+                        </button>
+
+                        <button type="button" class="star-btn p-2 text-secondary hover:text-primary-container transition-colors focus:outline-none" data-score="4" aria-label="4 estrellas">
+                            <span class="material-symbols-outlined text-[30px]" style="color: #a1a1aa; font-variation-settings: 'FILL' 0;">star</span>
+                        </button>
+
+                        <button type="button" class="star-btn p-2 text-secondary hover:text-primary-container transition-colors focus:outline-none" data-score="5" aria-label="5 estrellas">
+                            <span class="material-symbols-outlined text-[30px]" style="color: #a1a1aa; font-variation-settings: 'FILL' 0;">star</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audio en Valoraciones -->
+                <div id="val-bloque-audio" class="rounded-xl border border-outline-variant bg-surface-container-lowest p-3 flex flex-col gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex flex-col gap-1 min-w-0">
+                            <span class="font-label-uppercase text-label-uppercase text-primary-container flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                                <span>Comentario en audio (opcional)</span>
+                            </span>
+                            <span id="val-audio-estado" role="status" aria-live="polite" class="font-body-sm text-body-sm text-on-surface-variant">
+                                Sin audio adjunto
+                            </span>
+                        </div>
+                        <button type="button"
+                                id="val-btn-cerrar-x"
+                                data-prefix="val"
+                                aria-label="Descartar audio sin confirmar y volver a intentar"
+                                title="Descartar audio sin confirmar"
+                                class="btn-descartar-audio-x w-9 h-9 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/50 flex items-center justify-center shrink-0 transition-colors">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="val-btn-grabar" data-prefix="val" class="btn-grabar-audio min-h-[44px] px-3 py-2 rounded-lg bg-primary-container text-on-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                            <span>Grabar audio</span>
+                        </button>
+                        <button type="button" id="val-btn-detener" data-prefix="val" disabled class="btn-detener-audio min-h-[44px] px-3 py-2 rounded-lg bg-surface-container-highest text-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5 disabled:opacity-40">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span>
+                            <span>Detener</span>
+                        </button>
+                        <label for="val-input-audio" class="min-h-[44px] px-3 py-2 rounded-lg border border-outline-variant bg-surface-container text-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5 cursor-pointer hover:border-primary-container">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                            <span>Subir audio</span>
+                        </label>
+                        <input id="val-input-audio" name="audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.webm" class="sr-only" data-prefix="val">
+                        <input type="hidden" id="val-audio-rechazado" name="audio_rechazado" value="0">
+                        <button type="button" id="val-btn-borrar-audio" data-prefix="val" class="btn-borrar-audio min-h-[44px] px-3 py-2 rounded-lg border border-red-500/40 bg-surface-container text-red-400 hover:bg-red-600/20 font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                            <span>Borrar</span>
+                        </button>
+                    </div>
+                    <audio id="val-preview-audio" controls class="hidden w-full"></audio>
+                </div>
+
+                <button type="submit" id="btn-submit-rating" class="w-full h-12 bg-primary-container text-on-primary font-button-text text-button-text uppercase rounded-lg flex items-center justify-center gap-2 active:scale-98 transition-transform">
+                    <span class="material-symbols-outlined text-[20px]">grade</span>
+                    <span>Enviar Valoración</span>
+                </button>
+            </form>
+
+            <!-- Valoraciones Recientes de la Comunidad -->
+<section class="flex flex-col space-y-space-sm">
+    <div class="flex items-center justify-between">
+        <h3 class="font-headline-md text-headline-md text-primary">
+            Valoraciones Recientes
+        </h3>
+        <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary-container font-label-uppercase text-label-uppercase">
+            Comunidad
+        </span>
+    </div>
+
+    {% for val in valoraciones %}
+    <article class="bg-surface-container-low p-space-sm rounded-xl flex flex-col space-y-space-xs shadow-sm">
+
+        <div class="flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-xs min-w-0">
+                <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 overflow-hidden">
+                    {% if val.autor.avatar %}
+                        <img src="{{ val.autor.avatar }}" alt="Avatar de @{{ val.autor.alias }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <span class="material-symbols-outlined text-primary-container" style="font-size: 22px; line-height: 1; color: #d9ef00;">person</span>
+                    {% endif %}
+                </div>
+
+                <div class="flex flex-col min-w-0">
+                    <span class="font-title-card text-title-card text-primary truncate">{{ val.item }}</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">
+                        @{{ val.autor.alias }} • {{ val.creado_en|date:"d/m/Y" }}
+                    </span>
+                </div>
+            </div>
+
+            {% if val.estado == "verificada" and val.puntuacion %}
+                <div class="flex items-center gap-1 text-primary-container font-headline-md text-headline-md shrink-0">
+                    <span>{{ val.puntuacion }}.0</span>
+                    <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+            {% else %}
+                <span class="px-2 py-1 rounded bg-surface-container-highest text-primary-container font-label-uppercase text-label-uppercase shrink-0">
+                    Pendiente de revisión
+                </span>
+            {% endif %}
+        </div>
+
+        {% if perfil and val.autor_id == perfil.id %}
+        <div class="flex justify-end pt-1">
+            <form method="POST" action="{% url 'eliminar_valoracion_usuario' val.id %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" aria-label="Borrar mi valoración" class="inline-flex items-center gap-1 text-red-400 hover:text-red-300 font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    <span>Borrar</span>
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if val.audio %}
+        <div class="pt-1">
+            <audio controls preload="metadata" src="{{ val.audio.url }}" aria-label="Escuchar audio de valoración de @{{ val.autor.alias }}" class="w-full">
+                Tu navegador no soporta la reproducción de audio.
+            </audio>
+        </div>
+        {% endif %}
+
+    </article>
+    {% empty %}
+    <p class="font-body-sm text-body-sm text-secondary">
+        Todavía no hay valoraciones individuales registradas.
+    </p>
+    {% endfor %}
+</section>
+</div>
+
+        <!-- PANEL 3: SUGERENCIAS -->
+        <div id="panel-sugerencias" class="{% if tab_activa == 'sugerencias' %}flex{% else %}hidden{% endif %} flex-col space-y-space-md w-full" role="tabpanel">
+            <section class="bg-surface-container-low p-space-md rounded-xl space-y-space-md shadow-md">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[24px]">tips_and_updates</span>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <h3 class="font-headline-md text-headline-md text-primary">Buzón de Sugerencias</h3>
+                        <p class="font-body-base text-body-base text-secondary mt-0.5">Propón adquisiciones de libros, audiolibros o mejoras para la biblioteca por escrito o por audio.</p>
+                    </div>
+                </div>
+
+                <form id="suggestion-form" method="POST" action="{% url 'usuario_comunidad' %}" enctype="multipart/form-data" class="flex flex-col space-y-space-sm">
+                    {% csrf_token %}
+                    <input type="hidden" name="accion" value="sugerencia">
+
+                    <div class="flex flex-col space-y-1">
+                        <label class="font-label-uppercase text-label-uppercase text-primary uppercase" for="suggestion-type">Tipo de Propuesta</label>
+
+                        <div class="relative">
+                            <select id="suggestion-type" name="tipo" required class="w-full h-12 bg-surface-container-lowest text-primary px-3 rounded-lg appearance-none font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container">
+                                <option value="Nuevo Libro">Solicitud de Nuevo Libro o Audiolibro</option>
+                                <option value="Taller">Propuesta de Taller / Actividad</option>
+                                <option value="Accesibilidad">Sugerencia de Accesibilidad</option>
+                                <option value="Otro">Otras Mejoras</option>
+                            </select>
+
+                            <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-secondary">expand_more</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-1">
+                        <label class="font-label-uppercase text-label-uppercase text-primary uppercase" for="suggestion-title">Título o Asunto</label>
+                        <input id="suggestion-title" name="titulo" type="text" required placeholder="Ej: Adquisición de libro sobre Microeconomía" class="w-full h-12 bg-surface-container-lowest text-primary px-3 rounded-lg font-body-base text-body-base placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    </div>
+
+                    <div class="flex flex-col space-y-1">
+                        <label class="font-label-uppercase text-label-uppercase text-primary uppercase" for="suggestion-body">Detalle de la Sugerencia (opcional si enviás audio)</label>
+                        <textarea id="suggestion-body" name="detalle" rows="4" placeholder="Explica tu idea y cómo beneficiaría a los lectores..." class="w-full bg-surface-container-lowest text-primary p-3 rounded-lg font-body-base text-body-base placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
+                    </div>
+
+                    <!-- Audio en Sugerencias -->
+                    <div id="sug-bloque-audio" class="rounded-xl border border-outline-variant bg-surface-container-lowest p-3 flex flex-col gap-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex flex-col gap-1 min-w-0">
+                                <span class="font-label-uppercase text-label-uppercase text-primary-container flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                                    <span>Audio de sugerencia (opcional)</span>
+                                </span>
+                                <span id="sug-audio-estado" role="status" aria-live="polite" class="font-body-sm text-body-sm text-on-surface-variant">
+                                    Sin audio adjunto
+                                </span>
+                            </div>
+                            <button type="button"
+                                    id="sug-btn-cerrar-x"
+                                    data-prefix="sug"
+                                    aria-label="Descartar audio sin confirmar y volver a intentar"
+                                    title="Descartar audio sin confirmar"
+                                    class="btn-descartar-audio-x w-9 h-9 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/50 flex items-center justify-center shrink-0 transition-colors">
+                                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="sug-btn-grabar" data-prefix="sug" class="btn-grabar-audio min-h-[44px] px-3 py-2 rounded-lg bg-primary-container text-on-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                                <span>Grabar audio</span>
+                            </button>
+                            <button type="button" id="sug-btn-detener" data-prefix="sug" disabled class="btn-detener-audio min-h-[44px] px-3 py-2 rounded-lg bg-surface-container-highest text-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5 disabled:opacity-40">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span>
+                                <span>Detener</span>
+                            </button>
+                            <label for="sug-input-audio" class="min-h-[44px] px-3 py-2 rounded-lg border border-outline-variant bg-surface-container text-primary font-button-text text-button-text uppercase inline-flex items-center gap-1.5 cursor-pointer hover:border-primary-container">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                                <span>Subir audio</span>
+                            </label>
+                            <input id="sug-input-audio" name="audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.webm" class="sr-only" data-prefix="sug">
+                            <input type="hidden" id="sug-audio-rechazado" name="audio_rechazado" value="0">
+                            <button type="button" id="sug-btn-borrar-audio" data-prefix="sug" class="btn-borrar-audio min-h-[44px] px-3 py-2 rounded-lg border border-red-500/40 bg-surface-container text-red-400 hover:bg-red-600/20 font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                                <span>Borrar</span>
+                            </button>
+                            <button type="button" id="sug-btn-voz" data-prefix="sug" aria-pressed="false" class="btn-voz-audio min-h-[44px] px-3 py-2 rounded-lg border border-primary-container/60 bg-surface-container text-primary-container hover:bg-surface-container-highest font-button-text text-button-text uppercase inline-flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+                                <span>Comando por voz</span>
+                            </button>
+                        </div>
+                        <audio id="sug-preview-audio" controls class="hidden w-full"></audio>
+                    </div>
+
+                    <div class="bg-surface-container p-3 rounded-lg flex items-center justify-between">
+                        <span class="font-body-sm text-body-sm text-secondary">Alias de envío:</span>
+                        <span class="font-button-text text-button-text text-primary-container">@{{ perfil.alias|default:"LectorComunitario" }}</span>
+                    </div>
+
+                    <button id="btn-submit-suggestion" type="submit" class="w-full h-12 mt-2 bg-primary-container hover:bg-primary text-on-primary font-button-text text-button-text uppercase rounded-lg flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-md">
+                        <span class="material-symbols-outlined text-[22px]">send</span>
+                        <span>ENVIAR SUGERENCIA</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Propuestas en proceso -->
+            <section class="flex flex-col space-y-space-sm">
+                <div class="flex items-center justify-between">
+                    <span class="font-title-card text-title-card text-primary">Iniciativas en Revisión</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary-container font-label-uppercase text-label-uppercase">En Progreso</span>
+                </div>
+
+                {% for sug in sugerencias %}
+                <div class="bg-surface-container-low p-space-md rounded-xl flex flex-col space-y-space-xs shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 overflow-hidden">
+                                {% if sug.autor.avatar %}
+                                    <img src="{{ sug.autor.avatar }}" alt="Avatar de @{{ sug.autor.alias }}" class="w-full h-full object-cover">
+                                {% else %}
+                                    <span class="material-symbols-outlined text-primary-container" style="font-size: 20px; line-height: 1; color: #d9ef00;">person</span>
+                                {% endif %}
+                            </div>
+                            <div class="flex flex-col min-w-0">
+                                <span class="font-button-text text-button-text text-primary truncate">{{ sug.titulo }}</span>
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">@{{ sug.autor.alias }} • {{ sug.creado_en|date:"d/m/Y" }}</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-surface-container text-primary-container font-label-uppercase text-label-uppercase shrink-0">{{ sug.get_estado_display }}</span>
+                    </div>
+
+                    {% if perfil and sug.autor_id == perfil.id %}
+                    <div class="flex justify-end pt-1">
+                        <form method="POST" action="{% url 'eliminar_sugerencia_usuario' sug.id %}" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" aria-label="Borrar mi sugerencia" class="inline-flex items-center gap-1 text-red-400 hover:text-red-300 font-body-sm text-body-sm">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                                <span>Borrar</span>
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+
+                    {% if sug.detalle %}
+                    <p class="font-body-sm text-body-sm text-secondary">{{ sug.detalle }}</p>
+                    {% endif %}
+
+                    {% if sug.audio %}
+                    <div class="pt-1">
+                        <audio controls preload="metadata" src="{{ sug.audio.url }}" aria-label="Escuchar audio de sugerencia de @{{ sug.autor.alias }}" class="w-full">
+                            Tu navegador no soporta la reproducción de audio.
+                        </audio>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="bg-surface-container-low p-space-md rounded-xl flex flex-col space-y-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-button-text text-button-text text-primary">Club de Lectura Semanal</span>
+                        <span class="px-2 py-0.5 rounded bg-surface-container text-primary-container font-label-uppercase text-label-uppercase">Aprobada</span>
+                    </div>
+
+                    <p class="font-body-sm text-body-sm text-secondary">Propuesta enviada por la comunidad para encuentros de debate de libros narrados.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const tabButtons = document.querySelectorAll(".tab-community-btn");
+    const panels = {
+        experiencias: document.getElementById("panel-experiencias"),
+        valoraciones: document.getElementById("panel-valoraciones"),
+        sugerencias: document.getElementById("panel-sugerencias"),
+    };
+
+    tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const tabName = btn.dataset.tab;
+            tabButtons.forEach((b) => {
+                const activa = b.dataset.tab === tabName;
+                b.setAttribute("aria-selected", activa ? "true" : "false");
+                b.classList.toggle("bg-primary-container", activa);
+                b.classList.toggle("text-on-primary", activa);
+                b.classList.toggle("bg-transparent", !activa);
+                b.classList.toggle("text-secondary", !activa);
+            });
+            Object.entries(panels).forEach(([key, panel]) => {
+                if (!panel) return;
+                panel.classList.toggle("hidden", key !== tabName);
+                panel.classList.toggle("flex", key === tabName);
+            });
+        });
+    });
+
+    const btnOpenShare = document.getElementById("btn-open-share-modal");
+    const btnCloseShare = document.getElementById("btn-close-share-modal");
+    const shareBox = document.getElementById("share-modal-box");
+    if (btnOpenShare && shareBox) {
+        btnOpenShare.addEventListener("click", (e) => {
+            e.preventDefault();
+            shareBox.classList.remove("hidden");
+            shareBox.classList.add("flex");
+            shareBox.style.display = "flex";
+        });
+    }
+    if (btnCloseShare && shareBox) {
+        btnCloseShare.addEventListener("click", (e) => {
+            e.preventDefault();
+            shareBox.classList.add("hidden");
+            shareBox.classList.remove("flex");
+            shareBox.style.display = "none";
+        });
+    }
+
+    const csrfInput = document.querySelector("#share-modal-box input[name='csrfmiddlewaretoken']");
+    const csrfToken = csrfInput ? csrfInput.value : "";
+    document.querySelectorAll(".btn-like-post[data-url]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+            if (!csrfToken) return;
+            try {
+                const resp = await fetch(btn.dataset.url, {
+                    method: "POST",
+                    headers: { "X-CSRFToken": csrfToken },
+                });
+                if (!resp.ok) return;
+                const data = await resp.json();
+                const countEl = btn.querySelector(".like-count");
+                if (data.ok && countEl) countEl.textContent = data.coincidencias;
+            } catch (_) {}
+        });
+    });
+
+    // Grabador de audio (MediaRecorder), subida, borrado, X en rojo y comando por voz
+    // Rango de referencia: 00:01 a 02:00 minutos (sin bloquear audios cortos de pocos segundos)
+    const MAX_AUDIO_SEG = 120;
+    const grabadores = {};
+    const temporizadoresAudio = {};
+    const inicioGrabacion = {};
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function formatearSegundos(seg) {
+        const total = Math.max(0, Math.floor(seg));
+        const min = String(Math.floor(total / 60)).padStart(2, "0");
+        const s = String(total % 60).padStart(2, "0");
+        return `${min}:${s}`;
+    }
+
+    function hablarBreve(texto) {
+        if (!("speechSynthesis" in window)) return;
+        try {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(texto);
+            msg.lang = "es-AR";
+            msg.rate = 1.05;
+            window.speechSynthesis.speak(msg);
+        } catch (_) {}
+    }
+
+    function detenerTemporizador(prefix) {
+        if (temporizadoresAudio[prefix]) {
+            clearInterval(temporizadoresAudio[prefix]);
+            delete temporizadoresAudio[prefix];
+        }
+    }
+
+    function limpiarAudio(prefix, motivoEstado, ocultarPreview = true) {
+        const inputArchivo = document.getElementById(prefix + "-input-audio");
+        const estadoEl = document.getElementById(prefix + "-audio-estado");
+        const previewEl = document.getElementById(prefix + "-preview-audio");
+        const btnGrabar = document.getElementById(prefix + "-btn-grabar");
+        const btnDetener = document.getElementById(prefix + "-btn-detener");
+
+        detenerTemporizador(prefix);
+
+        const recorder = grabadores[prefix];
+        if (recorder && recorder.state !== "inactive") {
+            try { recorder.stop(); } catch (_) {}
+        }
+
+        if (inputArchivo) {
+            try { inputArchivo.value = ""; } catch (_) {}
+        }
+        if (previewEl) {
+            previewEl.pause();
+            previewEl.removeAttribute("src");
+            if (ocultarPreview) previewEl.classList.add("hidden");
+        }
+        if (btnGrabar) btnGrabar.disabled = false;
+        if (btnDetener) btnDetener.disabled = true;
+        if (estadoEl) estadoEl.textContent = motivoEstado;
+    }
+
+    document.querySelectorAll(".btn-grabar-audio").forEach((btnGrabar) => {
+        const prefix = btnGrabar.dataset.prefix;
+        const btnDetener = document.getElementById(prefix + "-btn-detener");
+        const inputArchivo = document.getElementById(prefix + "-input-audio");
+        const estadoEl = document.getElementById(prefix + "-audio-estado");
+        const previewEl = document.getElementById(prefix + "-preview-audio");
+        const rechazadoEl = document.getElementById(prefix + "-audio-rechazado");
+
+        function setEstado(texto) {
+            if (estadoEl) estadoEl.textContent = texto;
+        }
+
+        if (inputArchivo) {
+            inputArchivo.addEventListener("change", () => {
+                const file = inputArchivo.files && inputArchivo.files[0];
+                if (!file) {
+                    if (rechazadoEl) rechazadoEl.value = "1";
+                    setEstado("No se pudo adjuntar el audio. Revisá el archivo o intentá de nuevo.");
+                    return;
+                }
+                if (rechazadoEl) rechazadoEl.value = "0";
+                if (previewEl) {
+                    previewEl.src = URL.createObjectURL(file);
+                    previewEl.classList.remove("hidden");
+                }
+                setEstado("Audio seleccionado: " + file.name + " (listo para subir)");
+            });
+        }
+
+        btnGrabar.addEventListener("click", async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+                if (rechazadoEl) rechazadoEl.value = "1";
+                setEstado("Tu navegador no soporta grabación directa; podés usar Subir audio.");
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const chunks = [];
+                const recorder = new MediaRecorder(stream);
+
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    detenerTemporizador(prefix);
+                    stream.getTracks().forEach((t) => t.stop());
+
+                    const transcurridoSeg = Math.max(1, (Date.now() - (inicioGrabacion[prefix] || Date.now())) / 1000);
+                    const duracionMostrar = Math.min(transcurridoSeg, MAX_AUDIO_SEG);
+                    const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+
+                    if (!chunks.length || blob.size === 0) {
+                        if (rechazadoEl) rechazadoEl.value = "1";
+                        btnGrabar.disabled = false;
+                        if (btnDetener) btnDetener.disabled = true;
+                        setEstado("No se capturaron datos de audio. Probá grabar de nuevo o subir un archivo.");
+                        return;
+                    }
+
+                    const archivoGrabado = new File([blob], "opinion_" + prefix + ".webm", {
+                        type: blob.type
+                    });
+
+                    let adjuntado = false;
+                    if (inputArchivo && typeof DataTransfer !== "undefined") {
+                        try {
+                            const dt = new DataTransfer();
+                            dt.items.add(archivoGrabado);
+                            inputArchivo.files = dt.files;
+                            adjuntado = true;
+                        } catch (_) {
+                            adjuntado = false;
+                        }
+                    }
+
+                    if (previewEl) {
+                        previewEl.src = URL.createObjectURL(blob);
+                        previewEl.classList.remove("hidden");
+                    }
+                    btnGrabar.disabled = false;
+                    if (btnDetener) btnDetener.disabled = true;
+
+                    if (adjuntado) {
+                        if (rechazadoEl) rechazadoEl.value = "0";
+                        setEstado(`Audio grabado (${formatearSegundos(duracionMostrar)}) y listo para enviar.`);
+                    } else {
+                        if (rechazadoEl) rechazadoEl.value = "1";
+                        setEstado("No se pudo adjuntar el audio automáticamente; al enviar te avisaremos para revisarlo en el muro.");
+                    }
+                };
+
+                grabadores[prefix] = recorder;
+                inicioGrabacion[prefix] = Date.now();
+                recorder.start(200);
+                btnGrabar.disabled = true;
+                if (btnDetener) btnDetener.disabled = false;
+                setEstado("Grabando: 00:00 / 02:00");
+
+                temporizadoresAudio[prefix] = setInterval(() => {
+                    const segs = (Date.now() - inicioGrabacion[prefix]) / 1000;
+                    if (segs >= MAX_AUDIO_SEG) {
+                        if (recorder.state !== "inactive") recorder.stop();
+                        return;
+                    }
+                    setEstado(`Grabando: ${formatearSegundos(segs)} / 02:00`);
+                }, 200);
+            } catch (_) {
+                if (rechazadoEl) rechazadoEl.value = "1";
+                setEstado("No se pudo acceder al micrófono o adjuntar el audio. Verificá permisos o usá Subir audio.");
+            }
+        });
+
+        if (btnDetener) {
+            btnDetener.addEventListener("click", () => {
+                const recorder = grabadores[prefix];
+                if (recorder && recorder.state !== "inactive") {
+                    recorder.stop();
+                }
+            });
+        }
+    });
+
+    document.querySelectorAll(".btn-borrar-audio").forEach((btnBorrar) => {
+        btnBorrar.addEventListener("click", () => {
+            const prefix = btnBorrar.dataset.prefix;
+            const rechazadoEl = document.getElementById(prefix + "-audio-rechazado");
+            if (rechazadoEl) rechazadoEl.value = "0";
+            limpiarAudio(prefix, "Audio borrado. Podés grabar o subir otro cuando quieras.", true);
+            hablarBreve("Audio borrado. Podés grabar de nuevo.");
+        });
+    });
+
+    document.querySelectorAll(".btn-descartar-audio-x").forEach((btnX) => {
+        btnX.addEventListener("click", () => {
+            const prefix = btnX.dataset.prefix;
+            const rechazadoEl = document.getElementById(prefix + "-audio-rechazado");
+            if (rechazadoEl) rechazadoEl.value = "1";
+            limpiarAudio(prefix, "Audio descartado sin confirmar. Podés intentarlo de nuevo.", true);
+            hablarBreve("Audio descartado sin confirmar. Podés intentarlo de nuevo.");
+        });
+    });
+
+    function detectarPuntajePorVoz(texto) {
+    const limpio = (texto || "").toLowerCase().trim();
+    const palabras = limpio
+        .replace(/[^a-z0-9áéíóúüñ\s]/gi, " ")
+        .split(/\s+/)
+        .filter(Boolean);
+
+    const mapa = {
+        "1": 1, "uno": 1, "una": 1,
+        "2": 2, "dos": 2,
+        "3": 3, "tres": 3,
+        "4": 4, "cuatro": 4,
+        "5": 5, "cinco": 5
+    };
+
+    const coincidencias = palabras
+        .filter(palabra => Object.prototype.hasOwnProperty.call(mapa, palabra));
+
+    return coincidencias.length > 0
+        ? mapa[coincidencias[coincidencias.length - 1]]
+        : null;
+}
+
+    document.querySelectorAll(".btn-voz-audio").forEach((btnVoz) => {
+        btnVoz.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (typeof ev.stopImmediatePropagation === "function") {
+                ev.stopImmediatePropagation();
+            }
+
+            const prefix = btnVoz.dataset.prefix;
+            const estadoEl = document.getElementById(prefix + "-audio-estado");
+            const btnGrabar = document.getElementById(prefix + "-btn-grabar");
+            const btnDetener = document.getElementById(prefix + "-btn-detener");
+            const previewEl = document.getElementById(prefix + "-preview-audio");
+
+            if (!SpeechRecognition) {
+                if (estadoEl) estadoEl.textContent = "El reconocimiento de voz no está disponible en este navegador.";
+                return;
+            }
+
+            try {
+                if (window.__sabreActiveRecognition && typeof window.__sabreActiveRecognition.abort === "function") {
+                    window.__sabreActiveRecognition.abort();
+                }
+            } catch (_) {}
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = "es-AR";
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 3;
+            window.__sabreActiveRecognition = recognition;
+
+            let procesado = false;
+            btnVoz.setAttribute("aria-pressed", "true");
+            if (estadoEl) {
+                estadoEl.textContent = prefix === "val"
+                    ? "Escuchando ahora: decí 1, 2, 3, 4 o 5 estrellas, o grabar, detener, escuchar o borrar."
+                    : "Escuchando ahora: decí grabar, detener, escuchar o borrar.";
+            }
+
+            function procesarTranscripcion(textoBruto, esFinal) {
+                if (procesado) return;
+                const dicho = (textoBruto || "").toLowerCase().trim();
+                if (!dicho) return;
+
+                const puntaje = prefix === "val" ? detectarPuntajePorVoz(dicho) : null;
+
+                if (puntaje !== null) {
+                    procesado = true;
+                    const scoreFinal = aplicarPuntuacion(puntaje);
+                    const textoConfirmacion = `${scoreFinal} ${scoreFinal === 1 ? "estrella" : "estrellas"} seleccionadas (escuché: "${dicho}").`;
+                    if (estadoEl) estadoEl.textContent = textoConfirmacion;
+                    hablarBreve(`${scoreFinal} ${scoreFinal === 1 ? "estrella" : "estrellas"} seleccionadas.`);
+                    try { recognition.stop(); } catch (_) {}
+                } else if (esFinal) {
+                    procesado = true;
+                    if (dicho.includes("grabar") || dicho.includes("empezar") || dicho.includes("iniciar")) {
+                        limpiarAudio(prefix, "Preparando grabación...", true);
+                        if (btnGrabar && !btnGrabar.disabled) btnGrabar.click();
+                        hablarBreve("Grabando audio.");
+                    } else if (dicho.includes("detener") || dicho.includes("parar") || dicho.includes("terminar")) {
+                        if (btnDetener && !btnDetener.disabled) btnDetener.click();
+                        hablarBreve("Grabación detenida.");
+                    } else if (dicho.includes("escuchar") || dicho.includes("reproducir") || dicho.includes("probar")) {
+                        if (previewEl && previewEl.src) {
+                            previewEl.classList.remove("hidden");
+                            previewEl.play().catch(() => {});
+                            hablarBreve("Reproduciendo audio.");
+                        } else {
+                            hablarBreve("No hay ningún audio grabado para escuchar.");
+                        }
+                    } else if (dicho.includes("borrar") || dicho.includes("eliminar") || dicho.includes("no me gusta") || dicho.includes("descartar") || dicho.includes("volver a grabar")) {
+                        limpiarAudio(prefix, "Audio borrado por voz. Podés grabar lo que te guste más.", true);
+                        hablarBreve("Audio borrado. Podés grabar de nuevo.");
+                    } else {
+                        if (estadoEl) {
+                            estadoEl.textContent = `No se detectó número ni orden (escuché: "${dicho}"). Decí 1 a 5 o grabar, detener, escuchar o borrar.`;
+                        }
+                    }
+                }
+            }
+
+            recognition.onresult = (event) => {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+
+        // Esperar la transcripción definitiva
+        if (!res.isFinal) continue;
+
+        // Utilizar solamente la primera alternativa del micrófono
+        const transcripcion = res[0]?.transcript || "";
+
+        procesarTranscripcion(transcripcion, true);
+    }
+};
+
+            recognition.onerror = (err) => {
+                const tipoError = err && err.error ? err.error : "error";
+                if (!procesado && estadoEl) {
+                    estadoEl.textContent = `No se pudo escuchar el comando de voz (${tipoError}). Intentá de nuevo.`;
+                }
+            };
+
+            recognition.onend = () => {
+                btnVoz.setAttribute("aria-pressed", "false");
+                if (window.__sabreActiveRecognition === recognition) {
+                    window.__sabreActiveRecognition = null;
+                }
+            };
+
+            try {
+                recognition.start();
+            } catch (e) {
+                btnVoz.setAttribute("aria-pressed", "false");
+                if (estadoEl) {
+                    estadoEl.textContent = `No se pudo iniciar el micrófono (${e && e.message ? e.message : "error"}).`;
+                }
+            }
+        }, true);
+    });
+
+    // Fix de duración en grabaciones WebM y aviso si falla la carga del audio
+    document.querySelectorAll("audio[controls]").forEach((audioEl) => {
+        audioEl.addEventListener("loadedmetadata", () => {
+            if (audioEl.duration === Infinity || Number.isNaN(audioEl.duration)) {
+                audioEl.currentTime = 1e101;
+                audioEl.addEventListener("timeupdate", function alSaltar() {
+                    audioEl.removeEventListener("timeupdate", alSaltar);
+                    audioEl.currentTime = 0;
+                }, { once: true });
+            }
+        });
+
+        audioEl.addEventListener("error", () => {
+            const aviso = document.createElement("p");
+            aviso.className = "font-body-sm text-body-sm text-red-400 pt-1";
+            aviso.textContent = "No se pudo cargar o reproducir este archivo de audio.";
+            if (!audioEl.nextElementSibling || !audioEl.nextElementSibling.classList.contains("text-red-400")) {
+                audioEl.insertAdjacentElement("afterend", aviso);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+
+<style>
+  .nav-inferior-contenedor {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 6px 4px;
+  }
+
+  .nav-inferior-enlace {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 0;
+    gap: 2px;
+    border-radius: 10px;
+    overflow: visible;
+  }
+
+  .nav-inferior-etiqueta {
+    font-size: 8.5px;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    overflow: visible;
+    max-width: none;
+    text-align: center;
+  }
+
+  @media (min-width: 480px) {
+    .nav-inferior-contenedor {
+      gap: 8px;
+      padding: 8px 14px;
+    }
+
+    .nav-inferior-enlace {
+      padding: 4px 2px;
+    }
+
+    .nav-inferior-etiqueta {
+      font-size: 11px;
+      letter-spacing: normal;
+    }
+  }
+</style>
+
+<style>
+  .nav-inferior-contenedor {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 2px !important;
+    padding: 6px 4px !important;
+  }
+
+  .nav-inferior-enlace {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 4px 1px !important;
+    gap: 2px !important;
+    border-radius: 10px !important;
+    overflow: visible !important;
+  }
+
+  .nav-inferior-etiqueta {
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.05em !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+    text-align: center !important;
+  }
+
+  @media (min-width: 480px) {
+    .nav-inferior-contenedor {
+      gap: 8px !important;
+      padding: 8px 14px !important;
+    }
+
+    .nav-inferior-enlace {
+      padding: 4px 2px !important;
+    }
+
+    .nav-inferior-etiqueta {
+      font-size: 11px !important;
+      letter-spacing: normal !important;
+    }
+  }
+</style>
+
+{% block navegacion_inferior %}
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">home</span></span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">menu_book</span></span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">schedule</span></span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">history</span></span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace activo" aria-current="page">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span></span>
+            <span class="nav-inferior-etiqueta" style="font-weight: 900; color: #0d0e10;">Comunidad</span>
+        </a>
+
+        <a href="{% url 'audiolibros_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">headphones</span></span>
+            <span class="nav-inferior-etiqueta">Audiolibro</span>
+        </a>
+
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">account_circle</span></span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+
+    </div>
+</nav>
+{% endblock %}

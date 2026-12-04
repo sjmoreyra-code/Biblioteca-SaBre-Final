@@ -1,0 +1,307 @@
+{% extends "Administrador/base.html" %}
+{% load static %}
+
+{% block title %}
+    Términos y Condiciones - BIBLIOTECA SaBré
+{% endblock title %}
+
+{% block codigoDinamico %}
+
+<style>
+    .terminos-condiciones {
+        width: min(1100px, calc(100% - 2rem));
+        margin: 3rem auto;
+        padding: clamp(1.25rem, 3vw, 2.5rem);
+        color: #f2f2f2;
+        background: #171819;
+        border: 2px solid #d9ef00;
+        border-radius: 14px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        box-sizing: border-box;
+    }
+
+    .terminos-condiciones__encabezado {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        align-items: center;
+        gap: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid #d9ef00;
+    }
+
+    .terminos-condiciones__icono {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 90px;
+        color: #d9ef00;
+        border-right: 2px solid #d9ef00;
+    }
+
+    .terminos-condiciones__icono .material-symbols-outlined {
+        font-size: 3.8rem;
+    }
+
+    .terminos-condiciones h1 {
+        margin: 0 0 0.65rem;
+        color: #d9ef00;
+        font-size: clamp(1.55rem, 3vw, 2.15rem);
+        line-height: 1.25;
+        font-weight: 800;
+    }
+
+    .terminos-condiciones__introduccion {
+        margin: 0;
+        color: #e5e5e5;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .terminos-condiciones__seccion {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 1.25rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #aebf00;
+    }
+
+    .terminos-condiciones__seccion-icono {
+        display: flex;
+        justify-content: center;
+        padding-top: 0.15rem;
+        color: #d9ef00;
+    }
+
+    .terminos-condiciones__seccion-icono .material-symbols-outlined {
+        font-size: 2.5rem;
+    }
+
+    .terminos-condiciones h2 {
+        margin: 0 0 0.65rem;
+        color: #d9ef00;
+        font-size: clamp(1.15rem, 2vw, 1.35rem);
+        line-height: 1.4;
+        font-weight: 800;
+    }
+
+    .terminos-condiciones__seccion p {
+        margin: 0 0 0.65rem;
+        color: #eeeeee;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .terminos-condiciones__seccion p:last-child {
+        margin-bottom: 0;
+    }
+
+    .terminos-condiciones__pie {
+        display: flex;
+        justify-content: center;
+        padding-top: 1.75rem;
+        width: 100%;
+    }
+
+    .terminos-condiciones__volver {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.4rem;
+        color: #111111;
+        background: #d9ef00;
+        border: 2px solid #d9ef00;
+        border-radius: 7px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .terminos-condiciones__volver:hover,
+    .terminos-condiciones__volver:focus-visible {
+        color: #d9ef00;
+        background: #171819;
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+        .terminos-condiciones {
+            width: calc(100% - 1.25rem);
+            margin: 1.25rem auto;
+            padding: 1.1rem;
+        }
+
+        .terminos-condiciones__encabezado {
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .terminos-condiciones__icono {
+            justify-content: flex-start;
+            min-height: auto;
+            border-right: 0;
+        }
+
+        .terminos-condiciones__icono .material-symbols-outlined {
+            font-size: 2.8rem;
+        }
+
+        .terminos-condiciones__seccion {
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+        }
+
+        .terminos-condiciones__seccion-icono {
+            justify-content: flex-start;
+            padding-top: 0;
+        }
+
+        .terminos-condiciones__seccion-icono .material-symbols-outlined {
+            font-size: 2rem;
+        }
+
+        .terminos-condiciones__volver {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<main class="terminos-condiciones">
+
+    <header class="terminos-condiciones__encabezado">
+
+        <div class="terminos-condiciones__icono" aria-hidden="true">
+            <span class="material-symbols-outlined">gavel</span>
+        </div>
+
+        <div>
+            <h1>Términos y Condiciones</h1>
+
+            <p class="terminos-condiciones__introduccion">
+                Biblioteca SaBré · Última actualización: Octubre de 2026.
+            </p>
+        </div>
+
+    </header>
+
+    <section class="terminos-condiciones__seccion">
+
+        <div class="terminos-condiciones__seccion-icono" aria-hidden="true">
+            <span class="material-symbols-outlined">handshake</span>
+        </div>
+
+        <div>
+            <h2>1. Aceptación de los Términos</h2>
+
+            <p>
+                Al acceder y utilizar la plataforma web de Biblioteca SaBré,
+                las personas usuarias aceptan los presentes términos y
+                condiciones de uso, así como la legislación vigente
+                aplicable en la República Argentina.
+            </p>
+
+            <p>
+                El uso de los servicios implica el compromiso de respetar
+                las normas de convivencia, las disposiciones de la
+                biblioteca y los derechos de las demás personas usuarias.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="terminos-condiciones__seccion">
+
+        <div class="terminos-condiciones__seccion-icono" aria-hidden="true">
+            <span class="material-symbols-outlined">manage_accounts</span>
+        </div>
+
+        <div>
+            <h2>2. Cuentas de Usuario y Seguridad</h2>
+
+            <p>
+                Cada persona usuaria es responsable de mantener la
+                confidencialidad de sus credenciales de acceso y de
+                utilizar su cuenta de manera personal y responsable.
+            </p>
+
+            <p>
+                La información proporcionada durante el registro deberá
+                ser veraz y mantenerse actualizada. Ante cualquier
+                sospecha de uso no autorizado de una cuenta, se
+                recomienda comunicarlo a la administración de
+                Biblioteca SaBré.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="terminos-condiciones__seccion">
+
+        <div class="terminos-condiciones__seccion-icono" aria-hidden="true">
+            <span class="material-symbols-outlined">menu_book</span>
+        </div>
+
+        <div>
+            <h2>3. Disponibilidad del Catálogo y Servicios Bibliotecarios</h2>
+
+            <p>
+                La disponibilidad de los libros y materiales incluidos
+                en el catálogo está sujeta a las existencias y al estado
+                de cada ejemplar en la biblioteca.
+            </p>
+
+            <p>
+                Los préstamos, renovaciones y devoluciones deberán
+                realizarse de acuerdo con las condiciones y plazos
+                establecidos por Biblioteca SaBré. La información
+                disponible en la plataforma podrá actualizarse
+                conforme a la gestión de los servicios bibliotecarios.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="terminos-condiciones__seccion">
+
+        <div class="terminos-condiciones__seccion-icono" aria-hidden="true">
+            <span class="material-symbols-outlined">inventory_2</span>
+        </div>
+
+        <div>
+            <h2>4. Disponibilidad de Materiales y Condiciones Comerciales</h2>
+
+            <p>
+                La disponibilidad de ejemplares, equivalente al stock
+                de materiales de la biblioteca, está sujeta a las
+                existencias y al estado de cada libro o recurso.
+                La información del catálogo podrá actualizarse según
+                los movimientos de préstamos, reservas y devoluciones.
+            </p>
+
+            <p>
+                Biblioteca SaBré es una plataforma de servicios
+                bibliotecarios y no realiza ventas de libros a través
+                del sitio. En caso de incorporarse servicios o
+                prestaciones aranceladas, sus precios y condiciones
+                estarán informados antes de su contratación y tendrán
+                vigencia conforme a lo publicado al momento de la operación.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="terminos-condiciones__pie">
+
+        <a href="{% url 'index' %}" class="terminos-condiciones__volver">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Volver al inicio
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock codigoDinamico %}

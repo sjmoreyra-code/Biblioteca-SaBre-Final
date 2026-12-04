@@ -1,0 +1,23 @@
+<!-- templates/Usuario/recuperar_cuenta_completado.html -->
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Contraseña Actualizada - BIBLIOTECA SaBré{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Administrador/style.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<main class="main-content main-login-container" style="padding-top: 7rem !important;">
+    <div class="tarjeta-login" style="max-width: 500px; width: 100%; margin: 0 auto; text-align: center;">
+        <h1 class="tarjeta-titulo">¡Acceso restablecido!</h1>
+        <p class="tarjeta-descripcion" style="min-height: 0;">
+            Tu contraseña se actualizó correctamente. Ya podés ingresar con tu usuario y tu nueva clave.
+        </p>
+        <div class="tarjeta-footer">
+            <a href="{% url 'login' %}" class="btn-guardar-gold">Ir a Iniciar Sesión</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

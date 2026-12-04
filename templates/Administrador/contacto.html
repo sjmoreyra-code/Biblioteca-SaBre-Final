@@ -1,0 +1,72 @@
+{% extends 'Administrador/base.html' %}
+
+{% block title %}
+    Contacto - Biblioteca SaBré
+{% endblock title %}
+
+{% block codigoDinamico %}
+
+<main class="container" style="
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 30px 25px;
+">
+
+    <div style="
+        background-color: #1c1d20;
+        border: 2px solid #d9ef00;
+        border-radius: 15px;
+        padding: 40px 30px;
+    ">
+
+        <h1 style="color: #d9ef00; text-align: center; margin-bottom: 20px;">
+            Contactate con nosotros
+        </h1>
+
+        <p style="text-align: center; margin-bottom: 30px;">
+            ¿Tenés alguna consulta o sugerencia? Completá el formulario
+            y nos pondremos en contacto con vos.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="mb-3">
+                <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                    Nombre
+                </label>
+                {{ form.nombre }}
+                {{ form.nombre.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.email.id_for_label }}" class="form-label">
+                    Correo electrónico
+                </label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.mensaje.id_for_label }}" class="form-label">
+                    Mensaje
+                </label>
+                {{ form.mensaje }}
+                {{ form.mensaje.errors }}
+            </div>
+
+            <div class="text-center" style="margin-top: 30px;">
+                <button type="submit" class="btn-accessibility">
+                    Enviar mensaje
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+{% endblock codigoDinamico %}

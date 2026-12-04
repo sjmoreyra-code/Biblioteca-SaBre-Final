@@ -1,0 +1,567 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Historial de préstamos - Biblioteca SaBré{% endblock %}
+
+
+{# ENCABEZADO SUPERIOR #}
+{% block encabezado %}
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+
+        <div class="flex items-center gap-space-sm">
+
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary hover:text-primary-container transition-colors focus:outline-none">
+
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+
+            </button>
+
+            <div class="flex flex-col">
+
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">
+                    BIBLIOTECA SaBré
+                </span>
+
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">
+                    Mi Historial
+                </span>
+
+            </div>
+
+        </div>
+
+       <div class="flex items-center gap-space-xs">
+
+            <a href="{% url 'accesibilidad' %}"
+               aria-label="Opciones de accesibilidad"
+               class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">accessibility_new</span>
+            </a>
+
+            <button type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Cambiar tema"
+                    class="w-9 h-9 rounded-full bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+
+            <div class="usuario-menu-wrapper">
+                <button type="button"
+                        id="btn-menu-usuario"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu-usuario"
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]">
+                        person
+                    </span>
+                </button>
+
+                <div id="dropdown-menu-usuario"
+                     class="usuario-menu-dropdown"
+                     role="menu"
+                     hidden>
+                    <div class="usuario-menu-datos">
+                        <span class="usuario-menu-nombre">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Visitante
+                            {% endif %}
+                        </span>
+                        {% if user.is_authenticated %}
+                            <span class="usuario-menu-alias">@{{ user.username }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <button type="button"
+                                id="boton-cerrar-sesion-header"
+                                class="usuario-menu-cerrar"
+                                role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="usuario-menu-cerrar" style="color: #d9ef00;" role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                            <span>Iniciar sesión</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+
+{# FONDO OSCURO DEL MENÚ #}
+{% block fondo_menu %}
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+{% endblock %}
+
+
+{# MENÚ LATERAL DESPLEGABLE #}
+{% block menu_lateral %}
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+
+    <div class="menu-lateral-cabecera">
+
+        <strong>BIBLIOTECA SaBré</strong>
+
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+
+    </div>
+
+    <nav class="menu-lateral-enlaces">
+
+        <a href="{% url 'index_usuario' %}">Inicio</a>
+
+        <a href="{% url 'usuario_catalogo' %}">Catálogo</a>
+
+        <a href="{% url 'usuario_prestamos' %}">Préstamos</a>
+
+        <a href="{% url 'usuario_historial' %}">Historial</a>
+
+        <a href="{% url 'usuario_comunidad' %}">Comunidad</a>
+
+        <a href="{% url 'usuario_perfil' %}">Perfil</a>
+
+    </nav>
+
+</aside>
+{% endblock %}
+
+
+{# CONTENIDO PRINCIPAL DEL HISTORIAL #}
+{% block contenido %}
+
+<main data-pantalla="historial"
+      class="max-w-5xl mx-auto px-4 pt-32 pb-32 space-y-6">
+
+
+    {# INTRODUCCIÓN #}
+    <section class="bg-surface-container rounded-xl p-5 border border-outline-variant">
+
+        <div class="flex items-center gap-3">
+
+            <span class="material-symbols-outlined text-primary-container text-3xl">
+                auto_stories
+            </span>
+
+            <div>
+
+                <h2 class="font-bold text-primary">
+                    Tus movimientos bibliográficos
+                </h2>
+
+                <p class="text-sm text-on-surface-variant">
+                    Aquí podés consultar los préstamos realizados y su estado.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# FILTROS DEL HISTORIAL #}
+    <section class="flex flex-wrap gap-2" aria-label="Filtrar historial">
+
+        <button type="button"
+                data-filtro="todos"
+                class="historial-filtro-btn-activo px-4 py-2 rounded-lg bg-primary-container text-on-primary font-bold text-xs uppercase">
+
+            Todos
+
+        </button>
+
+
+        <button type="button"
+                data-filtro="activo"
+                class="historial-filtro-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant font-bold text-xs uppercase">
+
+            Activos
+
+        </button>
+
+
+        <button type="button"
+                data-filtro="devuelto"
+                class="historial-filtro-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant font-bold text-xs uppercase">
+
+            Devueltos
+
+        </button>
+
+    </section>
+
+
+    {# REGISTROS DE PRÉSTAMOS #}
+    <section class="space-y-4">
+
+        {% for prestamo in prestamos %}
+
+        <article
+            data-estado-prestamo="{% if prestamo.fecha_devolucion_real or prestamo.fecha_devolucion %}devuelto{% else %}activo{% endif %}"
+            class="bg-surface-container rounded-xl border border-outline-variant p-5 shadow-md space-y-3">
+
+
+            <div class="flex items-start justify-between gap-3">
+
+                <div>
+
+                    <span class="text-xs font-bold uppercase text-primary-container">
+                        Registro de préstamo
+                    </span>
+
+                    <h2 class="text-lg font-bold text-primary mt-2">
+                        {{ prestamo.libro.titulo_libro }}
+                    </h2>
+
+                    <p class="text-sm text-on-surface-variant">
+                        {{ prestamo.libro.autor }}
+                    </p>
+
+                </div>
+
+                <span class="material-symbols-outlined text-primary-container text-3xl">
+                    menu_book
+                </span>
+
+            </div>
+
+
+            {# FECHAS #}
+            <div class="bg-surface-container-low rounded-lg p-4 space-y-2">
+
+                <p class="text-sm text-on-surface-variant">
+
+                    <strong class="text-primary">
+                        Fecha de préstamo:
+                    </strong>
+
+                    {{ prestamo.fecha_prestamo|date:'d/m/Y' }}
+
+                </p>
+
+
+                <p class="text-sm text-on-surface-variant">
+
+                    <strong class="text-primary">
+                        Fecha de devolución:
+                    </strong>
+
+
+                    {% if prestamo.fecha_devolucion_real %}
+
+                        {{ prestamo.fecha_devolucion_real|date:'d/m/Y' }}
+
+                    {% elif prestamo.fecha_devolucion %}
+
+                        {{ prestamo.fecha_devolucion|date:'d/m/Y' }}
+
+                    {% else %}
+
+                        Pendiente
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            {# ESTADO DEL PRÉSTAMO #}
+            {% if prestamo.fecha_devolucion_real or prestamo.fecha_devolucion %}
+
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase text-primary-container">
+
+                <span class="material-symbols-outlined text-base">
+                    check_circle
+                </span>
+
+                Devuelto
+
+            </span>
+
+            {% else %}
+
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase text-yellow-300">
+
+                <span class="material-symbols-outlined text-base">
+                    schedule
+                </span>
+
+                Préstamo activo
+
+            </span>
+
+            {% endif %}
+
+        </article>
+
+
+        {% empty %}
+
+        {# HISTORIAL VACÍO #}
+        <div class="bg-surface-container rounded-xl p-8 text-center border border-outline-variant">
+
+            <span class="material-symbols-outlined text-5xl text-on-surface-variant">
+                history
+            </span>
+
+            <h3 class="text-primary font-bold mt-3">
+                Todavía no tenés movimientos registrados
+            </h3>
+
+            <p class="text-sm text-on-surface-variant mt-2">
+                Cuando realices un préstamo, aparecerá en esta sección.
+            </p>
+
+            <a href="{% url 'usuario_catalogo' %}"
+               class="inline-block mt-4 px-5 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase text-sm">
+
+                Explorar catálogo
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    {# HISTORIAL DE RESERVAS #}
+    <section aria-labelledby="titulo-historial-reservas"
+             class="bg-surface-container rounded-xl border border-outline-variant p-5 shadow-md space-y-4">
+
+        <div class="flex items-center justify-between gap-2 border-b border-outline-variant pb-3">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container text-2xl" aria-hidden="true">
+                    bookmark
+                </span>
+                <h2 id="titulo-historial-reservas" class="text-lg font-bold text-primary">
+                    Historial de reservas
+                </h2>
+            </div>
+
+            <span class="text-xs font-bold uppercase text-on-surface-variant">
+                Movimientos
+            </span>
+        </div>
+
+        {% if reservas_usuario %}
+            <div class="space-y-3">
+                {% for reserva in reservas_usuario %}
+                    <article class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/60 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <strong class="text-base text-primary block">
+                                    {{ reserva.libro.titulo_libro }}
+                                </strong>
+                                <span class="text-xs text-on-surface-variant">
+                                    {{ reserva.libro.autor }}
+                                </span>
+                            </div>
+
+                            {% if reserva.estado == "cancelada" %}
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-red-950/70 border border-red-400/60 px-3 py-1 text-xs font-extrabold uppercase text-red-300">
+                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">cancel</span>
+                                    Cancelada
+                                </span>
+                            {% elif reserva.estado == "disponible" %}
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3 py-1 text-xs font-extrabold uppercase text-on-primary">
+                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+                                    Disponible para retirar
+                                </span>
+                            {% elif reserva.estado == "retirada" %}
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-highest px-3 py-1 text-xs font-extrabold uppercase text-primary-container">
+                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">task_alt</span>
+                                    Retirada
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-highest px-3 py-1 text-xs font-extrabold uppercase text-yellow-300">
+                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>
+                                    En espera
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <p class="text-xs text-on-surface-variant">
+                            <strong class="text-primary">Fecha de reserva:</strong> {{ reserva.fecha_reserva|date:"d/m/Y" }}
+                        </p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="bg-surface-container-low rounded-lg p-4 text-sm text-on-surface-variant">
+                Todavía no tenés reservas registradas en tu historial.
+            </div>
+        {% endif %}
+
+    </section>
+
+    {# GESTIÓN DE TURNO (INFORMATIVO) #}
+    <section aria-labelledby="titulo-gestion-turno"
+             class="bg-surface-container rounded-xl border border-outline-variant border-l-4 border-l-primary-container p-5 shadow-md space-y-4">
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container text-2xl">
+                    event_available
+                </span>
+                <h2 id="titulo-gestion-turno" class="text-lg font-bold text-primary">
+                    Gestión de turno
+                </h2>
+            </div>
+
+            <span class="text-xs font-bold uppercase text-on-surface-variant">
+                Informativo — solo lectura
+            </span>
+        </div>
+
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+            Esta sección es únicamente informativa: desde aquí no se editan ni se eliminan turnos. Para pedir, modificar o eliminar un turno asignado, ingresá a <strong class="text-primary">Solicitar Turno</strong>.
+        </p>
+
+        {% if turnos_usuario %}
+            <div class="space-y-3">
+                {% for turno in turnos_usuario %}
+                    <article class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/60 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <strong class="text-base text-primary">
+                                {{ turno.servicio }}
+                            </strong>
+
+                            {% if turno.estado == "confirmado" %}
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-primary-container">
+                                    <span class="material-symbols-outlined text-base">check_circle</span>
+                                    Confirmado
+                                </span>
+                            {% elif turno.estado == "cancelado" %}
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-red-400">
+                                    <span class="material-symbols-outlined text-base">cancel</span>
+                                    Cancelado
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-yellow-300">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    Turno pendiente de confirmar
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <p class="text-sm text-on-surface-variant">
+                            <strong class="text-primary">Fecha:</strong> {{ turno.fecha|date:"d/m/Y" }}
+                            &nbsp;|&nbsp;
+                            <strong class="text-primary">Horario:</strong> {{ turno.hora|time:"H:i" }}
+                        </p>
+
+                        {% if turno.observaciones %}
+                            <p class="text-xs text-on-surface-variant">
+                                <strong class="text-primary">Observaciones:</strong> {{ turno.observaciones }}
+                            </p>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="bg-surface-container-low rounded-lg p-4 text-sm text-on-surface-variant">
+                Todavía no tenés turnos registrados en tu historial.
+            </div>
+        {% endif %}
+
+        <div class="pt-3 border-t border-outline-variant">
+            <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm text-on-surface-variant">
+                    ¿Necesitás pedir, modificar o eliminar un turno asignado?
+                </p>
+                <a href="{% url 'usuario_solicitar_turno' %}"
+                   class="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-[#f2e900] px-4 py-2 text-xs font-black uppercase text-[#0d0e10] hover:bg-[#d9ef00] transition-colors shrink-0">
+                    <span>Ir a solicitar turno</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    {# NOTIFICACIONES #}
+    <div id="historial-toast-notificacion"
+         class="historial-toast-container"
+         role="status"
+         aria-live="polite">
+
+        <span class="material-symbols-outlined historial-toast-icono">
+            info
+        </span>
+
+        <span class="historial-toast-texto" id="historial-toast-mensaje"></span>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+{# NAVEGACIÓN INFERIOR #}
+{% block navegacion_inferior %}
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">home</span></span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">menu_book</span></span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">schedule</span></span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace activo" aria-current="page">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span></span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">groups</span></span>
+            <span class="nav-inferior-etiqueta">Comunidad</span>
+        </a>
+
+        <a href="{% url 'audiolibros_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">headphones</span></span>
+            <span class="nav-inferior-etiqueta">Audiolibro</span>
+        </a>
+
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">account_circle</span></span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+
+    </div>
+</nav>
+{% endblock %}

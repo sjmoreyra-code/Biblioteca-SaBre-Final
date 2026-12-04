@@ -1,0 +1,1176 @@
+
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Experiencias Solidarias - Biblioteca SaBré{% endblock %}
+
+{% block contenido %}
+
+<main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen px-gutter-mobile">
+
+    <div class="flex flex-col w-full max-w-5xl mx-auto gap-space-md">
+
+        <!-- ENCABEZADO -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-md border border-primary-container">
+
+            <div class="flex items-center gap-space-sm mb-3">
+
+                <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container shrink-0">
+                    <span class="material-symbols-outlined text-[30px]">
+                        diversity_1
+                    </span>
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-label-uppercase text-label-uppercase text-primary-container tracking-wider">
+                        COMUNIDAD SaBré
+                    </span>
+
+                    <h1 class="font-headline-md text-headline-md text-primary uppercase tracking-tight">
+                        2. EXPERIENCIAS SOLIDARIAS
+                    </h1>
+                </div>
+
+            </div>
+
+            <p class="font-title-card text-title-card text-primary-container leading-relaxed">
+                Una manera de sentir haciendo.
+            </p>
+
+        </section>
+
+        
+            <!-- GUÍA AUDITIVA DEL SERVICIO -->
+            <section class="bg-surface-container-highest rounded-xl p-space-md flex flex-col gap-3 border border-primary-container"
+                    aria-label="Guía auditiva del servicio Experiencias Solidarias">
+
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs text-primary-container font-bold uppercase">
+                            Guía auditiva del servicio
+                        </p>
+
+                        <p class="text-sm text-primary">
+                            Escuchá un resumen de Experiencias Solidarias de Biblioteca SaBré o usá el ayudante por voz.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            id="btn-escuchar-experiencias"
+                            class="px-3 py-2 rounded-lg bg-primary-container text-on-primary text-xs font-bold uppercase shrink-0">
+                        Escuchar resumen
+                    </button>
+                </div>
+
+                <p id="estado-audio-experiencias"
+                class="font-body-sm text-body-sm text-on-surface-variant"
+                role="status"
+                aria-live="polite"></p>
+
+            </section>
+
+
+
+        <!-- PRESENTACIÓN -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">favorite</span>
+                Las experiencias también nos conectan
+            </h2>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-3">
+                Un espacio para conocer experiencias reales de la comunidad, mirar fotografías, escuchar relatos y compartir vivencias.
+            </p>
+
+            <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                Cada historia puede transmitir algo, despertar empatía y acercarnos a otras realidades.
+            </p>
+
+        </section>
+
+        <!-- RECORRIDO DE LA EXPERIENCIA -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-4">
+                Un recorrido que nos une
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+
+                <article class="bg-surface-container-lowest rounded-lg p-space-sm text-center border border-primary-container">
+                    <span class="material-symbols-outlined text-primary-container text-[32px]">
+                        visibility
+                    </span>
+                    <h3 class="font-button-text text-button-text text-primary mt-2">
+                        CONOCER
+                    </h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Descubrir otras experiencias.
+                    </p>
+                </article>
+
+                <article class="bg-surface-container-lowest rounded-lg p-space-sm text-center border border-primary-container">
+                    <span class="material-symbols-outlined text-primary-container text-[32px]">
+                        favorite
+                    </span>
+                    <h3 class="font-button-text text-button-text text-primary mt-2">
+                        SENTIR
+                    </h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Reconocer lo que nos transmiten.
+                    </p>
+                </article>
+
+                <article class="bg-surface-container-lowest rounded-lg p-space-sm text-center border border-primary-container">
+                    <span class="material-symbols-outlined text-primary-container text-[32px]">
+                        diversity_3
+                    </span>
+                    <h3 class="font-button-text text-button-text text-primary mt-2">
+                        CONECTAR
+                    </h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Construir vínculos comunitarios.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+                
+<!-- TARJETAS DE PARTICIPACIÓN SOLIDARIA -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+    <h2 class="font-title-card text-title-card text-primary mb-3">
+        Compartí tu experiencia
+    </h2>
+
+    <p class="font-body-base text-body-base text-on-surface-variant mb-5">
+        Cada gesto puede convertirse en una historia que inspire a otras personas.
+        Elegí cómo querés compartir la tuya.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+
+        <!-- FOTOGRAFÍAS -->
+        <div class="min-w-0">
+
+            <button type="button"
+                    class="tarjeta-solidaria w-full bg-surface-container-lowest rounded-xl p-space-md border border-primary-container text-left hover:border-primary transition-colors"
+                    data-tipo="foto"
+                    aria-haspopup="dialog">
+
+                <span class="material-symbols-outlined text-primary-container text-[36px]">
+                    photo_library
+                </span>
+
+                <h3 class="font-title-card text-title-card text-primary mt-2">
+                    Fotografías
+                </h3>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                    Compartí imágenes de momentos, encuentros y acciones solidarias.
+                </p>
+
+                <span class="font-button-text text-button-text text-primary-container block mt-4">
+                    SELECCIONAR
+                </span>
+            </button>
+
+            <!-- FORMULARIO DE FOTOGRAFÍAS -->
+            <section id="formulario-solidario-foto"
+                     class="hidden mt-4 bg-surface-container-lowest rounded-xl p-space-md border border-primary-container">
+
+                <h3 class="font-title-card text-title-card text-primary mb-3">
+                    Compartí tus fotografías
+                </h3>
+
+                <p class="font-body-sm text-on-surface-variant mb-4">
+                    Podés compartir hasta 5 fotografías. Cada imagen puede pesar como máximo 5 MB.
+                </p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                    <input type="hidden" name="tipo" value="foto">
+
+                    <label for="titulo-foto" class="block font-button-text text-primary mb-2">
+                        Título de tu experiencia
+                    </label>
+                    <input type="text" id="titulo-foto" name="titulo"
+                           maxlength="150" required
+                           class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4">
+
+                    <label for="fotos-solidarias" class="block font-button-text text-primary mb-2">
+                        Seleccioná tus fotografías
+                    </label>
+                    <input type="file" id="fotos-solidarias" name="fotos"
+                           accept=".jpg,.jpeg,.png,.webp" multiple required
+                           class="w-full mb-4">
+
+                    <label for="contenido-foto" class="block font-button-text text-primary mb-2">
+                        ¿Qué querés compartir sobre este momento?
+                    </label>
+                    <textarea id="contenido-foto" name="contenido" rows="4"
+                              class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4"></textarea>
+
+                    <button type="submit"
+                            class="w-full px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                        Enviar fotografías
+                    </button>
+                </form>
+            </section>
+
+        </div>
+
+
+        <!-- VIDEOS -->
+        <div class="min-w-0">
+
+            <button type="button"
+                    class="tarjeta-solidaria w-full bg-surface-container-lowest rounded-xl p-space-md border border-primary-container text-left hover:border-primary transition-colors"
+                    data-tipo="video"
+                    aria-haspopup="dialog">
+
+                <span class="material-symbols-outlined text-primary-container text-[36px]">
+                    videocam
+                </span>
+
+                <h3 class="font-title-card text-title-card text-primary mt-2">
+                    Videos
+                </h3>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                    Contá tu experiencia a través de imágenes en movimiento.
+                </p>
+
+                <span class="font-button-text text-button-text text-primary-container block mt-4">
+                    SELECCIONAR
+                </span>
+            </button>
+
+            <!-- FORMULARIO DE VIDEOS -->
+            <section id="formulario-solidario-video"
+                     class="hidden mt-4 bg-surface-container-lowest rounded-xl p-space-md border border-primary-container">
+
+                <h3 class="font-title-card text-title-card text-primary mb-3">
+                    Compartí tu video
+                </h3>
+
+                <p class="font-body-sm text-on-surface-variant mb-4">
+                    Seleccioná un video de hasta 3 minutos de duración.
+                </p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                    <input type="hidden" name="tipo" value="video">
+
+                    <label for="titulo-video" class="block font-button-text text-primary mb-2">
+                        Título de tu experiencia
+                    </label>
+                    <input type="text" id="titulo-video" name="titulo"
+                           maxlength="150" required
+                           class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4">
+
+                    <label for="archivo-video-solidario" class="block font-button-text text-primary mb-2">
+                        Seleccioná tu video
+                    </label>
+                    <input type="file" id="archivo-video-solidario" name="archivo_media"
+                           accept="video/*" required
+                           class="w-full mb-4">
+
+                    <label for="contenido-video" class="block font-button-text text-primary mb-2">
+                        Descripción de la experiencia
+                    </label>
+                    <textarea id="contenido-video" name="contenido" rows="4"
+                              class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4"></textarea>
+
+                    <button type="submit"
+                            class="w-full px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                        Enviar video
+                    </button>
+                </form>
+            </section>
+
+        </div>
+
+
+        <!-- AUDIOS -->
+        <div class="min-w-0">
+
+            <button type="button"
+                    class="tarjeta-solidaria w-full bg-surface-container-lowest rounded-xl p-space-md border border-primary-container text-left hover:border-primary transition-colors"
+                    data-tipo="audio"
+                    aria-haspopup="dialog">
+
+                <span class="material-symbols-outlined text-primary-container text-[36px]">
+                    mic
+                </span>
+
+                <h3 class="font-title-card text-title-card text-primary mt-2">
+                    Audios
+                </h3>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                    Compartí tu voz y transmití lo que significó esa experiencia.
+                </p>
+
+                <span class="font-button-text text-button-text text-primary-container block mt-4">
+                    SELECCIONAR
+                </span>
+            </button>
+
+            <!-- FORMULARIO DE AUDIOS -->
+            <section id="formulario-solidario-audio"
+                     class="hidden mt-4 bg-surface-container-lowest rounded-xl p-space-md border border-primary-container">
+
+                <h3 class="font-title-card text-title-card text-primary mb-3">
+                    Compartí tu voz
+                </h3>
+
+                <p class="font-body-sm text-on-surface-variant mb-4">
+                    Podés grabar tu experiencia directamente desde el navegador. La duración máxima será de 3 minutos.
+                </p>
+
+                <form method="POST" enctype="multipart/form-data" id="form-audio-solidario">
+                    {% csrf_token %}
+                    <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                    <input type="hidden" name="tipo" value="audio">
+
+                    <label for="titulo-audio" class="block font-button-text text-primary mb-2">
+                        Título de tu experiencia
+                    </label>
+                    <input type="text" id="titulo-audio" name="titulo"
+                           maxlength="150" required
+                           class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4">
+
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <button type="button" id="iniciar-grabacion-solidaria"
+                                class="px-4 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                            Iniciar grabación
+                        </button>
+
+                        <button type="button" id="detener-grabacion-solidaria"
+                                disabled
+                                class="px-4 py-3 rounded-lg bg-surface-container-highest text-primary font-button-text">
+                            Detener grabación
+                        </button>
+                    </div>
+
+                    <p id="estado-grabacion-solidaria"
+                       class="font-body-sm text-on-surface-variant mb-3"
+                       role="status" aria-live="polite">
+                        Todavía no comenzaste a grabar.
+                    </p>
+
+                    <audio id="reproductor-audio-solidario"
+                           controls class="hidden w-full mb-4"></audio>
+
+                    <input type="file" id="archivo-audio-solidario"
+                           name="archivo_media" accept="audio/*" required
+                           class="w-full mb-4">
+
+                    <label for="contenido-audio" class="block font-button-text text-primary mb-2">
+                        Descripción de la experiencia
+                    </label>
+                    <textarea id="contenido-audio" name="contenido" rows="4"
+                              class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4"></textarea>
+
+                    <button type="submit"
+                            class="w-full px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                        Enviar audio
+                    </button>
+                </form>
+            </section>
+
+        </div>
+
+
+        <!-- RELATOS ESCRITOS -->
+        <div class="min-w-0">
+
+            <button type="button"
+                    class="tarjeta-solidaria w-full bg-surface-container-lowest rounded-xl p-space-md border border-primary-container text-left hover:border-primary transition-colors"
+                    data-tipo="relato"
+                    aria-haspopup="dialog">
+
+                <span class="material-symbols-outlined text-primary-container text-[36px]">
+                    edit_note
+                </span>
+
+                <h3 class="font-title-card text-title-card text-primary mt-2">
+                    Relatos escritos
+                </h3>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                    Narrá con tus propias palabras lo que viviste y sentiste.
+                </p>
+
+                <span class="font-button-text text-button-text text-primary-container block mt-4">
+                    SELECCIONAR
+                </span>
+            </button>
+
+            <!-- FORMULARIO DE RELATOS -->
+            <section id="formulario-solidario-relato"
+                     class="hidden mt-4 bg-surface-container-lowest rounded-xl p-space-md border border-primary-container">
+
+                <h3 class="font-title-card text-title-card text-primary mb-3">
+                    Escribí tu relato
+                </h3>
+
+                <p class="font-body-sm text-on-surface-variant mb-4">
+                    Tu historia merece ser contada. Compartí libremente lo que viviste y lo que significó para vos.
+                </p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                    <input type="hidden" name="tipo" value="relato">
+
+                    <label for="titulo-relato" class="block font-button-text text-primary mb-2">
+                        Título de tu relato
+                    </label>
+                    <input type="text" id="titulo-relato" name="titulo"
+                           maxlength="150" required
+                           class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4">
+
+                    <label for="contenido-relato" class="block font-button-text text-primary mb-2">
+                        Tu experiencia
+                    </label>
+                    <textarea id="contenido-relato" name="contenido"
+                              rows="10" required
+                              placeholder="Escribí aquí tu historia..."
+                              class="w-full rounded-lg p-3 bg-surface-container border border-primary-container mb-4"></textarea>
+
+                    <button type="submit"
+                            class="w-full px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                        Enviar relato
+                    </button>
+                </form>
+            </section>
+
+        </div>
+
+    </div>
+</section>
+
+
+                <!-- VENTANA DE CUIDADO Y CONVIVENCIA -->
+        <div id="modal-cuidados-solidarios"
+             class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="titulo-modal-solidario">
+
+            <div class="bg-surface-container w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl shadow-xl border border-primary-container p-space-md">
+
+                <!-- ENCABEZADO DEL MODAL -->
+                <div class="flex items-start justify-between gap-3 mb-4">
+
+                    <h2 id="titulo-modal-solidario"
+                        class="font-title-card text-title-card text-primary">
+                        Antes de compartir, queremos cuidarte
+                    </h2>
+
+                    <button type="button"
+                            id="cerrar-modal-solidario"
+                            class="text-primary-container hover:text-primary p-2 rounded-lg"
+                            aria-label="Cerrar ventana de lectura">
+                        <span class="material-symbols-outlined">
+                            close
+                        </span>
+                    </button>
+
+                </div>
+
+                <!-- PRESENTACIÓN -->
+                <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-4">
+                    Construyamos un espacio respetuoso. Compartí experiencias que inspiren,
+                    respeten y cuiden a nuestra comunidad. Todo contenido enviado será
+                    revisado antes de su publicación.
+                </p>
+
+                <!-- REGLAS DE CONVIVENCIA -->
+                <div class="bg-surface-container-lowest rounded-lg p-space-md border border-primary-container">
+
+                    <h3 class="font-title-card text-title-card text-primary mb-3">
+                        Nuestro compromiso de cuidado
+                    </h3>
+
+                    <p class="font-body-base text-body-base text-on-surface-variant mb-3">
+                        Para proteger a todas las personas que forman parte de Biblioteca SaBré,
+                        no se permite compartir contenido que incluya:
+                    </p>
+
+                    <ul class="list-disc pl-6 space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+
+                        <li>Desnudez o contenido sexual explícito.</li>
+
+                        <li>Violencia explícita o material que muestre situaciones perturbadoras.</li>
+
+                        <li>Imágenes íntimas compartidas sin consentimiento.</li>
+
+                        <li>Datos personales o información privada de otras personas sin autorización.</li>
+
+                        <li>Acoso, amenazas, discriminación, humillación o ataques hacia otras personas.</li>
+
+                        <li>Contenido ilegal, engañoso o que pueda causar daño.</li>
+
+                        <li>Spam, enlaces maliciosos o material que perjudique a la comunidad.</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- AVISO DE MODERACIÓN -->
+                <p class="font-body-sm text-on-surface-variant leading-relaxed mt-4">
+                    Recordá que debés contar con autorización para compartir imágenes,
+                    voces o videos de otras personas. Las publicaciones quedarán pendientes
+                    de revisión y solamente serán visibles una vez aprobadas.
+                </p>
+
+                <!-- ACCIÓN -->
+                <div class="flex justify-end mt-5">
+
+                    <button type="button"
+                            id="continuar-modal-solidario"
+                            class="min-h-[48px] px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text text-button-text uppercase tracking-wider hover:bg-primary transition-colors">
+                        Continuar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+                <!-- FORMULARIO DE FOTOGRAFÍAS -->
+        <section id="formulario-solidario-foto"
+                 class="hidden bg-surface-container rounded-xl p-space-md border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3">
+                Compartí tus fotografías
+            </h2>
+
+            <p class="font-body-sm text-on-surface-variant mb-4">
+                Podés compartir hasta 5 fotografías. Cada imagen puede pesar como máximo 5 MB.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                <input type="hidden" name="tipo" value="foto">
+
+                <label for="titulo-foto" class="block font-button-text text-primary mb-2">
+                    Título de tu experiencia
+                </label>
+                <input type="text" id="titulo-foto" name="titulo"
+                       maxlength="150" required
+                       class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4">
+
+                <label for="fotos-solidarias" class="block font-button-text text-primary mb-2">
+                    Seleccioná tus fotografías
+                </label>
+                <input type="file" id="fotos-solidarias" name="fotos"
+                       accept=".jpg,.jpeg,.png,.webp" multiple required
+                       class="w-full mb-4">
+
+                <label for="contenido-foto" class="block font-button-text text-primary mb-2">
+                    ¿Qué querés compartir sobre este momento?
+                </label>
+                <textarea id="contenido-foto" name="contenido" rows="4"
+                          class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4"></textarea>
+
+                <button type="submit"
+                        class="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                    Enviar fotografías
+                </button>
+            </form>
+        </section>
+
+
+        <!-- FORMULARIO DE VIDEOS -->
+        <section id="formulario-solidario-video"
+                 class="hidden bg-surface-container rounded-xl p-space-md border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3">
+                Compartí tu video
+            </h2>
+
+            <p class="font-body-sm text-on-surface-variant mb-4">
+                Seleccioná un video de hasta 3 minutos de duración.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                <input type="hidden" name="tipo" value="video">
+
+                <label for="titulo-video" class="block font-button-text text-primary mb-2">
+                    Título de tu experiencia
+                </label>
+                <input type="text" id="titulo-video" name="titulo"
+                       maxlength="150" required
+                       class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4">
+
+                <label for="archivo-video-solidario" class="block font-button-text text-primary mb-2">
+                    Seleccioná tu video
+                </label>
+                <input type="file" id="archivo-video-solidario" name="archivo_media"
+                       accept="video/*" required
+                       class="w-full mb-4">
+
+                <label for="contenido-video" class="block font-button-text text-primary mb-2">
+                    Descripción de la experiencia
+                </label>
+                <textarea id="contenido-video" name="contenido" rows="4"
+                          class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4"></textarea>
+
+                <button type="submit"
+                        class="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                    Enviar video
+                </button>
+            </form>
+        </section>
+
+
+        <!-- FORMULARIO DE AUDIOS -->
+        <section id="formulario-solidario-audio"
+                 class="hidden bg-surface-container rounded-xl p-space-md border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3">
+                Compartí tu voz
+            </h2>
+
+            <p class="font-body-sm text-on-surface-variant mb-4">
+                Podés grabar tu experiencia directamente desde el navegador. La duración máxima será de 3 minutos.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data" id="form-audio-solidario">
+                {% csrf_token %}
+                <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                <input type="hidden" name="tipo" value="audio">
+
+                <label for="titulo-audio" class="block font-button-text text-primary mb-2">
+                    Título de tu experiencia
+                </label>
+                <input type="text" id="titulo-audio" name="titulo"
+                       maxlength="150" required
+                       class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4">
+
+                <div class="flex flex-wrap gap-3 mb-4">
+                    <button type="button" id="iniciar-grabacion-solidaria"
+                            class="px-4 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                        Iniciar grabación
+                    </button>
+
+                    <button type="button" id="detener-grabacion-solidaria"
+                            disabled
+                            class="px-4 py-3 rounded-lg bg-surface-container-highest text-primary font-button-text">
+                        Detener grabación
+                    </button>
+                </div>
+
+                <p id="estado-grabacion-solidaria"
+                   class="font-body-sm text-on-surface-variant mb-3"
+                   role="status" aria-live="polite">
+                    Todavía no comenzaste a grabar.
+                </p>
+
+                <audio id="reproductor-audio-solidario"
+                       controls class="hidden w-full mb-4"></audio>
+
+                <input type="file" id="archivo-audio-solidario"
+                       name="archivo_media" accept="audio/*" required
+                       class="w-full mb-4">
+
+                <label for="contenido-audio" class="block font-button-text text-primary mb-2">
+                    Descripción de la experiencia
+                </label>
+                <textarea id="contenido-audio" name="contenido" rows="4"
+                          class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4"></textarea>
+
+                <button type="submit"
+                        class="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                    Enviar audio
+                </button>
+            </form>
+        </section>
+
+
+        <!-- FORMULARIO DE RELATOS ESCRITOS -->
+        <section id="formulario-solidario-relato"
+                 class="hidden bg-surface-container rounded-xl p-space-md border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3">
+                Escribí tu relato
+            </h2>
+
+            <p class="font-body-sm text-on-surface-variant mb-4">
+                Tu historia merece ser contada. Compartí libremente lo que viviste y lo que significó para vos.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="accion" value="publicar_experiencia_solidaria">
+                <input type="hidden" name="tipo" value="relato">
+
+                <label for="titulo-relato" class="block font-button-text text-primary mb-2">
+                    Título de tu relato
+                </label>
+                <input type="text" id="titulo-relato" name="titulo"
+                       maxlength="150" required
+                       class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4">
+
+                <label for="contenido-relato" class="block font-button-text text-primary mb-2">
+                    Tu experiencia
+                </label>
+                <textarea id="contenido-relato" name="contenido"
+                          rows="10" required
+                          placeholder="Escribí aquí tu historia..."
+                          class="w-full rounded-lg p-3 bg-surface-container-lowest border border-primary-container mb-4"></textarea>
+
+                <button type="submit"
+                        class="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-button-text">
+                    Enviar relato
+                </button>
+            </form>
+        </section>
+
+        <!-- ESPACIO DE PUBLICACIONES -->
+        <section class="bg-surface-container rounded-xl p-space-md shadow-sm border border-primary-container">
+
+            <h2 class="font-title-card text-title-card text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">auto_stories</span>
+                Historias de nuestra comunidad
+            </h2>
+
+            {% for experiencia in experiencias %}
+             <article class="bg-surface-container-lowest rounded-lg p-space-md border border-primary-container mb-4">
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+
+                        <h3 class="font-title-card text-title-card text-primary">
+                            {{ experiencia.titulo }}
+                        </h3>
+
+                        <span class="font-body-sm text-on-surface-variant">
+                            {{ experiencia.creado_en|date:"d/m/Y H:i" }}
+                        </span>
+
+                    </div>
+
+                    {% for archivo in experiencia.archivos.all %}
+
+                    {% if archivo.tipo == "foto" %}
+
+                        <img src="{{ archivo.archivo.url }}"
+                            alt="Fotografía de la experiencia {{ experiencia.titulo }}"
+                            class="w-full max-h-[500px] object-contain rounded-lg mb-4">
+
+                    {% elif archivo.tipo == "video" %}
+
+                        <video controls
+                            preload="metadata"
+                            class="w-full max-h-[500px] rounded-lg mb-4">
+                            <source src="{{ archivo.archivo.url }}" type="video/mp4">
+                            Tu navegador no puede reproducir este video.
+                        </video>
+                    {% elif archivo.tipo == "audio" %}
+                        <audio controls preload="metadata" class="w-full mb-4">
+                            <source src="{{ archivo.archivo.url }}">
+                            Tu navegador no puede reproducir este audio.
+                        </audio>
+
+                    {% endif %}
+
+                    {% endfor %}
+
+                    {% if experiencia.contenido %}
+                        <p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mt-3 whitespace-pre-line">
+                            {{ experiencia.contenido }}
+                        </p>
+                    {% endif %}
+
+                    <p class="font-body-sm text-on-surface-variant mt-3">
+                        Compartido por @{{ experiencia.autor.alias }}
+                    </p>
+
+                </article>
+            {% empty %}
+
+                <div class="bg-surface-container-lowest rounded-lg p-space-md text-center border border-primary-container">
+
+                    <span class="material-symbols-outlined text-primary-container text-[36px]">
+                        volunteer_activism
+                    </span>
+
+                    <p class="font-body-base text-body-base text-on-surface-variant mt-2">
+                        Todavía no hay experiencias publicadas. Las historias de nuestra comunidad tendrán su lugar aquí.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- VOLVER AL INICIO -->
+        <div class="flex justify-center py-3">
+
+            <a href="{% url 'index_usuario' %}"
+               class="w-full sm:w-auto min-h-[48px] px-space-md py-3 rounded bg-primary-container hover:bg-primary text-on-primary font-button-text text-button-text uppercase tracking-wider flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container">
+
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver al inicio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const boton = document.getElementById('btn-escuchar-experiencias');
+    const estado = document.getElementById('estado-audio-experiencias');
+
+    if (!boton) return;
+
+    boton.addEventListener('click', function () {
+
+        if (!('speechSynthesis' in window)) {
+            estado.textContent = 'Tu navegador no admite la reproducción de voz.';
+            return;
+        }
+
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+            boton.textContent = 'Escuchar resumen';
+            estado.textContent = 'Reproducción detenida.';
+            return;
+        }
+
+        const resumen = 'Bienvenidas y bienvenidos a Experiencias Solidarias de Biblioteca SaBré. Una manera de sentir haciendo. Este espacio permite conocer experiencias reales de nuestra comunidad, mirar fotografías, escuchar relatos y compartir vivencias. Nuestro recorrido tiene tres momentos: conocer, para descubrir otras realidades; sentir, para desarrollar empatía; y conectar, para construir vínculos comunitarios. Las publicaciones son revisadas antes de hacerse visibles. Te invitamos a compartir con respeto, cuidar la privacidad y contribuir a una comunidad solidaria.';
+
+        const locucion = new SpeechSynthesisUtterance(resumen);
+
+        locucion.lang = 'es-AR';
+        locucion.rate = 0.95;
+
+        locucion.onstart = function () {
+            boton.textContent = 'Detener audio';
+            estado.textContent = 'Reproduciendo la guía auditiva.';
+        };
+
+        locucion.onend = function () {
+            boton.textContent = 'Escuchar resumen';
+            estado.textContent = 'La guía auditiva finalizó.';
+        };
+
+        locucion.onerror = function () {
+            boton.textContent = 'Escuchar resumen';
+            estado.textContent = 'No se pudo reproducir el audio.';
+        };
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(locucion);
+    });
+
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const tarjetas = document.querySelectorAll('.tarjeta-solidaria');
+    const modal = document.getElementById('modal-cuidados-solidarios');
+    const botonCerrar = document.getElementById('cerrar-modal-solidario');
+    const botonContinuar = document.getElementById('continuar-modal-solidario');
+
+    let tipoSeleccionado = null;
+    let tarjetaSeleccionada = null;
+
+    if (!modal || !botonCerrar || !botonContinuar) {
+        return;
+    }
+
+    // Abrir el modal al seleccionar una tarjeta.
+    tarjetas.forEach(function (tarjeta) {
+
+        tarjeta.addEventListener('click', function () {
+
+            tipoSeleccionado = tarjeta.dataset.tipo;
+            tarjetaSeleccionada = tarjeta;
+
+            modal.classList.remove('hidden');
+
+            // Llevar el foco a la ventana.
+            modal.querySelector('#titulo-modal-solidario').focus();
+
+        });
+
+    });
+
+    // Cerrar el modal y mostrar el formulario correspondiente.
+    function cerrarModalSolidario() {
+
+        if (!tipoSeleccionado) {
+            return;
+        }
+
+        modal.classList.add('hidden');
+
+        const formulario = document.getElementById(
+            'formulario-solidario-' + tipoSeleccionado
+        );
+
+        if (formulario) {
+            formulario.classList.remove('hidden');
+            formulario.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            const primerCampo = formulario.querySelector(
+                'input:not([type="hidden"]), textarea'
+            );
+
+            if (primerCampo) {
+                primerCampo.focus();
+            }
+        }
+
+        if (tarjetaSeleccionada) {
+            tarjetaSeleccionada.focus();
+        }
+
+    }
+
+    botonCerrar.addEventListener('click', cerrarModalSolidario);
+    botonContinuar.addEventListener('click', cerrarModalSolidario);
+
+
+    // ==========================================
+    // GRABACIÓN DE AUDIO - EXPERIENCIAS SOLIDARIAS
+    // ==========================================
+
+    const botonIniciarAudio = document.getElementById(
+        'iniciar-grabacion-solidaria'
+    );
+
+    const botonDetenerAudio = document.getElementById(
+        'detener-grabacion-solidaria'
+    );
+
+    const estadoGrabacionAudio = document.getElementById(
+        'estado-grabacion-solidaria'
+    );
+
+    const reproductorAudio = document.getElementById(
+        'reproductor-audio-solidario'
+    );
+
+    const archivoAudio = document.getElementById(
+        'archivo-audio-solidario'
+    );
+
+    const formularioAudio = document.getElementById(
+        'form-audio-solidario'
+    );
+
+    let grabadorAudio = null;
+    let flujoMicrofono = null;
+    let fragmentosAudio = [];
+    let intervaloAudio = null;
+    let segundosGrabados = 0;
+    let urlAudioTemporal = null;
+
+    const DURACION_MAXIMA_AUDIO = 180;
+
+    function actualizarEstadoAudio() {
+        const minutos = Math.floor(segundosGrabados / 60);
+        const segundos = segundosGrabados % 60;
+
+        const tiempo = String(minutos).padStart(2, '0') + ':' +
+                       String(segundos).padStart(2, '0');
+
+        estadoGrabacionAudio.textContent =
+            'Grabando: ' + tiempo + ' / 03:00';
+    }
+
+    if (botonIniciarAudio && botonDetenerAudio &&
+        archivoAudio && reproductorAudio) {
+
+        botonIniciarAudio.addEventListener('click', async function () {
+
+            if (!navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia ||
+                !window.MediaRecorder) {
+
+                estadoGrabacionAudio.textContent =
+                    'Tu navegador no permite grabar audio desde esta página.';
+                return;
+            }
+
+            try {
+                flujoMicrofono = await navigator.mediaDevices.getUserMedia({
+                    audio: true
+                });
+
+                let formatoAudio = '';
+
+                const formatosPermitidos = [
+                    'audio/webm;codecs=opus',
+                    'audio/webm',
+                    'audio/ogg;codecs=opus'
+                ];
+
+                for (const formato of formatosPermitidos) {
+                    if (MediaRecorder.isTypeSupported(formato)) {
+                        formatoAudio = formato;
+                        break;
+                    }
+                }
+
+                if (!formatoAudio) {
+                    flujoMicrofono.getTracks().forEach(
+                        pista => pista.stop()
+                    );
+
+                    estadoGrabacionAudio.textContent =
+                        'No se encontró un formato de audio compatible.';
+                    return;
+                }
+
+                grabadorAudio = new MediaRecorder(flujoMicrofono, {
+                    mimeType: formatoAudio
+                });
+
+                fragmentosAudio = [];
+                segundosGrabados = 0;
+                archivoAudio.value = '';
+
+                grabadorAudio.ondataavailable = function (evento) {
+                    if (evento.data && evento.data.size > 0) {
+                        fragmentosAudio.push(evento.data);
+                    }
+                };
+
+                grabadorAudio.onstop = function () {
+
+                    clearInterval(intervaloAudio);
+
+                    const blobAudio = new Blob(fragmentosAudio, {
+                        type: grabadorAudio.mimeType
+                    });
+
+                    const extensionAudio =
+                        grabadorAudio.mimeType.includes('ogg')
+                            ? '.ogg'
+                            : '.webm';
+
+                    const archivoGenerado = new File(
+                        [blobAudio],
+                        'experiencia_solidaria' + extensionAudio,
+                        { type: grabadorAudio.mimeType }
+                    );
+
+                    const transferencia = new DataTransfer();
+                    transferencia.items.add(archivoGenerado);
+                    archivoAudio.files = transferencia.files;
+
+                    if (urlAudioTemporal) {
+                        URL.revokeObjectURL(urlAudioTemporal);
+                    }
+
+                    urlAudioTemporal = URL.createObjectURL(blobAudio);
+
+                    reproductorAudio.src = urlAudioTemporal;
+                    reproductorAudio.classList.remove('hidden');
+
+                    estadoGrabacionAudio.textContent =
+                        'Grabación finalizada. Escuchá el audio antes de enviarlo.';
+
+                    botonIniciarAudio.disabled = false;
+                    botonDetenerAudio.disabled = true;
+
+                    flujoMicrofono.getTracks().forEach(
+                        pista => pista.stop()
+                    );
+
+                    flujoMicrofono = null;
+                };
+
+                grabadorAudio.start();
+
+                botonIniciarAudio.disabled = true;
+                botonDetenerAudio.disabled = false;
+
+                actualizarEstadoAudio();
+
+                intervaloAudio = setInterval(function () {
+
+                    segundosGrabados++;
+
+                    actualizarEstadoAudio();
+
+                    if (segundosGrabados >= DURACION_MAXIMA_AUDIO) {
+                        grabadorAudio.stop();
+                    }
+
+                }, 1000);
+
+            } catch (error) {
+
+                if (flujoMicrofono) {
+                    flujoMicrofono.getTracks().forEach(
+                        pista => pista.stop()
+                    );
+                    flujoMicrofono = null;
+                }
+
+                estadoGrabacionAudio.textContent =
+                    'No se pudo acceder al micrófono. Revisá los permisos del navegador.';
+
+                botonIniciarAudio.disabled = false;
+                botonDetenerAudio.disabled = true;
+            }
+
+        });
+
+        botonDetenerAudio.addEventListener('click', function () {
+
+            if (grabadorAudio &&
+                grabadorAudio.state === 'recording') {
+
+                grabadorAudio.stop();
+            }
+
+        });
+
+        formularioAudio.addEventListener('submit', function (evento) {
+
+            if (!archivoAudio.files.length) {
+                evento.preventDefault();
+
+                estadoGrabacionAudio.textContent =
+                    'Primero tenés que grabar un audio antes de enviarlo.';
+            }
+
+        });
+
+    }
+});
+</script>
+{% endblock %}
+

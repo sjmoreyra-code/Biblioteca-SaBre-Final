@@ -1,0 +1,28 @@
+<!-- templates/Usuario/recuperar_cuenta_confirmar.html -->
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Nueva Contraseña - BIBLIOTECA SaBré{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Administrador/style.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<main class="main-content main-login-container" style="padding-top: 7rem !important;">
+    <div class="tarjeta-login" style="max-width: 500px; width: 100%; margin: 0 auto;">
+        <h1 class="tarjeta-titulo">Crear nueva contraseña</h1>
+
+        {% if validlink %}
+            <form method="POST" class="tarjeta-form" style="margin-top: 1rem;">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn-guardar-gold">Guardar nueva contraseña</button>
+            </form>
+        {% else %}
+            <p class="tarjeta-descripcion">El enlace venció o ya fue utilizado. Solicitá uno nuevo.</p>
+            <a href="{% url 'password_reset' %}" class="link-registro-gold">Solicitar nuevo enlace</a>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

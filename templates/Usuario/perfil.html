@@ -1,0 +1,670 @@
+{% extends "Usuario/base_usuario.html" %}
+
+{% block title %}BIBLIOTECA SaBré - Mi Perfil{% endblock %}
+
+{% block encabezado %}
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+        <div class="flex items-center gap-space-sm">
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary hover:text-primary-container transition-colors focus:outline-none">
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+            </button>
+
+            <div class="flex flex-col">
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">BIBLIOTECA SaBré</span>
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">Mi Perfil</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-space-xs">
+            <a href="{% url 'accesibilidad' %}"
+               aria-label="Opciones de accesibilidad"
+               class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">accessibility_new</span>
+            </a>
+
+            <button type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Cambiar tema"
+                    class="w-9 h-9 rounded-full bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+
+            <div class="usuario-menu-wrapper">
+                <button type="button"
+                        id="btn-menu-usuario"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu-usuario"
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]">
+                        person
+                    </span>
+                </button>
+
+                <div id="dropdown-menu-usuario"
+                     class="usuario-menu-dropdown"
+                     role="menu"
+                     hidden>
+                    <div class="usuario-menu-datos">
+                        <span class="usuario-menu-nombre">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Visitante
+                            {% endif %}
+                        </span>
+                        {% if user.is_authenticated %}
+                            <span class="usuario-menu-alias">@{{ perfil.alias|default:user.username }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <button type="button"
+                                id="boton-cerrar-sesion-header"
+                                class="usuario-menu-cerrar"
+                                role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="usuario-menu-cerrar" style="color: #d9ef00;" role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                            <span>Iniciar sesión</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block fondo_menu %}
+<!-- Fondo oscuro del menú -->
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+{% endblock %}
+
+{% block menu_lateral %}
+<!-- Menú lateral -->
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+
+    <div class="menu-lateral-cabecera">
+        <strong>BIBLIOTECA SaBré</strong>
+
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+    </div>
+
+    <nav class="menu-lateral-enlaces">
+        <a href="{% url 'index_usuario' %}">Inicio</a>
+        <a href="{% url 'usuario_catalogo' %}">Catálogo</a>
+        <a href="{% url 'usuario_prestamos' %}">Préstamos</a>
+        <a href="{% url 'usuario_historial' %}">Historial</a>
+        <a href="{% url 'usuario_comunidad' %}">Comunidad</a>
+        <a href="{% url 'usuario_perfil' %}">Perfil</a>
+    </nav>
+</aside>
+{% endblock %}
+
+{% block contenido %}
+<main class="flex flex-col relative w-full pt-32 pb-32 bg-surface min-h-screen px-gutter-mobile">
+    <div class="flex flex-col w-full pb-8">
+
+        <!-- Status Feedback Banner -->
+        <div class="hidden mb-space-sm p-space-sm rounded-lg bg-primary-container text-on-primary font-button-text text-button-text flex items-center justify-between shadow-md" id="toast-msg">
+            <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                <span id="toast-text" class="">Cambios guardados con éxito</span>
+            </div>
+
+            <button type="button" class="p-1 text-on-primary" onclick="document.getElementById('toast-msg').classList.add('hidden')">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+        </div>
+
+        <!-- Acceso al Perfil Cívico -->
+        <div class="w-full flex justify-center mb-space-md">
+            <div class="w-full max-w-2xl p-1 bg-surface-container-lowest rounded-lg shadow-sm">
+                <button
+                    type="button"
+                    class="w-full min-h-[48px] sm:min-h-[52px] flex items-center justify-center gap-space-xs px-4 py-3 rounded-DEFAULT bg-primary-container text-on-primary font-button-text text-button-text transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    id="tab-btn-perfil"
+                    onclick="switchMainTab('perfil')"
+                >
+                    <span class="material-symbols-outlined text-[20px] shrink-0">badge</span>
+                    <span>Mi Perfil Cívico</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- CONTAINER 1: PERFIL -->
+        <div class="flex flex-col gap-space-sm" id="view-perfil">
+
+            <!-- BLOQUE PÚBLICO COMUNITARIO -->
+            <div class="bg-surface-container rounded-xl p-space-md shadow-md relative overflow-hidden flex flex-col gap-space-sm">
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-space-xs">
+                        <span class="p-1 rounded-DEFAULT bg-primary-container text-on-primary flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[18px]">public</span>
+                        </span>
+                        <span class="font-label-uppercase text-label-uppercase text-primary-container uppercase tracking-wider">Identidad Pública</span>
+                    </div>
+
+                    <span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-highest text-primary-container font-label-uppercase text-[11px] tracking-wide">Visible en Comunidad</span>
+                </div>
+
+                <div class="flex items-center gap-space-md">
+                    <!-- Avatar Comunitario -->
+                    <div class="relative w-20 h-20 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary-container shrink-0 shadow-inner overflow-hidden">
+                        {% if perfil.avatar_usar_url and perfil.avatar %}
+                            <img src="{{ perfil.avatar }}"
+                                alt="Avatar de {{ perfil.alias }}"
+                                class="w-full h-full object-cover">
+
+                        {% elif perfil.avatar_imagen %}
+                            <img src="{{ perfil.avatar_imagen.url }}"
+                                alt="Avatar de {{ perfil.alias }}"
+                                class="w-full h-full object-cover">
+
+                        {% elif perfil.avatar %}
+                            <img src="{{ perfil.avatar }}"
+                                alt="Avatar de {{ perfil.alias }}"
+                                class="w-full h-full object-cover">
+
+                        {% else %}
+                            <span class="material-symbols-outlined text-[42px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+                        {% endif %}
+                        <button type="button" aria-label="Cambiar avatar" onclick="document.getElementById('id_avatar_imagen')?.click()" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:bg-primary-container transition-colors" title="Cambiar avatar">
+                            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+                        </button>
+                    </div>
+
+                    <!-- Alias y Rango -->
+                    <div class="flex flex-col min-w-0 flex-1 justify-center">
+                        <span class="font-label-uppercase text-[11px] text-on-surface-variant uppercase tracking-wider">Alias de Lector</span>
+
+                        <div class="flex items-center gap-space-xs mt-0.5">
+                            <span class="font-headline-md text-headline-md text-primary truncate" id="display-alias">@{{ perfil.alias }}</span>
+                        </div>
+
+                        <div class="mt-1.5 inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-lowest text-primary-container font-label-uppercase text-[11px] uppercase self-start">
+                            <span class="material-symbols-outlined text-[14px]">military_tech</span>
+                            <span class="">Miembro Comunitario Activo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-space-xs rounded-lg bg-surface-container-lowest text-on-surface-variant font-body-sm text-body-sm flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary-container text-[18px] shrink-0">info</span>
+                    <span class="">Este es el único identificador que otros lectores verán al compartir tus opiniones y reseñas.</span>
+                </div>
+            </div>
+
+<!-- FORMULARIO REAL DE EDICIÓN DEL PERFIL -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+
+    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-container text-2xl">
+            edit_square
+        </span>
+        <h2 class="font-title-card text-title-card text-primary">
+            Actualizar mis datos
+        </h2>
+    </div>
+
+    <p class="text-sm text-on-surface-variant">
+        Mantené actualizada tu información personal.
+    </p>
+
+    <style>
+        #formulario-perfil p {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 16px;
+        }
+
+        #formulario-perfil label {
+            color: #e8e8e8;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        #formulario-perfil input,
+        #formulario-perfil select,
+        #formulario-perfil textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid #777777;
+            border-radius: 8px;
+            background-color: #292a2d;
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1.5;
+            color-scheme: dark;
+        }
+
+        #formulario-perfil input:focus,
+        #formulario-perfil select:focus,
+        #formulario-perfil textarea:focus {
+            outline: 3px solid #d9ef00;
+            outline-offset: 2px;
+            border-color: #d9ef00;
+        }
+
+        #formulario-perfil input::placeholder,
+        #formulario-perfil textarea::placeholder {
+            color: #c5c5c5;
+            opacity: 1;
+        }
+
+        #formulario-perfil .helptext {
+            color: #d0d0d0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        #formulario-perfil .errorlist {
+            color: #ffb4ab;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+
+    <form id="formulario-perfil"
+            method="POST"
+            action="{% url 'usuario_perfil' %}"
+            enctype="multipart/form-data"
+            class="flex flex-col gap-2">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit"
+                class="w-full min-h-[52px] mt-2 px-5 rounded-lg bg-primary-container text-on-primary font-bold text-base uppercase tracking-wide hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container-low transition-all">
+
+            <span class="material-symbols-outlined align-middle mr-2">
+                save
+            </span>
+
+            Guardar cambios
+        </button>
+
+    </form>
+</div>
+
+            <!-- BLOQUE PRIVADO PROTEGIDO -->
+            <div class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-space-xs">
+                        <span class="p-1 rounded-DEFAULT bg-surface-container-highest text-primary flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[18px]">lock</span>
+                        </span>
+                        <span class="font-label-uppercase text-label-uppercase text-primary uppercase tracking-wider">Datos Protegidos</span>
+                    </div>
+
+                    <span class="px-space-xs py-0.5 rounded-DEFAULT bg-error-container text-on-error-container font-label-uppercase text-[11px] tracking-wide flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[12px]">visibility_off</span>
+                        <span class="">No visible a terceros</span>
+                    </span>
+                </div>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Información resguardada bajo la Ordenanza de Confidencialidad y Préstamo Bibliotecario.
+                </p>
+
+                <div class="flex flex-col gap-space-xs">
+
+                    <!-- Nombre Real -->
+                    <div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-0.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-uppercase text-[11px] text-on-surface-variant uppercase">Nombre y Apellido Real</span>
+                            <span class="material-symbols-outlined text-outline text-[16px]">verified_user</span>
+                        </div>
+
+                        <span class="font-title-card text-title-card text-on-surface font-bold">{{ perfil.nombre }}</span>
+                    </div>
+
+                    <!-- Correo Electrónico -->
+                    <div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-0.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-uppercase text-[11px] text-on-surface-variant uppercase">Email Registrado</span>
+                            <span class="px-1.5 py-0.5 rounded-DEFAULT bg-primary-container/20 text-primary-container font-label-uppercase text-[10px]">Verificado</span>
+                        </div>
+
+                        <span class="font-body-base text-body-base text-on-surface">{{ perfil.email|default:"No registrado" }}</span>
+                    </div>
+
+                    <!-- Teléfono Avisos WhatsApp -->
+                    <div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-0.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-uppercase text-[11px] text-on-surface-variant uppercase">Avisos y Devoluciones</span>
+
+                            <span class="flex items-center gap-1 font-label-uppercase text-[10px] text-primary-container">
+                                <span class="material-symbols-outlined text-[12px]">chat</span>
+                                WhatsApp Activo
+                            </span>
+                        </div>
+
+                        <span class="font-body-base text-body-base text-on-surface tracking-wide">{{ perfil.telefono|default:"No registrado" }}</span>
+                    </div>
+
+                    <!-- Preferencias de Accesibilidad del Socio -->
+                    <div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-space-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-uppercase text-[11px] text-primary-container uppercase font-bold">Preferencias de Accesibilidad</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-space-xs mt-0.5">
+                            <div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest">
+                                <div class="flex items-center gap-space-xs">
+                                    <span class="material-symbols-outlined text-primary-container text-[18px]">format_size</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface">Texto aumentado (Macrotipo)</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest">
+                                <div class="flex items-center gap-space-xs">
+                                    <span class="material-symbols-outlined text-primary-container text-[18px]">record_voice_over</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface">Soporte Lector de Pantalla / NVDA</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest">
+                                <div class="flex items-center gap-space-xs">
+                                    <span class="material-symbols-outlined text-primary-container text-[18px]">headphones</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface">Audiolibros con lectura guiada</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTAINER 2: COMUNIDAD SABRÉ -->
+        <div class="flex flex-col gap-space-md hidden" id="view-comunidad">
+
+            <!-- Banner de Bienvenida a la Comunidad -->
+            <div class="p-space-md rounded-xl bg-surface-container text-on-surface shadow-md flex items-center justify-between">
+                <div class="flex flex-col">
+                    <span class="font-label-uppercase text-label-uppercase text-primary-container uppercase">Espacio Colaborativo</span>
+                    <span class="font-headline-md text-headline-md text-primary mt-0.5">Voz y Experiencias</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Compartí recomendaciones sin revelar tu identidad real.</span>
+                </div>
+
+                <div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[28px]">groups</span>
+                </div>
+            </div>
+
+            <!-- ÁREA 1: EXPERIENCIAS DE OTROS SOCIOS -->
+            <div class="flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between">
+                    <span class="font-label-uppercase text-label-uppercase text-on-surface uppercase tracking-wider">1. Experiencias de Socios</span>
+                    <span class="font-label-uppercase text-[11px] text-primary-container">Comentarios Verificados</span>
+                </div>
+
+                <!-- Tarjeta Experiencia 1 -->
+                <div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-highest text-primary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[20px]">hearing</span>
+                            </div>
+
+                            <div class="flex flex-col">
+                                <span class="font-title-card text-[15px] text-primary">Audiofilo_Caba</span>
+                                <span class="font-label-uppercase text-[10px] text-on-surface-variant">Lector Habitual • Hace 2 días</span>
+                            </div>
+                        </div>
+
+                        <div class="flex text-primary-container">
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+
+                    <p class="font-body-base text-body-base text-on-surface mt-1 leading-relaxed">
+                        “Excelente atención en los puestos con NVDA y magnífica colección en macrotipo. El personal en sala siempre dispuesto a configurar los sintetizadores.”
+                    </p>
+                </div>
+
+                <!-- Tarjeta Experiencia 2 -->
+                <div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-highest text-primary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[20px]">menu_book</span>
+                            </div>
+
+                            <div class="flex flex-col">
+                                <span class="font-title-card text-[15px] text-primary">Borges_Ficciones99</span>
+                                <span class="font-label-uppercase text-[10px] text-on-surface-variant">Club de Lectura • Ayer</span>
+                            </div>
+                        </div>
+
+                        <div class="flex text-primary-container">
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                        </div>
+                    </div>
+
+                    <p class="font-body-base text-body-base text-on-surface mt-1 leading-relaxed">
+                        “Los retiros de préstamo sin turno previo para personas con movilidad reducida funcionan perfecto en la rampa de acceso sur.”
+                    </p>
+                </div>
+            </div>
+
+            <!-- ÁREA 2: VALORACIONES DE SERVICIOS -->
+            <div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="font-label-uppercase text-label-uppercase text-on-surface uppercase tracking-wider">2. Calificaciones del Servicio</span>
+                    <span class="font-title-card text-title-card text-primary-container font-black">4.9 / 5</span>
+                </div>
+
+                <div class="flex flex-col gap-space-xs mt-1">
+
+                    <!-- Métrica 1 -->
+                    <div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest">
+                        <span class="font-body-sm text-body-sm text-on-surface">Atención e Inclusión en Sede</span>
+                        <div class="flex items-center gap-1 text-primary-container">
+                            <span class="font-label-uppercase text-[12px]">5.0</span>
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+
+                    <!-- Métrica 2 -->
+                    <div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest">
+                        <span class="font-body-sm text-body-sm text-on-surface">Disponibilidad de Libros &amp; Macrotipo</span>
+                        <div class="flex items-center gap-1 text-primary-container">
+                            <span class="font-label-uppercase text-[12px]">4.8</span>
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+
+                    <!-- Métrica 3 -->
+                    <div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest">
+                        <span class="font-body-sm text-body-sm text-on-surface">Calidad de Catálogo Audiolibros</span>
+                        <div class="flex items-center gap-1 text-primary-container">
+                            <span class="font-label-uppercase text-[12px]">4.9</span>
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+
+                    <!-- Métrica 4 -->
+                    <div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest">
+                        <span class="font-body-sm text-body-sm text-on-surface">Resolución de Consultas y Reservas</span>
+                        <div class="flex items-center gap-1 text-primary-container">
+                            <span class="font-label-uppercase text-[12px]">5.0</span>
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÁREA 3: SUGERENCIAS COMUNITARIAS -->
+            <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm shadow-md">
+                <div class="flex items-center gap-space-xs">
+                    <span class="p-1 rounded bg-primary-container text-on-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+                    </span>
+
+                    <span class="font-label-uppercase text-label-uppercase text-primary-container uppercase tracking-wider">3. Sugerencias Comunitarias</span>
+                </div>
+
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Proponé nuevas adquisiciones, títulos braille, audiolibros o adaptaciones edilicias para nuestra biblioteca.
+                </p>
+
+                <form class="flex flex-col gap-space-sm mt-1" id="sugerencia-form" onsubmit="enviarSugerencia(event)">
+
+                    <div class="flex flex-col gap-1">
+                        <label class="font-label-uppercase text-[11px] text-on-surface uppercase" for="tipo-propuesta">Tipo de Aporte</label>
+
+                        <select class="h-12 px-space-sm rounded-DEFAULT bg-surface-container text-on-surface font-body-base text-body-base focus:bg-surface-container-high focus:outline-none" id="tipo-propuesta">
+                            <option value="libro">Adquisición de Nuevo Libro Físico / Braille</option>
+                            <option value="audio">Propuesta de Audiolibro Accesible</option>
+                            <option value="accesibilidad">Mejora de Accesibilidad en Instalaciones</option>
+                            <option value="taller">Idea de Taller o Actividad Comunitaria</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="font-label-uppercase text-[11px] text-on-surface uppercase" for="texto-propuesta">Detalle de la Propuesta</label>
+
+                        <textarea class="p-space-sm rounded-DEFAULT bg-surface-container text-on-surface placeholder:text-outline font-body-base text-body-base focus:bg-surface-container-high focus:outline-none resize-none" id="texto-propuesta" placeholder="Escribí aquí tu título sugerido, autor o mejora recomendada..." required rows="3"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px] py-1">
+                        <span class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[15px]">badge</span>
+                            Se enviará como: <strong class="text-primary" id="alias-firma">{{ perfil.alias }}</strong>
+                        </span>
+
+                        <span class="material-symbols-outlined text-outline text-[16px]">lock</span>
+                    </div>
+
+                    <button class="w-full min-h-[48px] px-space-md rounded-DEFAULT bg-primary-container text-on-primary font-button-text text-button-text uppercase tracking-wider flex items-center justify-center gap-space-xs hover:bg-primary transition-all active:scale-[0.99] shadow-md" type="submit">
+                        <span class="material-symbols-outlined text-[20px]">send</span>
+                        <span class="">Enviar Propuesta Comunitaria</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+<!-- INFORMACIÓN INSTITUCIONAL DEL PERFIL -->
+<div class="mt-space-md pt-space-xs flex flex-col items-center">
+
+    <span class="font-body-sm text-[11px] text-outline mt-space-xs text-center">
+        Biblioteca SaBré • Sistema de Gestión de Préstamos Cívicos y Accesibles v4.2
+    </span>
+
+</div>
+
+    </div>
+</main>
+
+<script>
+function switchMainTab(tab) {
+    const viewPerfil = document.getElementById("view-perfil");
+    const viewComunidad = document.getElementById("view-comunidad");
+    const btnPerfil = document.getElementById("tab-btn-perfil");
+    const btnComunidad = document.getElementById("tab-btn-comunidad");
+    if (!viewPerfil || !viewComunidad || !btnPerfil || !btnComunidad) return;
+
+    const esPerfil = tab === "perfil";
+    viewPerfil.classList.toggle("hidden", !esPerfil);
+    viewComunidad.classList.toggle("hidden", esPerfil);
+
+    btnPerfil.classList.toggle("bg-primary-container", esPerfil);
+    btnPerfil.classList.toggle("text-on-primary", esPerfil);
+    btnPerfil.classList.toggle("bg-surface-container", !esPerfil);
+    btnPerfil.classList.toggle("text-on-surface", !esPerfil);
+
+    btnComunidad.classList.toggle("bg-primary-container", !esPerfil);
+    btnComunidad.classList.toggle("text-on-primary", !esPerfil);
+    btnComunidad.classList.toggle("bg-surface-container", esPerfil);
+    btnComunidad.classList.toggle("text-on-surface", esPerfil);
+}
+
+function enviarSugerencia(event) {
+    event.preventDefault();
+    const textarea = document.getElementById("texto-propuesta");
+    const toast = document.getElementById("toast-msg");
+    const toastText = document.getElementById("toast-text");
+    if (textarea) textarea.value = "";
+    if (toast && toastText) {
+        toastText.textContent = "Sugerencia registrada en esta vista. Podés enviarla también desde Comunidad.";
+        toast.classList.remove("hidden");
+    }
+}
+</script>
+{% endblock %}
+
+{% block navegacion_inferior %}
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">home</span></span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">menu_book</span></span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">schedule</span></span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">history</span></span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">groups</span></span>
+            <span class="nav-inferior-etiqueta">Comunidad</span>
+        </a>
+
+        <a href="{% url 'audiolibros_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">headphones</span></span>
+            <span class="nav-inferior-etiqueta">Audiolibro</span>
+        </a>
+
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace activo" aria-current="page">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span></span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+
+    </div>
+</nav>
+{% endblock %}

@@ -1,0 +1,265 @@
+
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}
+    Iniciar Sesión - BIBLIOTECA SaBré
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Administrador/style.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .main-login-container {
+        padding-top: 3rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .main-login-container .subtitulo-login-centrado {
+        display: block !important;
+        width: 90% !important;
+        max-width: 1000px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        white-space: normal !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+        margin: 0 auto 2rem !important;
+        padding: 0 1rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .main-login-container .btn-guardar-gold {
+        width: 100% !important;
+        min-height: 56px !important;
+        padding: 10px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        line-height: 1.3 !important;
+        box-sizing: border-box !important;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block encabezado %}
+
+<!-- Encabezado institucional -->
+<header class="header-main">
+    <div class="nav-container">
+
+        <a href="{% url 'index' %}" class="logo-title">
+            BIBLIOTECA SaBré
+        </a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="{% url 'index' %}" class="nav-link">Inicio</a>
+            </li>
+
+            <li>
+                <a href="{% url 'quienes_somos' %}" class="nav-link">
+                    Quiénes Somos
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'usuario_catalogo' %}" class="nav-link">
+                    Catálogo
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'audiolibros' %}" class="nav-link">
+                    Audio Libro
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'braille' %}" class="nav-link">
+                    Braille
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'talleres' %}" class="nav-link">
+                    Talleres
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'informatica' %}" class="nav-link">
+                    Informática
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="header-actions">
+
+            <a href="{% url 'buscar_libros' %}" class="btn-search-icon" title="Buscar libros">
+                <span class="material-symbols-outlined">search</span>
+            </a>
+
+            <a href="{% url 'registro_usuario' %}" class="btn-accessibility">
+                Registrarse
+            </a>
+
+            <a href="{% url 'accesibilidad' %}" id="btn-accesibilidad" class="btn-accessibility">
+                Accesibilidad
+            </a>
+
+            <a href="{% url 'login' %}" class="btn-accessibility">
+                Iniciar Sesión
+            </a>
+
+        </div>
+    </div>
+</header>
+
+{% endblock encabezado %}
+
+
+{% block contenido %}
+
+<!-- Notificaciones de Django -->
+{% if messages %}
+    <div class="notificaciones-container" aria-live="polite" aria-atomic="true">
+        {% for message in messages %}
+            <div class="notificacion {{ message.tags }}" role="status">
+                <span class="notificacion-icono" aria-hidden="true">✓</span>
+                <span>{{ message }}</span>
+                <button type="button" class="notificacion-cerrar" onclick="this.parentElement.remove()">×</button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- Contenido del inicio de sesión -->
+<main class="main-content main-login-container">
+
+    {% if error_login %}
+        <div class="notificaciones-container" aria-live="assertive">
+            <div class="notificacion error" role="alert">
+                <span class="notificacion-icono" aria-hidden="true">✓</span>
+                <span>{{ error_login }}</span>
+                <button type="button" class="notificacion-cerrar"
+                        onclick="this.parentElement.remove()">×</button>
+            </div>
+        </div>
+    {% endif %}
+
+    <h2 class="subtitulo-login-centrado">
+        ¡Bienvenidos a Biblioteca SaBré, un espacio de lectura, cultura e inclusión donde el acceso al conocimiento no tiene barreras!
+    </h2>
+
+    <div class="login-grid-container">
+
+        <!-- Tarjeta Usuario -->
+        <div class="tarjeta-login">
+
+            <div class="tarjeta-header">
+                <div class="service-icon-box">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+
+                <h2 class="tarjeta-titulo">Usuario</h2>
+
+                <p class="tarjeta-descripcion">
+                    Accedé a las funcionalidades de la biblioteca y realizá tu registro como lector.
+                </p>
+            </div>
+
+            <form method="POST" action="{% url 'login' %}" class="tarjeta-form">
+                {% csrf_token %}
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div class="campo-grupo">
+                    <label class="label-campo">Nombre de Usuario:</label>
+                    <input type="text" name="username" required class="input-texto-blanco">
+                </div>
+
+                <div class="campo-grupo">
+                    <label class="label-campo">Contraseña:</label>
+                    <input type="password" name="password" required class="input-texto-blanco">
+                </div>
+
+                <button type="submit" class="btn-guardar-gold">
+                    ingresar como usuario
+                </button>
+            </form>
+
+            <div class="tarjeta-footer" style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center;">
+                <a href="{% url 'password_reset' %}" class="link-registro-gold">
+                    ¿Olvidaste tu usuario o contraseña?
+                </a>
+
+                <a href="{% url 'registro_usuario' %}" class="link-registro-gold">
+                    ¿No tienes cuenta? Registrate aquí
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Tarjeta Administrador -->
+        <div class="tarjeta-login">
+
+            <div class="tarjeta-header">
+                <div class="service-icon-box">
+                    <span class="material-symbols-outlined">shield</span>
+                </div>
+
+                <h2 class="tarjeta-titulo">Administrador</h2>
+
+                <p class="tarjeta-descripcion">
+                    Accedé al panel de gestión de la Biblioteca SaBré.
+                </p>
+            </div>
+
+            <form method="POST" action="{% url 'login_admin' %}" class="tarjeta-form">
+                {% csrf_token %}
+
+                <div class="campo-grupo">
+                    <label class="label-campo">Usuario Admin:</label>
+                    <input type="text" name="username" required class="input-texto-blanco">
+                </div>
+
+                <div class="campo-grupo">
+                    <label class="label-campo">Clave Admin:</label>
+                    <input type="password" name="password" required class="input-texto-blanco">
+                </div>
+
+                <button type="submit" class="btn-guardar-gold">
+                    ingresar como administrador
+                </button>
+            </form>
+
+            <div class="tarjeta-footer" style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center;">
+                <a href="{% url 'password_reset' %}" class="link-registro-gold">
+                    ¿Olvidaste tu usuario o contraseña?
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+{% endblock contenido %}
+
+
+{% block navegacion_inferior %}
+{% endblock navegacion_inferior %}
+
+
+{% block extra_js %}
+<script src="{% static 'Administrador/main.js' %}"></script>
+{% endblock extra_js %}

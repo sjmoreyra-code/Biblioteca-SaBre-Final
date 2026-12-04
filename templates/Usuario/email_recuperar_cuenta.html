@@ -1,0 +1,13 @@
+Hola,
+
+Recibimos una solicitud para recuperar el acceso a tu cuenta en BIBLIOTECA SaBré.
+
+Tu nombre de usuario registrado es: {{ user.get_username }}
+
+Si también necesitás restablecer tu contraseña, ingresá al siguiente enlace seguro:
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Si vos no solicitaste este correo, podés ignorarlo con tranquilidad; tu cuenta sigue protegida.
+
+Atentamente,
+Equipo de Biblioteca SaBré

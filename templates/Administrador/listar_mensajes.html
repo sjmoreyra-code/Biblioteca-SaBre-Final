@@ -1,0 +1,123 @@
+
+{% extends 'Administrador/base.html' %}
+
+{% block title %}
+    Mensajes recibidos - Biblioteca SaBré
+{% endblock title %}
+
+{% block codigoDinamico %}
+
+<main class="main-content">
+
+    <section class="products-section">
+
+        <div class="products-header">
+            <div>
+                <h1 class="section-title">
+                    Mensajes recibidos
+                </h1>
+
+                <p>
+                    Consultas enviadas a Biblioteca SaBré desde el formulario de contacto.
+                </p>
+            </div>
+        </div>
+
+        {% if mensajes %}
+
+            <div class="table-container">
+
+                <table class="products-table">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha de envío</th>
+                            <th>Nombre</th>
+                            <th>Correo electrónico</th>
+                            <th>Mensaje</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for mensaje in mensajes %}
+                            <tr>
+                                <td>
+                                    {{ mensaje.fecha_envio|date:"d/m/Y H:i" }}
+                                </td>
+
+                                <td class="td-nombre">
+                                    {{ mensaje.nombre }}
+                                </td>
+
+                                <td>
+                                    <a href="mailto:{{ mensaje.email }}">
+                                        {{ mensaje.email }}
+                                    </a>
+                                </td>
+
+                                <td>
+                                    {{ mensaje.mensaje|truncatechars:120 }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINACIÓN -->
+            <nav class="paginacion-mensajes"
+                 aria-label="Paginación de mensajes">
+
+                {% if mensajes.has_previous %}
+                    <a class="btn-nuevo-libro"
+                       href="?page={{ mensajes.previous_page_number }}">
+                        Anterior
+                    </a>
+                {% else %}
+                    <span class="btn-paginacion-deshabilitado">
+                        Anterior
+                    </span>
+                {% endif %}
+
+                <span class="pagina-actual"
+                      aria-current="page">
+                    Página {{ mensajes.number }} de {{ mensajes.paginator.num_pages }}
+                </span>
+
+                {% if mensajes.has_next %}
+                    <a class="btn-nuevo-libro"
+                       href="?page={{ mensajes.next_page_number }}">
+                        Siguiente
+                    </a>
+                {% else %}
+                    <span class="btn-paginacion-deshabilitado">
+                        Siguiente
+                    </span>
+                {% endif %}
+
+            </nav>
+
+        {% else %}
+
+            <div class="sin-mensajes" role="status">
+                <h2>No hay mensajes registrados</h2>
+                <p>
+                    Todavía no se recibieron consultas desde el formulario de contacto.
+                </p>
+            </div>
+
+        {% endif %}
+
+        <div class="acciones-mensajes">
+            <a href="{% url 'index' %}" class="btn-cancelar">
+                Volver al inicio
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock codigoDinamico %}

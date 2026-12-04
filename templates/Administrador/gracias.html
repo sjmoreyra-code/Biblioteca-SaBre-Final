@@ -1,0 +1,46 @@
+{% extends 'Administrador/base.html' %}
+
+{% block title %}
+    Mensaje enviado - Biblioteca SaBré
+{% endblock title %}
+
+{% block codigoDinamico %}
+
+<main class="container" style="
+    max-width: 850px;
+    margin: 80px auto;
+    padding: 40px 25px;
+    text-align: center;
+">
+
+    <div style="
+        background-color: #1c1d20;
+        border: 2px solid #d9ef00;
+        border-radius: 15px;
+        padding: 45px 25px;
+    ">
+
+        <h1 style="color: #d9ef00; margin-bottom: 25px;">
+            ¡Gracias por comunicarte!
+        </h1>
+
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+            Tu mensaje fue recibido correctamente por
+            Biblioteca SaBré.
+        </p>
+
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+            Gracias por escribirnos. Nos pondremos en contacto
+            con vos a la brevedad.
+        </p>
+
+        <a href="{% url 'index' %}" class="btn-accessibility"
+           style="display: inline-block; margin-top: 25px;">
+            Volver al inicio
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock codigoDinamico %}

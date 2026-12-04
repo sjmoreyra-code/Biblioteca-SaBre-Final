@@ -1,0 +1,115 @@
+{% extends "Administrador/base.html" %}
+
+{% block title %}Gestión de Turnos — BIBLIOTECA SaBré{% endblock title %}
+
+{% block codigoDinamico %}
+<section aria-labelledby="titulo-admin-turnos"
+         style="
+             max-width: 1200px;
+             width: 92%;
+             margin: 36px auto;
+             padding: 28px;
+             background-color: #0d0e10;
+             border: 2px solid #ffffff;
+             color: #e3e2e5;
+         ">
+
+    <div style="
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        border-bottom: 2px solid #f2e900;
+    ">
+        <h1 id="titulo-admin-turnos"
+            style="
+                margin: 0;
+                font-size: 1.75rem;
+                font-weight: 800;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: #f2e900;
+            ">
+            NUESTROS TURNOS
+        </h1>
+
+        <a href="/admin/Usuario/turno/add/"
+           style="
+               background-color: #d9ef00;
+               color: #0d0e10;
+               font-weight: 800;
+               padding: 10px 18px;
+               text-decoration: underline;
+               border-radius: 4px;
+           ">
+            + Nuevo Turno
+        </a>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid #f2e900; color: #f2e900; font-size: 0.9rem; text-transform: uppercase;">
+                    <th style="padding: 12px;">ID</th>
+                    <th style="padding: 12px;">USUARIO</th>
+                    <th style="padding: 12px;">SERVICIO</th>
+                    <th style="padding: 12px;">FECHA Y HORA</th>
+                    <th style="padding: 12px;">ESTADO</th>
+                    <th style="padding: 12px;">ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for turno in turnos %}
+                    <tr style="background-color: #171819; border-bottom: 1px solid #38393b;">
+                        <td style="padding: 12px;">{{ turno.id }}</td>
+                        <td style="padding: 12px; font-weight: 700;">{{ turno.usuario.username }}</td>
+                        <td style="padding: 12px;">{{ turno.servicio }}</td>
+                        <td style="padding: 12px;">{{ turno.fecha|date:"d/m/Y" }} — {{ turno.hora|time:"H:i" }}</td>
+                        <td style="padding: 12px; font-weight: 800; color: #d9ef00;">
+                            {{ turno.get_estado_display }}
+                        </td>
+                        <td style="padding: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+                            {% if turno.estado != 'confirmado' %}
+                                <form method="post" action="{% url 'cambiar_estado_turno' turno.id 'confirmado' %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            style="background-color: #d9ef00; color: #0d0e10; font-weight: 800; padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer;">
+                                        Confirmar
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            {% if turno.estado != 'pendiente' %}
+                                <form method="post" action="{% url 'cambiar_estado_turno' turno.id 'pendiente' %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            style="background-color: #242629; color: #f2e900; font-weight: 700; padding: 6px 10px; border: 1px solid #f2e900; border-radius: 4px; cursor: pointer;">
+                                        Pendiente
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            <form method="post" action="{% url 'eliminar_turno_admin' turno.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        style="background-color: #93000a; color: #ffffff; font-weight: 700; padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer;">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr style="background-color: #171819;">
+                        <td colspan="6" style="padding: 24px; text-align: center; color: #c7c9ab;">
+                            No hay turnos registrados por el momento.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock codigoDinamico %}

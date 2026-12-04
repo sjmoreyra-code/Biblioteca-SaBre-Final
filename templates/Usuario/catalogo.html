@@ -1,0 +1,753 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Catálogo - BIBLIOTECA SaBré{% endblock %}
+
+
+{# ENCABEZADO SUPERIOR #}
+{% block encabezado %}
+
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+
+        <div class="flex items-center gap-space-sm">
+
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary hover:text-primary-container transition-colors focus:outline-none">
+
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+
+            </button>
+
+            <div class="flex flex-col">
+
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">
+                    BIBLIOTECA SaBré
+                </span>
+
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">
+                    Catálogo
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="flex items-center gap-space-xs">
+
+            <a href="{% url 'accesibilidad' %}"
+                aria-label="Opciones de accesibilidad"
+                class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">accessibility_new</span>
+            </a>
+
+            <button type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Cambiar tema"
+                    class="w-9 h-9 rounded-full bg-surface-container text-primary-container flex items-center justify-center">
+
+                <span class="material-symbols-outlined">dark_mode</span>
+
+            </button>
+
+
+            <div class="usuario-menu-wrapper">
+                <button type="button"
+                        id="btn-menu-usuario"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu-usuario"
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]">
+                        person
+                    </span>
+                </button>
+
+                <div id="dropdown-menu-usuario"
+                     class="usuario-menu-dropdown"
+                     role="menu"
+                     hidden>
+                    <div class="usuario-menu-datos">
+                        <span class="usuario-menu-nombre">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Visitante
+                            {% endif %}
+                        </span>
+                        {% if user.is_authenticated %}
+                            <span class="usuario-menu-alias">@{{ user.username }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <button type="button"
+                                id="boton-cerrar-sesion-header"
+                                class="usuario-menu-cerrar"
+                                role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="usuario-menu-cerrar" style="color: #d9ef00;" role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                            <span>Iniciar sesión</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+{% endblock %}
+
+
+{# FONDO OSCURO DEL MENÚ #}
+{% block fondo_menu %}
+
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+
+{% endblock %}
+
+
+{# MENÚ LATERAL DESPLEGABLE #}
+{% block menu_lateral %}
+
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+
+    <div class="menu-lateral-cabecera">
+
+        <strong>BIBLIOTECA SaBré</strong>
+
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+
+    </div>
+
+
+    <nav class="menu-lateral-enlaces">
+
+        <a href="{% url 'index_usuario' %}">
+            Inicio
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" aria-current="page">
+            Catálogo
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}">
+            Préstamos y reservas
+        </a>
+
+        <a href="{% url 'usuario_historial' %}">
+            Historial
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}">
+            Comunidad
+        </a>
+
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'usuario_perfil' %}">
+                Perfil
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                Ingresar
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</aside>
+
+{% endblock %}
+
+
+{# CONTENIDO PRINCIPAL DEL CATÁLOGO #}
+{% block contenido %}
+
+<main class="flex flex-col gap-space-md pt-32 pb-32 px-gutter-mobile max-w-5xl mx-auto w-full">
+
+    {# BUSCADOR Y FILTROS #}
+    <section class="bg-surface-container p-space-md rounded-xl flex flex-col gap-space-sm shadow-md">
+
+        <div class="flex items-center justify-between gap-2">
+
+            <div>
+
+                <h1 class="text-xl font-black text-primary-container uppercase">
+                    Catálogo de libros
+                </h1>
+
+                <p class="text-sm text-on-surface-variant">
+                    Consultá el fondo bibliográfico de Biblioteca SaBré.
+                </p>
+
+            </div>
+
+
+            <button type="button"
+                    id="btn-helper"
+                    class="px-3 py-2 rounded-lg bg-surface-container-high text-primary-container text-xs font-bold">
+
+                AYUDANTE
+
+            </button>
+
+        </div>
+
+
+        {# BÚSQUEDA #}
+        <label class="sr-only" for="catalog-search-input">
+            Buscar título, autor o categoría
+        </label>
+
+        <div class="relative">
+
+            <input id="catalog-search-input"
+                   type="search"
+                   placeholder="Buscar título, autor o género..."
+                   class="w-full h-12 bg-surface-container-low pl-4 pr-12 rounded-xl text-primary placeholder:text-on-surface-variant">
+
+            <button id="clear-search"
+                    type="button"
+                    aria-label="Borrar búsqueda"
+                    class="hidden absolute right-3 top-3 text-primary-container">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        {# FILTROS POR CATEGORÍA #}
+        <div class="flex flex-wrap gap-2" aria-label="Filtrar por categoría">
+
+            <button type="button"
+                    class="filter-chip bg-primary-container text-on-primary px-3 py-2 rounded-full text-xs font-bold"
+                    data-format="todos">
+
+                Todos
+
+            </button>
+
+
+            {% for categoria in categorias %}
+
+            <button type="button"
+                    class="filter-chip bg-surface-container-high text-on-surface px-3 py-2 rounded-full text-xs font-bold"
+                    data-format="{{ categoria|lower }}">
+
+                {{ categoria }}
+
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {# LECTOR ACCESIBLE DE FICHAS #}
+    <section id="audio-preview-bar"
+             class="bg-surface-container-highest rounded-xl p-space-sm flex items-center justify-between gap-3"
+             aria-label="Lector de fichas bibliográficas">
+
+        <div class="min-w-0">
+
+            <p class="text-xs text-primary-container font-bold uppercase">
+                Lectura accesible de fichas
+            </p>
+
+            <p id="player-title"
+               class="text-sm text-primary truncate">
+
+                Seleccioná una ficha para escucharla
+
+            </p>
+
+        </div>
+
+
+        <div class="flex items-center gap-2">
+
+            <button type="button"
+                    id="player-play-btn"
+                    aria-label="Leer la ficha seleccionada"
+                    class="w-11 h-11 rounded-full bg-primary-container text-on-primary">
+
+                <span id="player-icon" class="material-symbols-outlined">
+                    volume_up
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    id="speed-btn"
+                    class="px-2 py-2 rounded-lg bg-surface-container text-primary-container text-xs">
+
+                1.0x
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    {# LISTADO DE LIBROS #}
+    <section id="catalog-list"
+             aria-label="Libros registrados"
+             class="flex flex-col gap-space-sm">
+
+
+        {% for libro in libros %}
+
+        <article class="book-card bg-surface-container p-space-md rounded-xl flex flex-col gap-space-sm shadow-md"
+                 data-category="{{ libro.genero_categoria|lower }}"
+                 data-title="{{ libro.titulo_libro|lower }}"
+                 data-author="{{ libro.autor|lower }}">
+
+
+            <div class="flex gap-space-sm items-start">
+
+
+                {# PORTADA #}
+                <div class="w-20 h-28 rounded-lg bg-surface-container-highest shrink-0 flex items-center justify-center text-primary-container">
+
+                    <span class="material-symbols-outlined text-4xl">
+                        menu_book
+                    </span>
+
+                </div>
+
+
+                {# INFORMACIÓN DEL LIBRO #}
+                <div class="flex flex-col min-w-0 flex-1">
+
+
+                    <div class="flex items-center justify-between gap-2 mb-1">
+
+                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high text-primary-container text-xs font-bold uppercase">
+
+                            {% if libro.disponible_catalogo %}
+
+                                Disponible
+
+                            {% else %}
+
+                                No disponible
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <span class="text-xs text-on-surface-variant">
+                            {{ libro.anio }}
+                        </span>
+
+                    </div>
+
+
+                    <h2 class="font-bold text-primary leading-tight">
+                        {{ libro.titulo_libro }}
+                    </h2>
+
+                    <p class="text-sm text-on-surface-variant">
+                        {{ libro.autor }}
+                    </p>
+
+                    <p class="text-xs text-on-surface-variant mt-1">
+                        {{ libro.genero_categoria }} · {{ libro.editorial }}
+                    </p>
+
+
+                    {% if libro.isbn %}
+
+                    <p class="text-xs text-on-surface-variant">
+                        ISBN: {{ libro.isbn }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {# ACCIONES DEL LIBRO #}
+            <div class="grid grid-cols-2 gap-2">
+
+
+                <a href="{% url 'usuario_detalle_libro' libro.id %}"
+                   class="min-h-[48px] px-2 rounded-lg bg-surface-container-highest text-primary-container font-bold text-xs uppercase flex items-center justify-center gap-1">
+
+                    <span class="material-symbols-outlined">
+                        info
+                    </span>
+
+                    Ver detalle
+
+                </a>
+
+
+                {% if user.is_authenticated %}
+
+
+                    {% if libro.disponible_catalogo %}
+
+                    <form method="post"
+                          action="{% url 'solicitar_prestamo' libro.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="w-full min-h-[48px] px-2 rounded-lg bg-primary-container text-on-primary font-bold text-xs uppercase flex items-center justify-center gap-1">
+
+                            <span class="material-symbols-outlined">
+                                bookmark_add
+                            </span>
+
+                            Solicitar
+
+                        </button>
+
+                    </form>
+
+
+                    {% else %}
+
+                    <form method="post"
+                          action="{% url 'reservar_libro' libro.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="w-full min-h-[48px] px-2 rounded-lg bg-surface-container-high text-primary-container font-bold text-xs uppercase flex items-center justify-center gap-1">
+
+                            <span class="material-symbols-outlined">
+                                event_available
+                            </span>
+
+                            Reservar
+
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+
+                {% else %}
+
+                <a href="{% url 'login' %}?next={% url 'usuario_catalogo' %}"
+                   class="w-full min-h-[48px] px-2 rounded-lg bg-primary-container text-on-primary font-bold text-xs uppercase flex items-center justify-center">
+
+                    Ingresar para solicitar
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            {# ESCUCHAR FICHA INDIVIDUAL #}
+            <div class="flex justify-end">
+
+                <button type="button"
+                        class="play-sample-btn text-xs text-primary-container underline"
+                        data-book="{{ libro.titulo_libro|escapejs }} — {{ libro.autor|escapejs }}. Categoría: {{ libro.genero_categoria|escapejs }}. Año: {{ libro.anio }}.">
+
+                    Escuchar ficha
+
+                </button>
+
+            </div>
+
+        </article>
+
+
+        {% empty %}
+
+
+        {# CATÁLOGO VACÍO #}
+        <div class="bg-surface-container p-6 rounded-xl text-center">
+
+            <span class="material-symbols-outlined text-4xl text-primary-container">
+                library_books
+            </span>
+
+            <p class="font-bold text-primary mt-2">
+                Todavía no hay libros cargados en el catálogo.
+            </p>
+
+            <p class="text-sm text-on-surface-variant">
+                El equipo de Biblioteca SaBré incorporará los títulos próximamente.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+    </section>
+
+
+    {# RESULTADO SIN COINCIDENCIAS DE BÚSQUEDA #}
+    <p id="catalog-empty-filter"
+       class="hidden text-center p-4 text-on-surface-variant">
+
+        No hay libros que coincidan con el filtro.
+
+    </p>
+
+
+    {# SECCIONES DESTACADAS: BRAILLE, TALLERES E INFORMÁTICA #}
+    <section class="flex flex-col gap-3 mt-2" aria-label="Servicios y formatos especiales">
+
+        <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h2 class="text-base font-black uppercase tracking-wider text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container text-[22px]" aria-hidden="true">accessibility_new</span>
+                <span>Espacios y Formatos del Catálogo</span>
+            </h2>
+            <span class="text-xs font-bold uppercase text-on-surface-variant">3 Secciones</span>
+        </div>
+
+        {# BLOQUE 1: BRAILLE #}
+        <article class="rounded-xl border-2 border-primary-container bg-surface-container p-4 shadow-md flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">keyboard</span>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-primary-container block">
+                            Lectura Táctil
+                        </span>
+                        <h3 class="text-lg font-extrabold text-primary truncate">
+                            Sistema Braille
+                        </h3>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-surface-container-lowest text-primary-container text-[11px] font-black uppercase shrink-0">
+                    Braille
+                </span>
+            </div>
+
+            <p class="text-sm text-on-surface-variant">
+                Volúmenes impresos en braille, consulta de obras adaptadas y turnos presenciales para retiro en sala.
+            </p>
+
+            <div class="flex justify-end pt-1">
+                <a href="{% url 'braille_usuario' %}"
+                   aria-label="Abrir sección Sistema Braille"
+                   class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary-container px-4 py-2 text-xs font-black uppercase text-on-primary hover:brightness-110 transition-all">
+                    <span>Ver sección Braille</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
+            </div>
+        </article>
+
+        {# BLOQUE 2: TALLERES #}
+        <article class="rounded-xl border-2 border-primary-container bg-surface-container p-4 shadow-md flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">groups_3</span>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-primary-container block">
+                            Encuentros y Cultura
+                        </span>
+                        <h3 class="text-lg font-extrabold text-primary truncate">
+                            Talleres Accesibles
+                        </h3>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-surface-container-lowest text-primary-container text-[11px] font-black uppercase shrink-0">
+                    Talleres
+                </span>
+            </div>
+
+            <p class="text-sm text-on-surface-variant">
+                Clubes de lectura, actividades participativas y espacios culturales pensados para compartir sin barreras.
+            </p>
+
+            <div class="flex justify-end pt-1">
+                <a href="{% url 'talleres_usuario' %}"
+                   aria-label="Abrir sección Talleres Accesibles"
+                   class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary-container px-4 py-2 text-xs font-black uppercase text-on-primary hover:brightness-110 transition-all">
+                    <span>Ver sección Talleres</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
+            </div>
+        </article>
+
+        {# BLOQUE 3: INFORMÁTICA #}
+        <article class="rounded-xl border-2 border-primary-container bg-surface-container p-4 shadow-md flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">desktop_windows</span>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-primary-container block">
+                            Tiflotecnia y Apoyo Digital
+                        </span>
+                        <h3 class="text-lg font-extrabold text-primary truncate">
+                            Puestos de Informática
+                        </h3>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-surface-container-lowest text-primary-container text-[11px] font-black uppercase shrink-0">
+                    Informática
+                </span>
+            </div>
+
+            <p class="text-sm text-on-surface-variant">
+                Equipos con lectores de pantalla, opciones de accesibilidad y reserva de turnos para estudio o consulta.
+            </p>
+
+
+<!-- EXTENSIÓN: CAMPUS VIRTUAL -->
+<div class="rounded-lg border border-primary-container/50 bg-surface-container-high p-3 flex flex-col gap-2">
+
+    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-container text-xl"
+              aria-hidden="true">school</span>
+
+        <span class="text-xs font-black uppercase tracking-wider text-primary-container">
+            Próximamente · Campus Virtual
+        </span>
+    </div>
+
+    <h4 class="text-sm font-extrabold text-primary">
+        Digitalización y Alfabetización Informática
+    </h4>
+
+    <p class="text-sm text-on-surface-variant leading-relaxed">
+        Un espacio de aprendizaje 100% virtual, libre y gratuito,
+        sin necesidad de registrarse. Acceso abierto al conocimiento
+        para todas las personas.
+    </p>
+
+    <p class="text-sm font-black text-primary-container leading-snug">
+        Porque los conocimientos no tienen ni límites ni barreras.
+    </p>
+
+</div>
+
+
+            <div class="flex justify-end pt-1">
+                <a href="{% url 'informatica_usuario' %}"
+                   aria-label="Abrir sección Puestos de Informática"
+                   class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary-container px-4 py-2 text-xs font-black uppercase text-on-primary hover:brightness-110 transition-all">
+                    <span>Ver sección Informática</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+
+{# NAVEGACIÓN INFERIOR #}
+{% block navegacion_inferior %}
+
+
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">home</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace activo" aria-current="page">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">schedule</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">history</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">groups</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Comunidad</span>
+        </a>
+
+        <a href="{% url 'audiolibros_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">headphones</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Audiolibro</span>
+        </a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">account_circle</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+        {% else %}
+        <a href="{% url 'login' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">login</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Ingresar</span>
+        </a>
+        {% endif %}
+
+    </div>
+</nav>
+{% endblock %}

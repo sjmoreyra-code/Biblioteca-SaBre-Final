@@ -1,0 +1,42 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Recuperar Usuario o Contraseña - BIBLIOTECA SaBré{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Administrador/style.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<main class="main-content main-login-container" style="padding-top: 7rem !important;">
+    <div class="tarjeta-login" style="max-width: 500px; width: 100%; margin: 0 auto;">
+        <div class="tarjeta-header">
+            <div class="service-icon-box">
+                <span class="material-symbols-outlined">mail</span>
+            </div>
+            <h1 class="tarjeta-titulo">Recuperar acceso</h1>
+            <p class="tarjeta-descripcion">
+                Ingresá el correo electrónico asociado a tu cuenta. Te enviaremos tu nombre de usuario y un enlace seguro para crear una nueva contraseña.
+            </p>
+        </div>
+
+        <form method="POST" class="tarjeta-form">
+            {% csrf_token %}
+            <div class="campo-grupo">
+                <label class="label-campo" for="id_email">Correo Electrónico:</label>
+                <input type="email" name="email" id="id_email" required class="input-texto-blanco" placeholder="ejemplo@correo.com">
+            </div>
+
+            <button type="submit" class="btn-guardar-gold">
+                Enviar datos de recuperación
+            </button>
+        </form>
+
+        <div class="tarjeta-footer">
+            <a href="{% url 'login' %}" class="link-registro-gold">
+                Volver a Iniciar Sesión
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

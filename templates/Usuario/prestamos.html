@@ -1,0 +1,632 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Mis préstamos y reservas - Biblioteca SaBré{% endblock %}
+
+
+{# ENCABEZADO SUPERIOR #}
+{% block encabezado %}
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+
+        <div class="flex items-center gap-space-sm">
+
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary hover:text-primary-container transition-colors focus:outline-none">
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+            </button>
+
+            <div class="flex flex-col">
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">
+                    BIBLIOTECA SaBré
+                </span>
+
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">
+                    Mis Préstamos
+                </span>
+            </div>
+
+        </div>
+
+        <div class="flex items-center gap-space-xs">
+
+            <a href="{% url 'accesibilidad' %}"
+                aria-label="Opciones de accesibilidad"
+                class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">accessibility_new</span>
+            </a>
+
+            <button type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Cambiar tema"
+                    class="w-9 h-9 rounded-full bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+
+            <div class="usuario-menu-wrapper">
+                <button type="button"
+                        id="btn-menu-usuario"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu-usuario"
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]">
+                        person
+                    </span>
+                </button>
+
+                <div id="dropdown-menu-usuario"
+                     class="usuario-menu-dropdown"
+                     role="menu"
+                     hidden>
+                    <div class="usuario-menu-datos">
+                        <span class="usuario-menu-nombre">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Visitante
+                            {% endif %}
+                        </span>
+                        {% if user.is_authenticated %}
+                            <span class="usuario-menu-alias">@{{ user.username }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <button type="button"
+                                id="boton-cerrar-sesion-header"
+                                class="usuario-menu-cerrar"
+                                role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="usuario-menu-cerrar" style="color: #d9ef00;" role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                            <span>Iniciar sesión</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+{% endblock %}
+
+
+{# FONDO OSCURO DEL MENÚ #}
+{% block fondo_menu %}
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+{% endblock %}
+
+
+{# MENÚ LATERAL DESPLEGABLE #}
+{% block menu_lateral %}
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+
+    <div class="menu-lateral-cabecera">
+
+        <strong>BIBLIOTECA SaBré</strong>
+
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+
+    </div>
+
+    <nav class="menu-lateral-enlaces">
+
+        <a href="{% url 'index_usuario' %}">Inicio</a>
+
+        <a href="{% url 'usuario_catalogo' %}">Catálogo</a>
+
+        <a href="{% url 'usuario_prestamos' %}">Préstamos</a>
+
+        <a href="{% url 'usuario_historial' %}">Historial</a>
+
+        <a href="{% url 'usuario_comunidad' %}">Comunidad</a>
+
+        <a href="{% url 'usuario_perfil' %}">Perfil</a>
+
+    </nav>
+
+</aside>
+{% endblock %}
+
+
+{# CONTENIDO PRINCIPAL #}
+{% block contenido %}
+
+<main class="min-h-screen w-full pt-32 pb-32 px-4">
+    <div class="max-w-4xl mx-auto flex flex-col gap-6">
+
+        <header class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4">
+
+            <div>
+
+                <a href="{% url 'usuario_catalogo' %}"
+                   class="inline-flex items-center gap-2 text-primary-container text-sm font-bold hover:underline">
+
+                    <span class="material-symbols-outlined text-lg">arrow_back</span>
+                    Catálogo
+
+                </a>
+
+                <h1 class="mt-3 text-2xl font-black uppercase text-primary-container">
+                    Mis préstamos y reservas
+                </h1>
+
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Consultá el estado de tus libros y solicitudes.
+                </p>
+
+            </div>
+
+            <span class="material-symbols-outlined text-3xl text-primary-container" aria-hidden="true">
+                menu_book
+            </span>
+
+        </header>
+
+
+        {# MENSAJES #}
+        {% if messages %}
+
+        <div class="space-y-2" aria-live="polite">
+
+            {% for message in messages %}
+
+            <div class="rounded-lg border border-primary-container/40 bg-surface-container-high p-3 text-sm text-on-surface">
+                {{ message }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+
+        {# PRÉSTAMOS ACTIVOS #}
+        <section class="flex flex-col gap-3" aria-labelledby="prestamos-activos-titulo">
+
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+
+                <h2 id="prestamos-activos-titulo" class="text-lg font-extrabold uppercase text-primary">
+                    Préstamos activos
+                </h2>
+
+                <span class="material-symbols-outlined text-primary-container" aria-hidden="true">
+                    library_books
+                </span>
+
+            </div>
+
+
+            {% for prestamo in prestamos %}
+
+            <article class="rounded-xl border border-outline-variant bg-surface-container p-4 shadow-md">
+
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+
+                    <div class="min-w-0">
+
+                        <h3 class="text-lg font-bold text-primary">
+                            {{ prestamo.libro.titulo_libro }}
+                        </h3>
+
+                        <p class="text-sm text-on-surface-variant">
+                            {{ prestamo.libro.autor }}
+                        </p>
+
+                    </div>
+
+                    <span class="inline-flex w-fit items-center gap-1 rounded-full bg-primary-container px-3 py-1 text-xs font-extrabold uppercase text-on-primary">
+
+                        <span class="material-symbols-outlined text-sm">schedule</span>
+                        Activo
+
+                    </span>
+
+                </div>
+
+
+                <div class="mt-4 grid grid-cols-1 gap-3 rounded-lg bg-surface-container-low p-3 text-sm sm:grid-cols-2">
+
+                    <p>
+
+                        <span class="text-on-surface-variant">
+                            Fecha de préstamo:
+                        </span>
+
+                        <strong class="text-primary">
+                            {{ prestamo.fecha_prestamo|date:"d/m/Y" }}
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        <span class="text-on-surface-variant">
+                            Devolución prevista:
+                        </span>
+
+                        <strong class="text-primary">
+                            {{ prestamo.fecha_devolucion_prevista|date:"d/m/Y"|default:"A confirmar" }}
+                        </strong>
+
+                    </p>
+
+                </div>
+
+
+                <div class="mt-3 flex justify-end">
+
+                    <a href="{% url 'usuario_historial' %}"
+                       class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-surface-container-high px-4 py-2 text-xs font-bold uppercase text-primary-container hover:bg-surface-bright">
+
+                        <span class="material-symbols-outlined text-base">history</span>
+                        Ver historial
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            {% empty %}
+
+            <div class="rounded-xl border border-outline-variant bg-surface-container p-8 text-center">
+
+                <span class="material-symbols-outlined text-4xl text-primary-container" aria-hidden="true">
+                    menu_book
+                </span>
+
+                <h3 class="mt-3 font-bold text-primary">
+                    No tenés préstamos activos
+                </h3>
+
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Cuando solicites un libro, aparecerá en esta sección.
+                </p>
+
+                <a href="{% url 'usuario_catalogo' %}"
+                   class="mt-4 inline-flex min-h-10 items-center justify-center rounded-lg bg-primary-container px-5 py-2 text-xs font-extrabold uppercase text-on-primary hover:brightness-110">
+
+                    Explorar catálogo
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        {# RESERVAS #}
+        <section class="flex flex-col gap-3" aria-labelledby="reservas-titulo">
+
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+
+                <h2 id="reservas-titulo" class="text-lg font-extrabold uppercase text-primary">
+                    Mis reservas
+                </h2>
+
+                <span class="material-symbols-outlined text-primary-container" aria-hidden="true">
+                    bookmark
+                </span>
+
+            </div>
+
+
+            {% for reserva in reservas %}
+
+            <article class="rounded-xl border border-outline-variant bg-surface-container p-4 shadow-md">
+
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+
+                    <div>
+
+                        <h3 class="text-lg font-bold text-primary">
+                            {{ reserva.libro.titulo_libro }}
+                        </h3>
+
+                        <p class="text-sm text-on-surface-variant">
+                            {{ reserva.libro.autor }}
+                        </p>
+
+                    </div>
+
+
+                    {% if reserva.estado == "disponible" %}
+
+                    <span class="w-fit rounded-full bg-primary-container px-3 py-1 text-xs font-extrabold uppercase text-on-primary">
+                        Disponible para retirar
+                    </span>
+
+                    {% else %}
+
+                    <span class="w-fit rounded-full bg-surface-container-highest px-3 py-1 text-xs font-extrabold uppercase text-on-surface-variant">
+                        En espera
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="mt-4 flex flex-wrap gap-2">
+
+
+                    {% if reserva.estado == "disponible" %}
+
+                    <form method="post" action="{% url 'retirar_reserva' reserva.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary-container px-4 py-2 text-xs font-extrabold uppercase text-on-primary hover:brightness-110">
+
+                            <span class="material-symbols-outlined text-base">check_circle</span>
+                            Confirmar retiro
+
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+
+                    <form method="post"
+                          action="{% url 'cancelar_reserva' reserva.id %}"
+                          class="form-cancelar-reserva">
+
+                        {% csrf_token %}
+
+                        <button type="button"
+                                data-libro="{{ reserva.libro.titulo_libro }}"
+                                class="btn-abrir-cancelar-reserva inline-flex min-h-11 items-center gap-2 rounded-lg border border-outline px-4 py-2 text-xs font-bold uppercase text-on-surface-variant hover:border-error hover:text-error transition-colors">
+
+                            <span class="material-symbols-outlined text-base" aria-hidden="true">cancel</span>
+                            Cancelar reserva
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+
+            {% empty %}
+
+            <div class="rounded-xl border border-outline-variant bg-surface-container p-8 text-center">
+
+                <span class="material-symbols-outlined text-4xl text-primary-container" aria-hidden="true">
+                    bookmark_border
+                </span>
+
+                <h3 class="mt-3 font-bold text-primary">
+                    No tenés reservas pendientes
+                </h3>
+
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Tus reservas aparecerán aquí cuando solicites un libro que no esté disponible.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+    {# MODAL CONFIRMAR CANCELACIÓN DE RESERVA #}
+    <div id="modal-cancelar-reserva"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titulo-modal-cancelar-reserva"
+         aria-describedby="desc-modal-cancelar-reserva">
+
+        <div class="w-full max-w-md rounded-2xl border border-[#f2e900] bg-[#171819] p-6 text-white shadow-2xl">
+
+            <div class="flex items-center gap-2.5 text-[#f2e900]">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">warning</span>
+                <h2 id="titulo-modal-cancelar-reserva" class="text-lg font-black uppercase tracking-wide">
+                    Cancelar reserva
+                </h2>
+            </div>
+
+            <p id="desc-modal-cancelar-reserva" class="mt-3 text-sm leading-relaxed text-gray-200">
+                ¿Estás segura de que querés cancelar la reserva de
+                <strong id="nombre-libro-cancelar" class="text-[#f2e900]">esta obra</strong>?
+                Esta acción libera tu turno en la lista de espera.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+                <button type="button"
+                        id="btn-cerrar-modal-reserva"
+                        class="min-h-11 rounded-lg border border-gray-500 bg-[#0d0e10] px-4 py-2 text-xs font-bold uppercase text-gray-200 hover:border-[#f2e900] hover:text-[#f2e900] focus:outline-none focus:ring-2 focus:ring-[#f2e900] transition-colors">
+                    No, mantener
+                </button>
+
+                <button type="button"
+                        id="btn-confirmar-cancelar-reserva"
+                        class="min-h-11 rounded-lg bg-[#f2e900] px-5 py-2 text-xs font-black uppercase text-[#0d0e10] hover:bg-[#d9ef00] focus:outline-none focus:ring-2 focus:ring-white transition-colors">
+                    Sí, cancelar reserva
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}
+
+
+{# NAVEGACIÓN INFERIOR #}
+{% block navegacion_inferior %}
+
+
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">home</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">menu_book</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace activo" aria-current="page">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">schedule</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">history</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">groups</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Comunidad</span>
+        </a>
+
+        <a href="{% url 'audiolibros_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">headphones</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Audiolibro</span>
+        </a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">account_circle</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+        {% else %}
+        <a href="{% url 'login' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono">
+                <span class="material-symbols-outlined">login</span>
+            </span>
+            <span class="nav-inferior-etiqueta">Ingresar</span>
+        </a>
+        {% endif %}
+
+    </div>
+</nav>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("modal-cancelar-reserva");
+    const spanLibro = document.getElementById("nombre-libro-cancelar");
+    const btnCerrar = document.getElementById("btn-cerrar-modal-reserva");
+    const btnConfirmar = document.getElementById("btn-confirmar-cancelar-reserva");
+
+    let formPendiente = null;
+    let disparadorPrevio = null;
+
+    function abrirModal(form, boton) {
+        if (!modal) return;
+        formPendiente = form;
+        disparadorPrevio = boton;
+
+        const tituloLibro = boton && boton.dataset.libro ? boton.dataset.libro : "esta obra";
+        if (spanLibro) {
+            spanLibro.textContent = "«" + tituloLibro + "»";
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        if (btnCerrar) {
+            btnCerrar.focus();
+        }
+    }
+
+    function cerrarModal() {
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        formPendiente = null;
+        if (disparadorPrevio && typeof disparadorPrevio.focus === "function") {
+            disparadorPrevio.focus();
+        }
+        disparadorPrevio = null;
+    }
+
+    document.querySelectorAll(".btn-abrir-cancelar-reserva").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            const form = boton.closest("form.form-cancelar-reserva");
+            abrirModal(form, boton);
+        });
+    });
+
+    if (btnCerrar) {
+        btnCerrar.addEventListener("click", cerrarModal);
+    }
+
+    if (btnConfirmar) {
+        btnConfirmar.addEventListener("click", function () {
+            if (formPendiente) {
+                const formularioAEnviar = formPendiente;
+                formPendiente = null;
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                formularioAEnviar.submit();
+            }
+        });
+    }
+
+    if (modal) {
+        modal.addEventListener("click", function (evento) {
+            if (evento.target === modal) {
+                cerrarModal();
+            }
+        });
+    }
+
+    document.addEventListener("keydown", function (evento) {
+        if (evento.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+            cerrarModal();
+        }
+    });
+});
+</script>
+{% endblock %}

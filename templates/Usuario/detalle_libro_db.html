@@ -1,0 +1,246 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}{{ libro.titulo_libro }} - Biblioteca SaBré{% endblock %}
+
+
+{# ENCABEZADO SUPERIOR #}
+{% block encabezado %}
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+
+        <div class="flex items-center gap-space-sm">
+
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary hover:text-primary-container transition-colors focus:outline-none">
+
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+
+            </button>
+
+            <div class="flex flex-col">
+
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">
+                    BIBLIOTECA SaBré
+                </span>
+
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">
+                    Detalle del libro
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="flex items-center gap-space-xs">
+
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+{% endblock %}
+
+
+{# FONDO OSCURO DEL MENÚ #}
+{% block fondo_menu %}
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+{% endblock %}
+
+
+{# MENÚ LATERAL DESPLEGABLE #}
+{% block menu_lateral %}
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+
+    <div class="menu-lateral-cabecera">
+
+        <strong>BIBLIOTECA SaBré</strong>
+
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+
+    </div>
+
+    <nav class="menu-lateral-enlaces">
+
+        <a href="{% url 'index_usuario' %}">Inicio</a>
+
+        <a href="{% url 'usuario_catalogo' %}">Catálogo</a>
+
+        <a href="{% url 'usuario_prestamos' %}">Préstamos</a>
+
+        <a href="{% url 'usuario_historial' %}">Historial</a>
+
+        <a href="{% url 'usuario_comunidad' %}">Comunidad</a>
+
+        <a href="{% url 'usuario_perfil' %}">Perfil</a>
+
+    </nav>
+
+</aside>
+{% endblock %}
+
+
+{# CONTENIDO PRINCIPAL DEL DETALLE #}
+{% block contenido %}
+
+<main data-pantalla="detalle-libro"
+      class="max-w-3xl mx-auto px-4 pt-32 pb-32 space-y-6">
+
+    <div>
+        <a href="{% url 'usuario_catalogo' %}"
+           class="inline-flex items-center gap-1.5 text-sm font-bold uppercase text-primary-container hover:underline">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            Volver al catálogo
+        </a>
+    </div>
+
+    <article class="bg-surface-container rounded-xl border border-outline-variant border-l-4 border-l-primary-container p-5 sm:p-6 shadow-md space-y-5">
+
+        <div class="flex flex-col sm:flex-row gap-4 items-start">
+
+            <div class="w-20 h-28 shrink-0 flex items-center justify-center bg-surface-container-highest rounded-lg border border-outline-variant text-primary-container">
+                <span class="material-symbols-outlined text-4xl">menu_book</span>
+            </div>
+
+            <div class="space-y-1.5 min-w-0">
+                <span class="text-xs font-bold uppercase text-primary-container">
+                    Detalle del libro
+                </span>
+
+                <h1 class="text-xl sm:text-2xl font-black text-primary break-words">
+                    {{ libro.titulo_libro }}
+                </h1>
+
+                <p class="text-sm sm:text-base text-on-surface-variant font-medium">
+                    {{ libro.autor }}
+                </p>
+
+                <p class="text-sm text-on-surface-variant pt-1">
+                    {{ libro.anio }} · {{ libro.genero_categoria }}
+                </p>
+            </div>
+
+        </div>
+
+        <dl class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/60 grid grid-cols-1 gap-3 text-sm">
+
+            <div>
+                <dt class="text-primary-container font-bold uppercase text-xs">
+                    Editorial
+                </dt>
+                <dd class="text-primary mt-0.5">
+                    {{ libro.editorial }}
+                </dd>
+            </div>
+
+            <div>
+                <dt class="text-primary-container font-bold uppercase text-xs">
+                    ISBN
+                </dt>
+                <dd class="text-primary mt-0.5">
+                    {{ libro.isbn|default:'No informado' }}
+                </dd>
+            </div>
+
+            <div>
+                <dt class="text-primary-container font-bold uppercase text-xs">
+                    Disponibilidad
+                </dt>
+                <dd class="text-primary mt-0.5">
+                    {% if libro.disponible_catalogo %}
+                        Disponible para préstamo
+                    {% else %}
+                        No disponible actualmente
+                    {% endif %}
+                </dd>
+            </div>
+
+        </dl>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+            {% if user.is_authenticated %}
+                {% if libro.disponible_catalogo %}
+                    <form method="post" action="{% url 'solicitar_prestamo' libro.id %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="px-5 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase text-sm cursor-pointer">
+                            Solicitar préstamo
+                        </button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'reservar_libro' libro.id %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="px-5 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase text-sm cursor-pointer">
+                            Reservar
+                        </button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}?next={% url 'usuario_catalogo' %}"
+                   class="px-5 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase text-sm">
+                    Iniciar sesión para solicitar
+                </a>
+            {% endif %}
+        </div>
+
+    </article>
+
+</main>
+
+{% endblock %}
+
+
+{# NAVEGACIÓN INFERIOR #}
+{% block navegacion_inferior %}
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">home</span></span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace activo" aria-current="page">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">menu_book</span></span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">schedule</span></span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">history</span></span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">groups</span></span>
+            <span class="nav-inferior-etiqueta">Comunidad</span>
+        </a>
+
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">account_circle</span></span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+
+    </div>
+</nav>
+{% endblock %}

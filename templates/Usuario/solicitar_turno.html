@@ -1,0 +1,593 @@
+{% extends "Usuario/base_usuario.html" %}
+{% load static %}
+
+{% block title %}Solicitar Turno — Biblioteca SaBré{% endblock %}
+
+{# ENCABEZADO SUPERIOR #}
+{% block encabezado %}
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between">
+        <div class="flex items-center gap-space-sm">
+            <button type="button"
+                    id="boton-menu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu-lateral"
+                    class="boton-menu w-12 h-12 flex items-center justify-center text-primary hover:text-primary-container transition-colors focus:outline-none">
+                <span class="material-symbols-outlined text-[26px]">menu</span>
+            </button>
+
+            <div class="flex flex-col">
+                <span class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container uppercase tracking-tight">
+                    BIBLIOTECA SaBré
+                </span>
+                <span class="font-label-uppercase text-label-uppercase text-on-surface-variant uppercase tracking-wider">
+                    Solicitar Turno
+                </span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-space-xs">
+            <a href="{% url 'accesibilidad' %}"
+               aria-label="Opciones de accesibilidad"
+               class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">accessibility_new</span>
+            </a>
+
+            <button type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Cambiar tema"
+                    class="w-9 h-9 rounded-full bg-surface-container text-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+
+            <div class="usuario-menu-wrapper">
+                <button type="button"
+                        id="btn-menu-usuario"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu-usuario"
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+                </button>
+
+                <div id="dropdown-menu-usuario"
+                     class="usuario-menu-dropdown"
+                     role="menu"
+                     hidden>
+                    <div class="usuario-menu-datos">
+                        <span class="usuario-menu-nombre">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Visitante
+                            {% endif %}
+                        </span>
+                        {% if user.is_authenticated %}
+                            <span class="usuario-menu-alias">@{{ user.username }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <button type="button"
+                                id="boton-cerrar-sesion-header"
+                                class="usuario-menu-cerrar"
+                                role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}?next={% url 'usuario_solicitar_turno' %}" class="usuario-menu-cerrar" style="color: #d9ef00;" role="menuitem">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                            <span>Iniciar sesión</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{# FONDO OSCURO DEL MENÚ #}
+{% block fondo_menu %}
+<div id="fondo-menu" class="fondo-menu" hidden></div>
+{% endblock %}
+
+{# MENÚ LATERAL DESPLEGABLE #}
+{% block menu_lateral %}
+<aside id="menu-lateral"
+       class="menu-lateral"
+       aria-label="Menú principal"
+       aria-hidden="true"
+       inert>
+    <div class="menu-lateral-cabecera">
+        <strong>BIBLIOTECA SaBré</strong>
+        <button type="button"
+                id="cerrar-menu"
+                aria-label="Cerrar menú">
+            ✕
+        </button>
+    </div>
+
+    <nav class="menu-lateral-enlaces">
+        <a href="{% url 'index_usuario' %}">Inicio</a>
+        <a href="{% url 'usuario_catalogo' %}">Catálogo</a>
+        <a href="{% url 'usuario_prestamos' %}">Préstamos</a>
+        <a href="{% url 'usuario_historial' %}">Historial</a>
+        <a href="{% url 'usuario_comunidad' %}">Comunidad</a>
+        <a href="{% url 'audiolibros_usuario' %}">Audiolibros</a>
+        <a href="{% url 'braille_usuario' %}">Braille</a>
+        <a href="{% url 'talleres_usuario' %}">Talleres</a>
+        <a href="{% url 'informatica_usuario' %}">Informática</a>
+        <a href="{% url 'usuario_perfil' %}">Perfil</a>
+    </nav>
+</aside>
+{% endblock %}
+
+{# CONTENIDO PRINCIPAL #}
+{% block contenido %}
+<main class="min-h-screen w-full pt-32 pb-32 px-gutter-mobile">
+    <section aria-labelledby="titulo-turnos" class="max-w-3xl mx-auto">
+        <div class="rounded-2xl p-6 md:p-8 border border-[#f2e900]/40 bg-[#171819] text-white shadow-lg">
+            <h1 id="titulo-turnos" class="text-2xl md:text-3xl font-bold text-[#f2e900] mb-2">
+                Solicitar Turno
+            </h1>
+            <p class="text-sm md:text-base text-gray-200 mb-3">
+                Elegí el servicio, el día y el horario. Una vez enviado, podés revisar su estado en cualquier momento desde esta pantalla o con la opción <strong>F. Consultar estado de turno</strong> del Ayudante.
+            </p>
+            <div class="mb-6 rounded-lg border border-[#f2e900]/30 bg-[#0d0e10] px-3.5 py-2.5 text-xs md:text-sm text-gray-200 space-y-1">
+                <p><strong class="text-[#f2e900]">Atención presencial:</strong> hasta las <strong class="text-white">18:00 hs.</strong></p>
+                <p><strong class="text-[#f2e900]">Atención virtual (mensajería y correo electrónico):</strong> disponible las <strong class="text-white">24 hs.</strong></p>
+            </div>
+            
+            {% if messages %}
+                <div role="status" aria-live="polite" class="mb-6 space-y-2">
+                    {% for message in messages %}
+                        <div class="p-3 rounded-lg border {% if message.tags == 'error' %}border-red-400 bg-red-950/60 text-red-100{% else %}border-[#d9ef00] bg-[#0d0e10] text-[#f2e900]{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'usuario_solicitar_turno' %}" class="space-y-5" novalidate>
+                {% csrf_token %}
+
+                <div>
+                    <label for="id_servicio" class="block text-sm font-semibold text-[#f2e900] mb-1">
+                        Servicio <span aria-hidden="true">*</span>
+                    </label>
+                    <select id="id_servicio" name="servicio" required
+                            class="w-full rounded-lg px-3.5 py-2.5 bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                        <option value="">Seleccioná un servicio</option>
+                        {% for srv in servicios %}
+                            <option value="{{ srv }}">{{ srv }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="id_fecha" class="block text-sm font-semibold text-[#f2e900] mb-1">
+                            Fecha <span aria-hidden="true">*</span>
+                        </label>
+                        <input id="id_fecha" name="fecha" type="date" min="{{ fecha_minima }}" required
+                               style="color-scheme: dark;"
+                               class="w-full rounded-lg px-3.5 py-2.5 bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                    </div>
+
+                    <div>
+                        <label for="id_hora" class="block text-sm font-semibold text-[#f2e900] mb-1">
+                            Horario presencial (hasta 18:00 hs) <span aria-hidden="true">*</span>
+                        </label>
+                        <select id="id_hora" name="hora" required
+                                class="w-full rounded-lg px-3.5 py-2.5 bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                            <option value="">Seleccioná un horario</option>
+                            <option value="08:00">08:00</option>
+                            <option value="08:30">08:30</option>
+                            <option value="09:00">09:00</option>
+                            <option value="09:30">09:30</option>
+                            <option value="10:00">10:00</option>
+                            <option value="10:30">10:30</option>
+                            <option value="11:00">11:00</option>
+                            <option value="11:30">11:30</option>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="13:30">13:30</option>
+                            <option value="14:00">14:00</option>
+                            <option value="14:30">14:30</option>
+                            <option value="15:00">15:00</option>
+                            <option value="15:30">15:30</option>
+                            <option value="16:00">16:00</option>
+                            <option value="16:30">16:30</option>
+                            <option value="17:00">17:00</option>
+                            <option value="17:30">17:30</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="id_observaciones" class="block text-sm font-semibold text-[#f2e900] mb-1">
+                        Observaciones (opcional)
+                    </label>
+                    <input id="id_observaciones" name="observaciones" type="text" maxlength="255"
+                           placeholder="Ej.: retiro de material en Braille o asistencia con lector"
+                           class="w-full rounded-lg px-3.5 py-2.5 bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-lg font-bold bg-[#f2e900] text-[#0d0e10] hover:bg-[#d9ef00] focus:outline-none focus:ring-2 focus:ring-white transition">
+                        Confirmar solicitud de turno
+                    </button>
+                    <a href="{% url 'index_usuario' %}"
+                       class="px-4 py-2.5 rounded-lg font-semibold border border-gray-500 text-gray-200 hover:border-[#f2e900] hover:text-[#f2e900] transition">
+                        Volver al inicio
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="mt-8 rounded-2xl p-6 border border-gray-700 bg-[#171819] text-white">
+            <h2 class="text-xl font-bold text-[#f2e900] mb-4">Mis turnos recientes</h2>
+
+            {% if mis_turnos %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-700 text-[#f2e900]">
+                                <th class="py-2 pr-4">Servicio</th>
+                                <th class="py-2 pr-4">Fecha</th>
+                                <th class="py-2 pr-4">Hora</th>
+                                <th class="py-2 pr-4">Estado</th>
+                                <th class="py-2 text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for t in mis_turnos %}
+                                <tr class="border-b border-gray-800 align-middle">
+                                    <td class="py-2.5 pr-4">{{ t.servicio }}</td>
+                                    <td class="py-2.5 pr-4">{{ t.fecha|date:"d/m/Y" }}</td>
+                                    <td class="py-2.5 pr-4">{{ t.hora|time:"H:i" }}</td>
+                                    <td class="py-2.5 pr-4 font-semibold text-[#d9ef00] whitespace-nowrap">
+                                        {{ t.get_estado_display }}
+                                    </td>
+                                    <td class="py-2.5 text-right whitespace-nowrap">
+                                        <div class="inline-flex items-center justify-end gap-2">
+                                            <button type="button"
+                                                    data-servicio="{{ t.servicio }}"
+                                                    data-fecha="{{ t.fecha|date:'Y-m-d' }}"
+                                                    data-hora="{{ t.hora|time:'H:i' }}"
+                                                    data-observaciones="{{ t.observaciones|default:'' }}"
+                                                    data-action-url="{% url 'modificar_turno' t.id %}"
+                                                    class="btn-abrir-modificar-turno inline-flex items-center gap-1 rounded-lg border border-[#f2e900]/70 bg-[#0d0e10] px-3 py-1.5 text-xs font-bold uppercase text-[#f2e900] hover:bg-[#f2e900] hover:text-[#0d0e10] transition-colors">
+                                                <span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>
+                                                <span>Modificar</span>
+                                            </button>
+
+                                            <button type="button"
+                                                    data-servicio="{{ t.servicio }}"
+                                                    data-fecha="{{ t.fecha|date:'d/m/Y' }}"
+                                                    data-hora="{{ t.hora|time:'H:i' }}"
+                                                    data-action-url="{% url 'eliminar_turno' t.id %}"
+                                                    class="btn-abrir-eliminar-turno inline-flex items-center gap-1 rounded-lg border border-red-400/70 bg-[#0d0e10] px-3 py-1.5 text-xs font-bold uppercase text-red-200 hover:bg-red-500 hover:text-white transition-colors">
+                                                <span class="material-symbols-outlined text-sm" aria-hidden="true">delete</span>
+                                                <span>Eliminar</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-gray-300 text-sm">Todavía no solicitaste ningún turno.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    {# MODAL MODIFICAR TURNO #}
+    <div id="modal-modificar-turno"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titulo-modal-modificar-turno"
+         aria-describedby="desc-modal-modificar-turno">
+
+        <div class="w-full max-w-md rounded-2xl border border-[#f2e900] bg-[#171819] p-6 text-white shadow-2xl">
+            <div class="flex items-center gap-2 text-[#f2e900]">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">edit_calendar</span>
+                <h2 id="titulo-modal-modificar-turno" class="text-lg font-black uppercase tracking-wide">
+                    Modificar turno
+                </h2>
+            </div>
+
+            <p id="desc-modal-modificar-turno" class="mt-2 text-xs md:text-sm text-gray-200">
+                Actualizá la fecha, el horario o una nota para <strong id="mod-turno-servicio" class="text-[#f2e900]">este servicio</strong> (por si no podés llegar o necesitás cambiarlo).
+            </p>
+
+            <form id="form-modificar-turno" method="post" action="" class="mt-4 space-y-4">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="mod_id_fecha" class="block text-xs font-bold uppercase text-[#f2e900] mb-1">
+                            Nueva fecha
+                        </label>
+                        <input id="mod_id_fecha"
+                               name="fecha"
+                               type="date"
+                               min="{{ fecha_minima }}"
+                               required
+                               style="color-scheme: dark;"
+                               class="w-full rounded-lg px-3 py-2 text-sm bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                    </div>
+
+                    <div>
+                        <label for="mod_id_hora" class="block text-xs font-bold uppercase text-[#f2e900] mb-1">
+                            Nuevo horario (hasta 18:00)
+                        </label>
+                        <select id="mod_id_hora"
+                                name="hora"
+                                required
+                                class="w-full rounded-lg px-3 py-2 text-sm bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                            <option value="08:00">08:00</option>
+                            <option value="08:30">08:30</option>
+                            <option value="09:00">09:00</option>
+                            <option value="09:30">09:30</option>
+                            <option value="10:00">10:00</option>
+                            <option value="10:30">10:30</option>
+                            <option value="11:00">11:00</option>
+                            <option value="11:30">11:30</option>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="13:30">13:30</option>
+                            <option value="14:00">14:00</option>
+                            <option value="14:30">14:30</option>
+                            <option value="15:00">15:00</option>
+                            <option value="15:30">15:30</option>
+                            <option value="16:00">16:00</option>
+                            <option value="16:30">16:30</option>
+                            <option value="17:00">17:00</option>
+                            <option value="17:30">17:30</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mod_id_observaciones" class="block text-xs font-bold uppercase text-[#f2e900] mb-1">
+                        Motivo o nota (opcional)
+                    </label>
+                    <input id="mod_id_observaciones"
+                           name="observaciones"
+                           type="text"
+                           maxlength="255"
+                           placeholder="Ej.: no llego a ese horario o consulta previa"
+                           class="w-full rounded-lg px-3 py-2 text-sm bg-[#0d0e10] text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#f2e900]">
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                    <button type="button"
+                            id="btn-cancelar-modificar-turno"
+                            class="min-h-10 rounded-lg border border-gray-500 bg-[#0d0e10] px-4 py-2 text-xs font-bold uppercase text-gray-200 hover:border-[#f2e900] hover:text-[#f2e900] transition-colors">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="min-h-10 rounded-lg bg-[#f2e900] px-5 py-2 text-xs font-black uppercase text-[#0d0e10] hover:bg-[#d9ef00] transition-colors">
+                        Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {# MODAL ELIMINAR TURNO #}
+    <div id="modal-eliminar-turno"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titulo-modal-eliminar-turno"
+         aria-describedby="desc-modal-eliminar-turno">
+
+        <div class="w-full max-w-md rounded-2xl border border-[#f2e900] bg-[#171819] p-6 text-white shadow-2xl">
+            <div class="flex items-center gap-2 text-[#f2e900]">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">warning</span>
+                <h2 id="titulo-modal-eliminar-turno" class="text-lg font-black uppercase tracking-wide">
+                    Eliminar turno
+                </h2>
+            </div>
+
+            <p id="desc-modal-eliminar-turno" class="mt-3 text-sm leading-relaxed text-gray-200">
+                ¿Estás segura de que querés eliminar el turno de
+                <strong id="elim-turno-detalle" class="text-[#f2e900]">este servicio</strong>?
+                Podés hacerlo tanto si no podés llegar como si ya se resolvió de manera virtual.
+            </p>
+
+            <form id="form-eliminar-turno" method="post" action="" class="mt-6 flex flex-wrap items-center justify-end gap-3">
+                {% csrf_token %}
+
+                <button type="button"
+                        id="btn-cancelar-eliminar-turno"
+                        class="min-h-10 rounded-lg border border-gray-500 bg-[#0d0e10] px-4 py-2 text-xs font-bold uppercase text-gray-200 hover:border-[#f2e900] hover:text-[#f2e900] transition-colors">
+                    No, mantener
+                </button>
+
+                <button type="submit"
+                        class="min-h-10 rounded-lg bg-[#f2e900] px-5 py-2 text-xs font-black uppercase text-[#0d0e10] hover:bg-[#d9ef00] transition-colors">
+                    Sí, eliminar turno
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{# NAVEGACIÓN INFERIOR #}
+{% block navegacion_inferior %}
+<nav aria-label="Navegación principal">
+    <div class="nav-inferior-contenedor">
+        <a href="{% url 'index_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">home</span></span>
+            <span class="nav-inferior-etiqueta">Inicio</span>
+        </a>
+        <a href="{% url 'usuario_catalogo' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">menu_book</span></span>
+            <span class="nav-inferior-etiqueta">Catálogo</span>
+        </a>
+        <a href="{% url 'usuario_prestamos' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">schedule</span></span>
+            <span class="nav-inferior-etiqueta">Préstamos</span>
+        </a>
+        <a href="{% url 'usuario_historial' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">history</span></span>
+            <span class="nav-inferior-etiqueta">Historial</span>
+        </a>
+        <a href="{% url 'usuario_comunidad' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">groups</span></span>
+            <span class="nav-inferior-etiqueta">Comunidad</span>
+        </a>
+        <a href="{% url 'audiolibros_usuario' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">headphones</span></span>
+            <span class="nav-inferior-etiqueta">Audiolibro</span>
+        </a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'usuario_perfil' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">account_circle</span></span>
+            <span class="nav-inferior-etiqueta">Perfil</span>
+        </a>
+        {% else %}
+        <a href="{% url 'login' %}" class="nav-inferior-enlace">
+            <span class="nav-inferior-icono"><span class="material-symbols-outlined">login</span></span>
+            <span class="nav-inferior-etiqueta">Ingresar</span>
+        </a>
+        {% endif %}
+    </div>
+</nav>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const inputFecha = document.getElementById("id_fecha");
+    const modInputFecha = document.getElementById("mod_id_fecha");
+
+    [inputFecha, modInputFecha].forEach(function (campo) {
+        if (campo && typeof campo.showPicker === "function") {
+            campo.addEventListener("click", function () {
+                try {
+                    campo.showPicker();
+                } catch (e) {}
+            });
+        }
+    });
+
+    // Modal Modificar
+    const modalMod = document.getElementById("modal-modificar-turno");
+    const formMod = document.getElementById("form-modificar-turno");
+    const spanModServicio = document.getElementById("mod-turno-servicio");
+    const selectModHora = document.getElementById("mod_id_hora");
+    const inputModObs = document.getElementById("mod_id_observaciones");
+    const btnCancelarMod = document.getElementById("btn-cancelar-modificar-turno");
+    let triggerMod = null;
+
+    function abrirModalModificar(boton) {
+        if (!modalMod || !formMod) return;
+        triggerMod = boton;
+        formMod.action = boton.dataset.actionUrl || "";
+        if (spanModServicio) {
+            spanModServicio.textContent = boton.dataset.servicio || "este servicio";
+        }
+        if (modInputFecha) {
+            modInputFecha.value = boton.dataset.fecha || "";
+        }
+        if (selectModHora) {
+            selectModHora.value = boton.dataset.hora || "";
+        }
+        if (inputModObs) {
+            inputModObs.value = boton.dataset.observaciones || "";
+        }
+        modalMod.classList.remove("hidden");
+        modalMod.classList.add("flex");
+        if (modInputFecha) modInputFecha.focus();
+    }
+
+    function cerrarModalModificar() {
+        if (!modalMod) return;
+        modalMod.classList.add("hidden");
+        modalMod.classList.remove("flex");
+        if (triggerMod && typeof triggerMod.focus === "function") triggerMod.focus();
+        triggerMod = null;
+    }
+
+    document.querySelectorAll(".btn-abrir-modificar-turno").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            abrirModalModificar(boton);
+        });
+    });
+
+    if (btnCancelarMod) btnCancelarMod.addEventListener("click", cerrarModalModificar);
+    if (modalMod) {
+        modalMod.addEventListener("click", function (e) {
+            if (e.target === modalMod) cerrarModalModificar();
+        });
+    }
+
+    // Modal Eliminar
+    const modalElim = document.getElementById("modal-eliminar-turno");
+    const formElim = document.getElementById("form-eliminar-turno");
+    const spanElimDetalle = document.getElementById("elim-turno-detalle");
+    const btnCancelarElim = document.getElementById("btn-cancelar-eliminar-turno");
+    let triggerElim = null;
+
+    function abrirModalEliminar(boton) {
+        if (!modalElim || !formElim) return;
+        triggerElim = boton;
+        formElim.action = boton.dataset.actionUrl || "";
+        if (spanElimDetalle) {
+            const srv = boton.dataset.servicio || "este servicio";
+            const fec = boton.dataset.fecha || "";
+            const hor = boton.dataset.hora || "";
+            spanElimDetalle.textContent = srv + (fec || hor ? " (" + fec + " " + hor + ")" : "");
+        }
+        modalElim.classList.remove("hidden");
+        modalElim.classList.add("flex");
+        if (btnCancelarElim) btnCancelarElim.focus();
+    }
+
+    function cerrarModalEliminar() {
+        if (!modalElim) return;
+        modalElim.classList.add("hidden");
+        modalElim.classList.remove("flex");
+        if (triggerElim && typeof triggerElim.focus === "function") triggerElim.focus();
+        triggerElim = null;
+    }
+
+    document.querySelectorAll(".btn-abrir-eliminar-turno").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            abrirModalEliminar(boton);
+        });
+    });
+
+    if (btnCancelarElim) btnCancelarElim.addEventListener("click", cerrarModalEliminar);
+    if (modalElim) {
+        modalElim.addEventListener("click", function (e) {
+            if (e.target === modalElim) cerrarModalEliminar();
+        });
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            if (modalMod && !modalMod.classList.contains("hidden")) cerrarModalModificar();
+            if (modalElim && !modalElim.classList.contains("hidden")) cerrarModalEliminar();
+        }
+    });
+});
+</script>
+{% endblock %}
